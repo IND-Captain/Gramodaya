@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/VS-KRISHNA-2/Smart-Village-Ecosystem/main/assets/project_logo.png" alt="Gramodaya Logo" width="220" />
+ <img src="assets/logo.jpg" alt="Application Screenshot" width="220" /><br/>
   <h1>Gramodaya - Smart Village Ecosystem</h1>
   <p><strong>An advanced, unified web platform designed to empower rural communities through real-time connectivity, AI-driven insights, and accessible digital services.</strong></p>
 </div>
@@ -136,17 +136,16 @@ This application is deployed and can be accessed live. It is also set up to run 
 ## 🖼️ Assets / Screenshots
 <p align="center">
   <img src="assets/logo.jpg" alt="Application Screenshot" width="220" /><br/>
+    <img src="assets/Screenshot 2025-10-09 185819.png" alt="Application Screenshot" width="600" />
   <img src="assets/Screenshot 2025-10-09 185841.png" alt="Application Screenshot" width="600" />
-  <img src="assets/Screenshot 2025-10-09 185819.png" alt="Application Screenshot" width="600" />
   <img src="assets/Screenshot 2025-10-09 190140.png" alt="Application Screenshot" width="600" />
   <img src="assets/Screenshot 2025-10-09 190225.png" alt="Application Screenshot" width="600" />
   <img src="assets/Screenshot 2025-10-09 190340.png" alt="Application Screenshot" width="600" />
-  <img src="assets/s.png" alt="Application Screenshot" width="600" />
-  <img src="https://raw.githubusercontent.com/VS-KRISHNA-2/Smart-Village-Ecosystem/main/assets/project_logo.png" alt="Application Logo" width="220" /><br/>
+  <img src="assets/logo.jpg" alt="Application Screenshot" width="220" /><br/>Logo" width="220" /><br/>
   <em>Smart Village Ecosystem Logo</em>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/VS-KRISHNA-2/Smart-Village-Ecosystem/main/assets/screenshot1.png" alt="Application Screenshot" width="700" />
+  <img src="assets/Screenshot 2025-10-09 185819.png" alt="Application Screenshot" width="700" />
   <br/><em>Home Page of the Smart Village Ecosystem</em>
 </p>
 
@@ -154,5 +153,4 @@ This application is deployed and can be accessed live. It is also set up to run 
 
 <p align="center">
   <b>Hackathon:</b> AIGNITE 2K25 | Organized by MLSC<br/>
-  <b>Hackathon:</b> AIGNITE 2K25 | <b>Organized by:</b> MLSC<br/>
 </p>
