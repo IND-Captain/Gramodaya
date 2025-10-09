@@ -140,7 +140,7 @@ This application is deployed and can be accessed live. It is also set up to run 
   <img src="assets/Screenshot 2025-10-09 185841.png" alt="Application Screenshot" width="600" />
   <img src="assets/Screenshot 2025-10-09 190140.png" alt="Application Screenshot" width="600" />
   <img src="assets/Screenshot 2025-10-09 190225.png" alt="Application Screenshot" width="600" />
-  <img src="assets/Screenshot 2025-10-09 190340.png" alt="Application Screenshot" width="600" />
+  <img src="assets/Screenshot 2025-10-09 190340.png" alt="Application Screenshot" width="600" /> <br>
   <em>Smart Village Ecosystem Logo</em>
 </p>
 <p align="center">
