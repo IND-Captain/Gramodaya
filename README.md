@@ -112,10 +112,7 @@ Gramodaya integrates specialized modules to address the key needs of a thriving 
 ---
 
 ## 📹 Demonstration Video
-▶️ YouTube / Google Drive Link
-▶️ YouTube / Google Drive Link
-
----
+https://1drv.ms/v/c/49141525414c6d11/Edy810GFmLhGqVU4Az0QXtYBZFPvH1g8bLuxZFwsru6RHg?e=HgSQ5J
 
 ## 🌐 Deployment
 This application is deployed and can be accessed live. It is also set up to run on a local Flask development server.
