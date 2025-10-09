@@ -1,0 +1,1571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Smart Village Ecosystem - Empowering Villages with AI, IoT & Culture">
+    <meta name="theme-color" content="#4CAF50">
+    <title>About Us - Smart Village Ecosystem</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .lang-dropdown {
+            background: var(--card-bg);
+            color: var(--light-text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lang-dropdown:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .btn-icon {
+            background: var(--card-bg);
+            border: none;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-icon:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            transition: var(--transition);
+        }
+        
+        main {
+            margin-top: 80px;
+        }
+        
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .mission-card,
+        .vision-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+        
+        .mission-card:hover,
+        .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .mission-card h3,
+        .vision-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .mission-icon,
+        .vision-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .team-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .team-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .team-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+        
+        .team-role {
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .team-description {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 3rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            z-index: 10;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .timeline-date {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .milestone-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .milestone-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .milestone-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .milestone-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .milestone-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+        
+        .milestone-date {
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        
+        .milestone-description {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .partner-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            min-height: 150px;
+        }
+        
+        .partner-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .partner-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .partner-name {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            text-align: center;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(52, 152, 219, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin: 3rem auto;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary,
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        footer {
+            background: var(--dark-bg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 5%;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--gray-text);
+        }
+        
+        .pwa-install-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+        
+        .pwa-install-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: var(--dark-bg);
+                width: 100%;
+                padding: 2rem;
+                transition: var(--transition);
+                gap: 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 1rem 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 3rem 5%;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-content {
+                width: 100%;
+                margin-left: 60px !important;
+            }
+            
+            .timeline-icon {
+                left: 30px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-section p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+    
+    <header>
+        <nav aria-label="Main Navigation">
+            <div class="logo" data-translate="logo">Smart Village</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active" data-translate="navHome">Home</a></li>
+                <li><a href="#team" data-translate="navTeam">Team</a></li>
+                <li><a href="#journey" data-translate="navJourney">Journey</a></li>
+                <li><a href="#milestones" data-translate="navMilestones">Milestones</a></li>
+                <li><a href="#partners" data-translate="navPartners">Partners</a></li>
+                <li><a href="#contact" data-translate="navContact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <select class="lang-dropdown" id="lang-toggle">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="btn-icon" id="voice-btn" title="Voice Assistant" aria-label="Voice Assistant">🎤</button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="mission-vision">
+            <h2 class="section-title" data-translate="missionVisionTitle">Our Mission & Vision</h2>
+            <div class="mission-vision-grid">
+                <article class="mission-card">
+                    <span class="mission-icon">🎯</span>
+                    <h3 data-translate="missionTitle">Our Mission</h3>
+                    <p data-translate="missionText">
+                        To empower rural communities through innovative technology solutions that bridge the digital divide. 
+                        We strive to create sustainable ecosystems where villages can thrive economically, socially, and 
+                        environmentally using AI, IoT, and data-driven insights. Our commitment is to preserve cultural 
+                        heritage while embracing modern technological advancements that improve quality of life.
+                    </p>
+                </article>
+                <article class="vision-card">
+                    <span class="vision-icon">🌟</span>
+                    <h3 data-translate="visionTitle">Our Vision</h3>
+                    <p data-translate="visionText">
+                        To transform rural India into self-sufficient, digitally empowered smart villages that serve as 
+                        models for sustainable development worldwide. We envision a future where every village has access 
+                        to clean energy, precision agriculture, quality education, transparent governance, and economic 
+                        opportunities, creating prosperous communities that lead with innovation while honoring tradition.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="team">
+            <h2 class="section-title" data-translate="teamTitle">Meet Our Team</h2>
+            <div class="team-grid">
+                <article class="team-card">
+                    <div class="team-img">👨‍💼</div>
+                    <h4 data-translate="team1Name">Dr. Rajesh Kumar</h4>
+                    <p class="team-role" data-translate="team1Role">Project Director & IoT Specialist</p>
+                    <p class="team-description" data-translate="team1Desc">
+                        Leading rural technology initiatives with 15+ years of experience in smart infrastructure and IoT solutions.
+                    </p>
+                </article>
+                <article class="team-card">
+                    <div class="team-img">👩‍💻</div>
+                    <h4 data-translate="team2Name">Priya Sharma</h4>
+                    <p class="team-role" data-translate="team2Role">AI & Machine Learning Lead</p>
+                    <p class="team-description" data-translate="team2Desc">
+                        Developing intelligent systems for crop prediction, resource optimization, and community analytics.
+                    </p>
+                </article>
+                <article class="team-card">
+                    <div class="team-img">👨‍🌾</div>
+                    <h4 data-translate="team3Name">Venkat Reddy</h4>
+                    <p class="team-role" data-translate="team3Role">Agricultural Technology Expert</p>
+                    <p class="team-description" data-translate="team3Desc">
+                        Bridging traditional farming wisdom with modern precision agriculture and sustainable practices.
+                    </p>
+                </article>
+                <article class="team-card">
+                    <div class="team-img">👩‍🏫</div>
+                    <h4 data-translate="team4Name">Lakshmi Devi</h4>
+                    <p class="team-role" data-translate="team4Role">Education & Training Coordinator</p>
+                    <p class="team-description" data-translate="team4Desc">
+                        Designing inclusive digital literacy programs and skill development initiatives for rural communities.
+                    </p>
+                </article>
+                <article class="team-card">
+                    <div class="team-img">👨‍🔧</div>
+                    <h4 data-translate="team5Name">Arun Patel</h4>
+                    <p class="team-role" data-translate="team5Role">Renewable Energy Engineer</p>
+                    <p class="team-description" data-translate="team5Desc">
+                        Implementing solar microgrids and energy management systems for sustainable village power.
+                    </p>
+                </article>
+                <article class="team-card">
+                    <div class="team-img">👩‍💼</div>
+                    <h4 data-translate="team6Name">Sneha Malhotra</h4>
+                    <p class="team-role" data-translate="team6Role">Community Engagement Manager</p>
+                    <p class="team-description" data-translate="team6Desc">
+                        Building trust and facilitating technology adoption through grassroots community partnerships.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="journey">
+            <h2 class="section-title" data-translate="journeyTitle">Our Journey</h2>
+            <div class="timeline">
+                <article class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 data-translate="phase1Title">Ideation & Research</h4>
+                        <p class="timeline-date" data-translate="phase1Date">Q1 2023</p>
+                        <p data-translate="phase1Desc">
+                            Conducted extensive field research across 50+ villages, identifying key challenges and 
+                            opportunities for technology intervention in rural development.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">💡</div>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 data-translate="phase2Title">Prototype Development</h4>
+                        <p class="timeline-date" data-translate="phase2Date">Q2-Q3 2023</p>
+                        <p data-translate="phase2Desc">
+                            Built MVP with core modules for energy monitoring, agriculture insights, and basic e-governance. 
+                            Pilot tested in 5 villages with positive feedback.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">🔧</div>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 data-translate="phase3Title">Full-Scale Development</h4>
+                        <p class="timeline-date" data-translate="phase3Date">Q4 2023 - Q2 2024</p>
+                        <p data-translate="phase3Desc">
+                            Expanded platform with AI-powered features, IoT integration, multilingual support, and 
+                            comprehensive training programs for village communities.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">⚙️</div>
+                </article>
+                <article class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 data-translate="phase4Title">Launch & Expansion</h4>
+                        <p class="timeline-date" data-translate="phase4Date">Q3 2024 - Present</p>
+                        <p data-translate="phase4Desc">
+                            Successfully deployed across 100+ villages, impacting 50,000+ residents. Continuous improvement 
+                            based on community feedback and emerging needs.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">🚀</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="milestones">
+            <h2 class="section-title" data-translate="milestonesTitle">Key Milestones</h2>
+            <div class="milestones-grid">
+                <article class="milestone-card">
+                    <span class="milestone-icon">🏆</span>
+                    <h4 data-translate="milestone1Title">National Innovation Award</h4>
+                    <p class="milestone-date" data-translate="milestone1Date">December 2023</p>
+                    <p class="milestone-description" data-translate="milestone1Desc">
+                        Recognized by the Government of India for innovative rural technology solutions and sustainable development impact.
+                    </p>
+                </article>
+                <article class="milestone-card">
+                    <span class="milestone-icon">🌱</span>
+                    <h4 data-translate="milestone2Title">50,000+ Users Onboarded</h4>
+                    <p class="milestone-date" data-translate="milestone2Date">March 2024</p>
+                    <p class="milestone-description" data-translate="milestone2Desc">
+                        Reached milestone of 50,000 active users across 100+ villages, with 85% satisfaction rate and growing engagement.
+                    </p>
+                </article>
+                <article class="milestone-card">
+                    <span class="milestone-icon">⚡</span>
+                    <h4 data-translate="milestone3Title">10 MW Clean Energy</h4>
+                    <p class="milestone-date" data-translate="milestone3Date">June 2024</p>
+                    <p class="milestone-description" data-translate="milestone3Desc">
+                        Facilitated installation of solar infrastructure generating 10 MW clean energy, reducing carbon footprint significantly.
+                    </p>
+                </article>
+                <article class="milestone-card">
+                    <span class="milestone-icon">📚</span>
+                    <h4 data-translate="milestone4Title">Digital Literacy Program</h4>
+                    <p class="milestone-date" data-translate="milestone4Date">August 2024</p>
+                    <p class="milestone-description" data-translate="milestone4Desc">
+                        Trained 10,000+ villagers in digital skills, enabling better access to government services and online opportunities.
+                    </p>
+                </article>
+                <article class="milestone-card">
+                    <span class="milestone-icon">💰</span>
+                    <h4 data-translate="milestone5Title">₹50 Cr Economic Impact</h4>
+                    <p class="milestone-date" data-translate="milestone5Date">September 2024</p>
+                    <p class="milestone-description" data-translate="milestone5Desc">
+                        Generated cumulative economic impact of ₹50 crores through improved yields, energy savings, and marketplace access.
+                    </p>
+                </article>
+                <article class="milestone-card">
+                    <span class="milestone-icon">🤝</span>
+                    <h4 data-translate="milestone6Title">Strategic Partnerships</h4>
+                    <p class="milestone-date" data-translate="milestone6Date">October 2024</p>
+                    <p class="milestone-description" data-translate="milestone6Desc">
+                        Formed partnerships with 20+ organizations including government bodies, NGOs, and technology companies.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="partners">
+            <h2 class="section-title" data-translate="partnersTitle">Our Partners & Branding</h2>
+            <div class="partners-grid">
+                <article class="partner-card">
+                    <div class="partner-logo">🏛️</div>
+                    <p class="partner-name" data-translate="partner1">Ministry of Rural Development</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">🎓</div>
+                    <p class="partner-name" data-translate="partner2">MLTC Institute</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">🔬</div>
+                    <p class="partner-name" data-translate="partner3">ISRO - Space Applications</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">🌾</div>
+                    <p class="partner-name" data-translate="partner4">Indian Council of Agricultural Research</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">💻</div>
+                    <p class="partner-name" data-translate="partner5">National Informatics Centre</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">⚡</div>
+                    <p class="partner-name" data-translate="partner6">Ministry of New & Renewable Energy</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">🏢</div>
+                    <p class="partner-name" data-translate="partner7">Technology Innovation Partners</p>
+                </article>
+                <article class="partner-card">
+                    <div class="partner-logo">🌍</div>
+                    <p class="partner-name" data-translate="partner8">Global Sustainability Alliance</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="cta">
+            <div class="cta-section">
+                <h2 data-translate="ctaTitle">Join the Movement</h2>
+                <p data-translate="ctaText">
+                    Be part of India's rural transformation journey. Whether you're a village community, technology 
+                    partner, government body, or individual contributor, there's a role for you in building 
+                    sustainable smart villages for tomorrow.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-primary" data-translate="ctaButton1">Get Involved</a>
+                    <a href="#contact" class="btn-secondary" data-translate="ctaButton2">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-translate="footerAbout">About Smart Village</h4>
+                <p data-translate="footerAboutText">
+                    Empowering rural communities through AI, IoT, and sustainable technology solutions. Building 
+                    self-sufficient villages for a better tomorrow.
+                </p>
+                <button class="pwa-install-btn" id="pwa-install" style="display:none;" data-translate="pwaBtnText">Install App</button>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footerQuickLinks">Quick Links</h4>
+                <a href="index.html" data-translate="footerHome">Home</a>
+                <a href="about.html" data-translate="footerAboutLink">About Us</a>
+                <a href="#" data-translate="footerModules">Modules</a>
+                <a href="#" data-translate="footerDashboard">Dashboard</a>
+                <a href="#" data-translate="footerNews">News & Updates</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footerModulesSection">Our Modules</h4>
+                <a href="#" data-translate="footerEnergy">Smart Energy</a>
+                <a href="#" data-translate="footerAgriculture">Smart Agriculture</a>
+                <a href="#" data-translate="footerEducation">E-Learning</a>
+                <a href="#" data-translate="footerMarketplace">Village Marketplace</a>
+                <a href="#" data-translate="footerWaste">Waste Management</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footerContact">Contact Us</h4>
+                <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+                <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+                <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-translate="footerCopyright">&copy; 2025 Smart Village Ecosystem. All rights reserved. | Empowering Rural India</p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                logo: "Smart Village",
+                navHome: "Home",
+                navTeam: "Team",
+                navJourney: "Journey",
+                navMilestones: "Milestones",
+                navPartners: "Partners",
+                navContact: "Contact",
+                missionVisionTitle: "Our Mission & Vision",
+                missionTitle: "Our Mission",
+                missionText: "To empower rural communities through innovative technology solutions that bridge the digital divide. We strive to create sustainable ecosystems where villages can thrive economically, socially, and environmentally using AI, IoT, and data-driven insights. Our commitment is to preserve cultural heritage while embracing modern technological advancements that improve quality of life.",
+                visionTitle: "Our Vision",
+                visionText: "To transform rural India into self-sufficient, digitally empowered smart villages that serve as models for sustainable development worldwide. We envision a future where every village has access to clean energy, precision agriculture, quality education, transparent governance, and economic opportunities, creating prosperous communities that lead with innovation while honoring tradition.",
+                teamTitle: "Meet Our Team",
+                team1Name: "Dr. Rajesh Kumar",
+                team1Role: "Project Director & IoT Specialist",
+                team1Desc: "Leading rural technology initiatives with 15+ years of experience in smart infrastructure and IoT solutions.",
+                team2Name: "Priya Sharma",
+                team2Role: "AI & Machine Learning Lead",
+                team2Desc: "Developing intelligent systems for crop prediction, resource optimization, and community analytics.",
+                team3Name: "Venkat Reddy",
+                team3Role: "Agricultural Technology Expert",
+                team3Desc: "Bridging traditional farming wisdom with modern precision agriculture and sustainable practices.",
+                team4Name: "Lakshmi Devi",
+                team4Role: "Education & Training Coordinator",
+                team4Desc: "Designing inclusive digital literacy programs and skill development initiatives for rural communities.",
+                team5Name: "Arun Patel",
+                team5Role: "Renewable Energy Engineer",
+                team5Desc: "Implementing solar microgrids and energy management systems for sustainable village power.",
+                team6Name: "Sneha Malhotra",
+                team6Role: "Community Engagement Manager",
+                team6Desc: "Building trust and facilitating technology adoption through grassroots community partnerships.",
+                journeyTitle: "Our Journey",
+                phase1Title: "Ideation & Research",
+                phase1Date: "Q1 2023",
+                phase1Desc: "Conducted extensive field research across 50+ villages, identifying key challenges and opportunities for technology intervention in rural development.",
+                phase2Title: "Prototype Development",
+                phase2Date: "Q2-Q3 2023",
+                phase2Desc: "Built MVP with core modules for energy monitoring, agriculture insights, and basic e-governance. Pilot tested in 5 villages with positive feedback.",
+                phase3Title: "Full-Scale Development",
+                phase3Date: "Q4 2023 - Q2 2024",
+                phase3Desc: "Expanded platform with AI-powered features, IoT integration, multilingual support, and comprehensive training programs for village communities.",
+                phase4Title: "Launch & Expansion",
+                phase4Date: "Q3 2024 - Present",
+                phase4Desc: "Successfully deployed across 100+ villages, impacting 50,000+ residents. Continuous improvement based on community feedback and emerging needs.",
+                milestonesTitle: "Key Milestones",
+                milestone1Title: "National Innovation Award",
+                milestone1Date: "December 2023",
+                milestone1Desc: "Recognized by the Government of India for innovative rural technology solutions and sustainable development impact.",
+                milestone2Title: "50,000+ Users Onboarded",
+                milestone2Date: "March 2024",
+                milestone2Desc: "Reached milestone of 50,000 active users across 100+ villages, with 85% satisfaction rate and growing engagement.",
+                milestone3Title: "10 MW Clean Energy",
+                milestone3Date: "June 2024",
+                milestone3Desc: "Facilitated installation of solar infrastructure generating 10 MW clean energy, reducing carbon footprint significantly.",
+                milestone4Title: "Digital Literacy Program",
+                milestone4Date: "August 2024",
+                milestone4Desc: "Trained 10,000+ villagers in digital skills, enabling better access to government services and online opportunities.",
+                milestone5Title: "₹50 Cr Economic Impact",
+                milestone5Date: "September 2024",
+                milestone5Desc: "Generated cumulative economic impact of ₹50 crores through improved yields, energy savings, and marketplace access.",
+                milestone6Title: "Strategic Partnerships",
+                milestone6Date: "October 2024",
+                milestone6Desc: "Formed partnerships with 20+ organizations including government bodies, NGOs, and technology companies.",
+                partnersTitle: "Our Partners & Branding",
+                partner1: "Ministry of Rural Development",
+                partner2: "MLTC Institute",
+                partner3: "ISRO - Space Applications",
+                partner4: "Indian Council of Agricultural Research",
+                partner5: "National Informatics Centre",
+                partner6: "Ministry of New & Renewable Energy",
+                partner7: "Technology Innovation Partners",
+                partner8: "Global Sustainability Alliance",
+                ctaTitle: "Join the Movement",
+                ctaText: "Be part of India's rural transformation journey. Whether you're a village community, technology partner, government body, or individual contributor, there's a role for you in building sustainable smart villages for tomorrow.",
+                ctaButton1: "Get Involved",
+                ctaButton2: "Contact Us",
+                footerAbout: "About Smart Village",
+                footerAboutText: "Empowering rural communities through AI, IoT, and sustainable technology solutions. Building self-sufficient villages for a better tomorrow.",
+                pwaBtnText: "Install App",
+                footerQuickLinks: "Quick Links",
+                footerHome: "Home",
+                footerAboutLink: "About Us",
+                footerModules: "Modules",
+                footerModulesSection: "Our Modules",
+                footerDashboard: "Dashboard",
+                footerNews: "News & Updates",
+                footerEnergy: "Smart Energy",
+                footerAgriculture: "Smart Agriculture",
+                footerEducation: "E-Learning",
+                footerMarketplace: "Village Marketplace",
+                footerWaste: "Waste Management",
+                footerContact: "Contact Us",
+                footerEmail: "Email: info@smartvillage.gov.in",
+                footerPhone: "Phone: +91 1800-XXX-XXXX",
+                footerAddress: "Address: Rural Development Center, New Delhi, India",
+                footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved. | Empowering Rural India"
+            },
+            te: {
+                logo: "స్మార్ట్ విలేజ్",
+                navHome: "హోమ్",
+                navTeam: "టీమ్",
+                navJourney: "ప్రయాణం",
+                navMilestones: "మైలురాళ్ళు",
+                navPartners: "భాగస్వాములు",
+                navContact: "సంప్రదించండి",
+                missionVisionTitle: "మా లక్ష్యం & దృష్టి",
+                missionTitle: "మా లక్ష్యం",
+                missionText: "డిజిటల్ విభజనను తగ్గించే వినూత్న సాంకేతిక పరిష్కారాల ద్వారా గ్రామీణ సమాజాలకు శక్తినివ్వడం. AI, IoT మరియు డేటా-ఆధారిత అంతర్దృష్టులను ఉపయోగించి గ్రామాలు ఆర్థికంగా, సామాజికంగా మరియు పర్యావరణపరంగా అభివృద్ధి చెందే స్థిరమైన పర్యావరణ వ్యవస్థలను సృష్టించడానికి మేము కృషి చేస్తున్నాము.",
+                visionTitle: "మా దృష్టి",
+                visionText: "గ్రామీణ భారతదేశాన్ని ప్రపంచవ్యాప్తంగా స్థిరమైన అభివృద్ధికి నమూనాగా పనిచేసే స్వయం సమృద్ధి, డిజిటల్‌గా సాధికారత కలిగిన స్మార్ట్ గ్రామాలుగా మార్చడం. ప్రతి గ్రామానికి స్వచ్ఛమైన శక్తి, ఖచ్చితమైన వ్యవసాయం, నాణ్యమైన విద్య, పారదర్శక పాలన మరియు ఆర్థిక అవకాశాలు అందుబాటులో ఉండే భవిష్యత్తును మేము ఊహించుకుంటున్నాము.",
+                teamTitle: "మా టీమ్‌ను కలవండి",
+                team1Name: "డాక్టర్ రాజేష్ కుమార్",
+                team1Role: "ప్రాజెక్ట్ డైరెక్టర్ & IoT స్పెషలిస్ట్",
+                team1Desc: "స్మార్ట్ మౌలిక సదుపాయాలు మరియు IoT పరిష్కారాలలో 15+ సంవత్సరాల అనుభవంతో గ్రామీణ సాంకేతిక కార్యక్రమాలకు నాయకత్వం వహిస్తున్నారు.",
+                team2Name: "ప్రియా శర్మ",
+                team2Role: "AI & మెషిన్ లెర్నింగ్ లీడ్",
+                team2Desc: "పంట అంచనా, వనరుల ఆప్టిమైజేషన్ మరియు సంఘ విశ్లేషణల కోసం తెలివైన వ్యవస్థలను అభివృద్ధి చేస్తున్నారు.",
+                team3Name: "వెంకట్ రెడ్డి",
+                team3Role: "వ్యవసాయ సాంకేతిక నిపుణుడు",
+                team3Desc: "సాంప్రదాయ వ్యవసాయ జ్ఞానాన్ని ఆధునిక ఖచ్చితమైన వ్యవసాయం మరియు స్థిరమైన పద్ధతులతో కలుపుతున్నారు.",
+                team4Name: "లక్ష్మి దేవి",
+                team4Role: "విద్య & శిక్షణ సమన్వయకర్త",
+                team4Desc: "గ్రామీణ సమాజాల కోసం సమగ్ర డిజిటల్ అక్షరాస్యత కార్యక్రమాలు మరియు నైపుణ్య అభివృద్ధి కార్యక్రమాలను రూపొందిస్తున్నారు.",
+                team5Name: "అరుణ్ పటేల్",
+                team5Role: "పునరుత్పాదక శక్తి ఇంజనీర్",
+                team5Desc: "స్థిరమైన గ్రామ విద్యుత్ కోసం సౌర మైక్రోగ్రిడ్‌లు మరియు శక్తి నిర్వహణ వ్యవస్థలను అమలు చేస్తున్నారు.",
+                team6Name: "స్నేహా మల్హోత్రా",
+                team6Role: "కమ్యూనిటీ ఎంగేజ్‌మెంట్ మేనేజర్",
+                team6Desc: "అట్టడుగు స్థాయి సంఘ భాగస్వామ్యాల ద్వారా విశ్వాసాన్ని పెంపొందించడం మరియు సాంకేతిక స్వీకరణను సులభతరం చేయడం.",
+                journeyTitle: "మా ప్రయాణం",
+                phase1Title: "ఆలోచన & పరిశోధన",
+                phase1Date: "Q1 2023",
+                phase1Desc: "50+ గ్రామాలలో విస్తృత క్షేత్ర పరిశోధన నిర్వహించి, గ్రామీణ అభివృద్ధిలో సాంకేతిక జోక్యం కోసం ముఖ్య సవాళ్లు మరియు అవకాశాలను గుర్తించడం.",
+                phase2Title: "ప్రోటోటైప్ అభివృద్ధి",
+                phase2Date: "Q2-Q3 2023",
+                phase2Desc: "శక్తి పర్యవేక్షణ, వ్యవసాయ అంతర్దృష్టులు మరియు ప్రాథమిక ఇ-గవర్నెన్స్ కోసం ప్రధాన మాడ్యూల్స్‌తో MVP నిర్మించడం. 5 గ్రామాలలో పైలట్ పరీక్షించి సానుకూల అభిప్రాయం పొందడం.",
+                phase3Title: "పూర్తి-స్థాయి అభివృద్ధి",
+                phase3Date: "Q4 2023 - Q2 2024",
+                phase3Desc: "AI-శక్తితో కూడిన ఫీచర్లు, IoT ఏకీకరణ, బహుభాషా మద్దతు మరియు గ్రామ సమాజాల కోసం సమగ్ర శిక్షణా కార్యక్రమాలతో ప్లాట్‌ఫారమ్‌ను విస్తరించడం.",
+                phase4Title: "ప్రారంభం & విస్తరణ",
+                phase4Date: "Q3 2024 - ప్రస్తుతం",
+                phase4Desc: "100+ గ్రామాలలో విజయవంతంగా అమలు చేసి, 50,000+ నివాసితులను ప్రభావితం చేయడం. సంఘ అభిప్రాయం మరియు అభివృద్ధి చెందుతున్న అవసరాల ఆధారంగా నిరంతర మెరుగుదల.",
+                milestonesTitle: "ముఖ్య మైలురాళ్ళు",
+                milestone1Title: "జాతీయ ఆవిష్కరణ పురస్కారం",
+                milestone1Date: "డిసెంబర్ 2023",
+                milestone1Desc: "వినూత్న గ్రామీణ సాంకేతిక పరిష్కారాలు మరియు స్థిరమైన అభివృద్ధి ప్రభావం కోసం భారత ప్రభుత్వం ద్వారా గుర్తింపు.",
+                milestone2Title: "50,000+ వినియోగదారులు చేరారు",
+                milestone2Date: "మార్చి 2024",
+                milestone2Desc: "100+ గ్రామాలలో 50,000 క్రియాశీల వినియోగదారుల మైలురాయిని చేరుకోవడం, 85% సంతృప్తి రేటు మరియు పెరుగుతున్న నిమగ్నత.",
+                milestone3Title: "10 MW స్వచ్ఛ శక్తి",
+                milestone3Date: "జూన్ 2024",
+                milestone3Desc: "10 MW స్వచ్ఛ శక్తిని ఉత్పత్తి చేసే సౌర మౌలిక సదుపాయాల స్థాపనను సులభతరం చేయడం, కార్బన్ పాదముద్రను గణనీయంగా తగ్గించడం.",
+                milestone4Title: "డిజిటల్ అక్షరాస్యత కార్యక్రమం",
+                milestone4Date: "ఆగస్టు 2024",
+                milestone4Desc: "10,000+ గ్రామస్థులకు డిజిటల్ నైపుణ్యాలలో శిక్షణ ఇచ్చి, ప్రభుత్వ సేవలు మరియు ఆన్‌లైన్ అవకాశాలకు మెరుగైన యాక్సెస్‌ను అందించడం.",
+                milestone5Title: "₹50 కోట్ల ఆర్థిక ప్రభావం",
+                milestone5Date: "సెప్టెంబర్ 2024",
+                milestone5Desc: "మెరుగైన దిగుబడులు, శక్తి పొదుపు మరియు మార్కెట్‌ప్లేస్ యాక్సెస్ ద్వారా ₹50 కోట్ల సంచిత ఆర్థిక ప్రభావాన్ని సృష్టించడం.",
+                milestone6Title: "వ్యూహాత్మక భాగస్వామ్యాలు",
+                milestone6Date: "అక్టోబర్ 2024",
+                milestone6Desc: "ప్రభుత్వ సంస్థలు, NGOలు మరియు సాంకేతిక సంస్థలతో సహా 20+ సంస్థలతో భాగస్వామ్యాలను ఏర్పాటు చేయడం.",
+                partnersTitle: "మా భాగస్వాములు & బ్రాండింగ్",
+                partner1: "గ్రామీణాభివృద్ధి మంత్రిత్వ శాఖ",
+                partner2: "MLTC సంస్థ",
+                partner3: "ఇస్రో - అంతరిక్ష అనువర్తనాలు",
+                partner4: "భారతీయ వ్యవసాయ పరిశోధనా మండలి",
+                partner5: "జాతీయ సమాచార కేంద్రం",
+                partner6: "నూతన & పునరుత్పాదక శక్తి మంత్రిత్వ శాఖ",
+                partner7: "టెక్నాలజీ ఇన్నోవేషన్ పార్ట్‌నర్స్",
+                partner8: "గ్లోబల్ సస్టెయినబిలిటీ అలయన్స్",
+                ctaTitle: "ఉద్యమంలో చేరండి",
+                ctaText: "భారతదేశ గ్రామీణ పరివర్తన ప్రయాణంలో భాగం అవ్వండి. మీరు గ్రామ సమాజం, సాంకేతిక భాగస్వామి, ప్రభుత్వ సంస్థ లేదా వ్యక్తిగత సహకారి అయినా, రేపటి కోసం స్థిరమైన స్మార్ట్ గ్రామాలను నిర్మించడంలో మీకు పాత్ర ఉంది.",
+                ctaButton1: "పాల్గొనండి",
+                ctaButton2: "మమ్మల్ని సంప్రదించండి",
+                footerAbout: "స్మార్ట్ విలేజ్ గురించి",
+                footerAboutText: "AI, IoT మరియు స్థిరమైన సాంకేతిక పరిష్కారాల ద్వారా గ్రామీణ సమాజాలకు శక్తినివ్వడం. మంచి రేపటి కోసం స్వయం సమృద్ధి గ్రామాలను నిర్మించడం.",
+                pwaBtnText: "యాప్ ఇన్‌స్టాల్ చేయండి",
+                footerQuickLinks: "త్వరిత లింక్‌లు",
+                footerHome: "హోమ్",
+                footerAboutLink: "మా గురించి",
+                footerModules: "మాడ్యూల్స్",
+                footerModulesSection: "మా మాడ్యూల్స్",
+                footerDashboard: "డాష్‌బోర్డ్",
+                footerNews: "వార్తలు & నవీకరణలు",
+                footerEnergy: "స్మార్ట్ ఎనర్జీ",
+                footerAgriculture: "స్మార్ట్ వ్యవసాయం",
+                footerEducation: "ఇ-లెర్నింగ్",
+                footerMarketplace: "గ్రామ మార్కెట్‌ప్లేస్",
+                footerWaste: "వ్యర్థ నిర్వహణ",
+                footerContact: "మమ్మల్ని సంప్రదించండి",
+                footerEmail: "ఇమెయిల్: info@smartvillage.gov.in",
+                footerPhone: "ఫోన్: +91 1800-XXX-XXXX",
+                footerAddress: "చిరునామా: గ్రామీణాభివృద్ధి కేంద్రం, న్యూ ఢిల్లీ, భారతదేశం",
+                footerCopyright: "© 2025 స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ. అన్ని హక్కులు సురక్షితం. | గ్రామీణ భారతదేశాన్ని శక్తివంతం చేయడం"
+            },
+            ta: {
+                logo: "ஸ்மார்ட் வில்லேஜ்",
+                navHome: "முகப்பு",
+                navTeam: "குழு",
+                navJourney: "பயணம்",
+                navMilestones: "மைல்கற்கள்",
+                navPartners: "கூட்டாளர்கள்",
+                navContact: "தொடர்பு",
+                missionVisionTitle: "எங்கள் நோக்கம் & பார்வை",
+                missionTitle: "எங்கள் நோக்கம்",
+                missionText: "டிஜிட்டல் பிளவை நிரப்பும் புதுமையான தொழில்நுட்ப தீர்வுகள் மூலம் கிராமப்புற சமூகங்களுக்கு அதிகாரம் அளிப்பது. AI, IoT மற்றும் தரவு சார்ந்த நுண்ணறிவுகளைப் பயன்படுத்தி கிராமங்கள் பொருளாதார, சமூக மற்றும் சுற்றுச்சூழல் ரீதியாக செழிக்கக்கூடிய நிலையான சூழல் அமைப்புகளை உருவாக்க நாங்கள் முயற்சிக்கிறோம்.",
+                visionTitle: "எங்கள் பார்வை",
+                visionText: "கிராமப்புற இந்தியாவை உலகளவில் நிலையான வளர்ச்சிக்கான மாதிரிகளாக செயல்படும் தன்னிறைவு, டிஜிட்டல் ரீதியாக அதிகாரம் பெற்ற ஸ்மார்ட் கிராமங்களாக மாற்றுவது. ஒவ்வொரு கிராமத்திற்கும் சுத்தமான ஆற்றல், துல்லியமான விவசாயம், தரமான கல்வி, வெளிப்படையான ஆட்சி மற்றும் பொருளாதார வாய்ப்புகள் கிடைக்கும் எதிர்காலத்தை நாங்கள் எதிர்பார்க்கிறோம்.",
+                teamTitle: "எங்கள் குழுவை சந்திக்கவும்",
+                team1Name: "டாக்டர் ராஜேஷ் குமார்",
+                team1Role: "திட்ட இயக்குனர் & IoT நிபுணர்",
+                team1Desc: "ஸ்மார்ட் உள்கட்டமைப்பு மற்றும் IoT தீர்வுகளில் 15+ ஆண்டுகள் அனுபவத்துடன் கிராமப்புற தொழில்நுட்ப முன்முயற்சிகளுக்கு தலைமை தாங்குதல்.",
+                team2Name: "பிரியா சர்மா",
+                team2Role: "AI & மெஷின் லேர்னிங் லீட்",
+                team2Desc: "பயிர் கணிப்பு, வள மேம்படுத்தல் மற்றும் சமூக பகுப்பாய்வுக்கான அறிவார்ந்த அமைப்புகளை உருவாக்குதல்.",
+                team3Name: "வெங்கட் ரெட்டி",
+                team3Role: "விவசாய தொழில்நுட்ப நிபுணர்",
+                team3Desc: "பாரம்பரிய விவசாய ஞானத்தை நவீன துல்லியமான விவசாயம் மற்றும் நிலையான நடைமுறைகளுடன் இணைத்தல்.",
+                team4Name: "லட்சுமி தேவி",
+                team4Role: "கல்வி & பயிற்சி ஒருங்கிணைப்பாளர்",
+                team4Desc: "கிராமப்புற சமூகங்களுக்கான உள்ளடக்கிய டிஜிட்டல் கல்வியறிவு திட்டங்கள் மற்றும் திறன் மேம்பாட்டு முயற்சிகளை வடிவமைத்தல்.",
+                team5Name: "அருண் பட்டேல்",
+                team5Role: "புதுப்பிக்கத்தக்க ஆற்றல் பொறியாளர்",
+                team5Desc: "நிலையான கிராம மின்சாரத்திற்கான சோலார் மைக்ரோகிரிட்கள் மற்றும் ஆற்றல் மேலாண்மை அமைப்புகளை செயல்படுத்துதல்.",
+                team6Name: "ஸ்னேகா மல்ஹோத்ரா",
+                team6Role: "சமூக ஈடுபாடு மேலாளர்",
+                team6Desc: "அடிமட்ட சமூக கூட்டாண்மைகள் மூலம் நம்பிக்கையை உருவாக்குதல் மற்றும் தொழில்நுட்ப ஏற்றுக்கொள்ளலை எளிதாக்குதல்.",
+                journeyTitle: "எங்கள் பயணம்",
+                phase1Title: "யோசனை & ஆராய்ச்சி",
+                phase1Date: "Q1 2023",
+                phase1Desc: "50+ கிராமங்களில் விரிவான களஆய்வு நடத்தி, கிராமப்புற வளர்ச்சியில் தொழில்நுட்ப தலையீட்டிற்கான முக்கிய சவால்கள் மற்றும் வாய்ப்புகளை அடையாளம் காணுதல்.",
+                phase2Title: "முன்மாதிரி வளர்ச்சி",
+                phase2Date: "Q2-Q3 2023",
+                phase2Desc: "ஆற்றல் கண்காணிப்பு, விவசாய நுண்ணறிவுகள் மற்றும் அடிப்படை மின்-ஆட்சிக்கான முக்கிய தொகுதிகளுடன் MVP ஐ உருவாக்குதல். 5 கிராமங்களில் பைலட் சோதனை மற்றும் நேர்மறையான கருத்து.",
+                phase3Title: "முழு அளவிலான வளர்ச்சி",
+                phase3Date: "Q4 2023 - Q2 2024",
+                phase3Desc: "AI-இயங்கும் அம்சங்கள், IoT ஒருங்கிணைப்பு, பன்மொழி ஆதரவு மற்றும் கிராம சமூகங்களுக்கான விரிவான பயிற்சி திட்டங்களுடன் தளத்தை விரிவுபடுத்துதல்.",
+                phase4Title: "தொடக்கம் & விரிவாக்கம்",
+                phase4Date: "Q3 2024 - தற்போது",
+                phase4Desc: "100+ கிராமங்களில் வெற்றிகரமாக பயன்படுத்தப்பட்டு, 50,000+ குடியிருப்பாளர்களை பாதித்தது. சமூக கருத்துக்கள் மற்றும் வளர்ந்து வரும் தேவைகளின் அடிப்படையில் தொடர்ச்சியான முன்னேற்றம்.",
+                milestonesTitle: "முக்கிய மைல்கற்கள்",
+                milestone1Title: "தேசிய புதுமை விருது",
+                milestone1Date: "டிசம்பர் 2023",
+                milestone1Desc: "புதுமையான கிராமப்புற தொழில்நுட்ப தீர்வுகள் மற்றும் நிலையான வளர்ச்சி தாக்கத்திற்காக இந்திய அரசாங்கத்தால் அங்கீகரிக்கப்பட்டது.",
+                milestone2Title: "50,000+ பயனர்கள் சேர்க்கப்பட்டனர்",
+                milestone2Date: "மார்ச் 2024",
+                milestone2Desc: "100+ கிராமங்களில் 50,000 செயல்பாட்டு பயனர்களின் மைல்கல்லை எட்டியது, 85% திருப்தி விகிதம் மற்றும் வளர்ந்து வரும் ஈடுபாடு.",
+                milestone3Title: "10 MW சுத்தமான ஆற்றல்",
+                milestone3Date: "ஜூன் 2024",
+                milestone3Desc: "10 MW சுத்தமான ஆற்றலை உருவாக்கும் சூரிய உள்கட்டமைப்பின் நிறுவலை எளிதாக்கி, கார்பன் தடத்தை குறிப்பிடத்தக்க அளவில் குறைத்தல்.",
+                milestone4Title: "டிஜிட்டல் கல்வியறிவு திட்டம்",
+                milestone4Date: "ஆகஸ்ட் 2024",
+                milestone4Desc: "10,000+ கிராமவாசிகளுக்கு டிஜிட்டல் திறன்களில் பயிற்சி அளித்து, அரசாங்க சேவைகள் மற்றும் ஆன்லைன் வாய்ப்புகளுக்கு சிறந்த அணுகலை வழங்குதல்.",
+                milestone5Title: "₹50 கோடி பொருளாதார தாக்கம்",
+                milestone5Date: "செப்டம்பர் 2024",
+                milestone5Desc: "மேம்பட்ட விளைச்சல், ஆற்றல் சேமிப்பு மற்றும் சந்தை அணுகல் மூலம் ₹50 கோடி ஒட்டுமொத்த பொருளாதார தாக்கத்தை உருவாக்கியது.",
+                milestone6Title: "மூலோபாய கூட்டாண்மைகள்",
+                milestone6Date: "அக்டோபர் 2024",
+                milestone6Desc: "அரசு அமைப்புகள், தன்னார்வ தொண்டு நிறுவனங்கள் மற்றும் தொழில்நுட்ப நிறுவனங்கள் உள்ளிட்ட 20+ நிறுவனங்களுடன் கூட்டாண்மை உருவாக்கம்.",
+                partnersTitle: "எங்கள் கூட்டாளர்கள் & பிராண்டிங்",
+                partner1: "கிராமப்புற வளர்ச்சி அமைச்சகம்",
+                partner2: "MLTC நிறுவனம்",
+                partner3: "இஸ்ரோ - விண்வெளி பயன்பாடுகள்",
+                partner4: "இந்திய விவசாய ஆராய்ச்சி கவுன்சில்",
+                partner5: "தேசிய தகவல் மையம்",
+                partner6: "புதிய & புதுப்பிக்கத்தக்க ஆற்றல் அமைச்சகம்",
+                partner7: "தொழில்நுட்ப புதுமை கூட்டாளர்கள்",
+                partner8: "உலகளாவிய நிலைத்தன்மை கூட்டணி",
+                ctaTitle: "இயக்கத்தில் சேரவும்",
+                ctaText: "இந்தியாவின் கிராமப்புற மாற்றப் பயணத்தின் ஒரு பகுதியாக இருங்கள். நீங்கள் ஒரு கிராம சமூகம், தொழில்நுட்ப கூட்டாளர், அரசு அமைப்பு அல்லது தனிப்பட்ட பங்களிப்பாளராக இருந்தாலும், நாளைக்கான நிலையான ஸ்மார்ட் கிராமங்களை உருவாக்குவதில் உங்களுக்கு ஒரு பங்கு உள்ளது.",
+                ctaButton1: "பங்கேற்கவும்",
+                ctaButton2: "எங்களை தொடர்பு கொள்ளவும்",
+                footerAbout: "ஸ்மார்ட் வில்லேஜ் பற்றி",
+                footerAboutText: "AI, IoT மற்றும் நிலையான தொழில்நுட்ப தீர்வுகள் மூலம் கிராமப்புற சமூகங்களுக்கு அதிகாரம் அளித்தல். சிறந்த நாளைக்காக தன்னிறைவு கிராமங்களை உருவாக்குதல்.",
+                pwaBtnText: "செயலியை நிறுவவும்",
+                footerQuickLinks: "விரைவு இணைப்புகள்",
+                footerHome: "முகப்பு",
+                footerAboutLink: "எங்களை பற்றி",
+                footerModules: "தொகுதிகள்",
+                footerModulesSection: "எங்கள் தொகுதிகள்",
+                footerDashboard: "டாஷ்போர்டு",
+                footerNews: "செய்திகள் & புதுப்பிப்புகள்",
+                footerEnergy: "ஸ்மார்ட் எனர்ஜி",
+                footerAgriculture: "ஸ்மார்ட் வேளாண்மை",
+                footerEducation: "மின்-கற்றல்",
+                footerMarketplace: "கிராம சந்தை",
+                footerWaste: "கழிவு மேலாண்மை",
+                footerContact: "எங்களை தொடர்பு கொள்ளவும்",
+                footerEmail: "மின்னஞ்சல்: info@smartvillage.gov.in",
+                footerPhone: "தொலைபேசி: +91 1800-XXX-XXXX",
+                footerAddress: "முகவரி: கிராமப்புற வளர்ச்சி மையம், புது டெல்லி, இந்தியா",
+                footerCopyright: "© 2025 ஸ்மார்ட் வில்லேஜ் சூழலியல். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. | கிராமப்புற இந்தியாவுக்கு அதிகாரம் அளித்தல்"
+            },
+            hi: {
+                logo: "स्मार्ट विलेज",
+                navHome: "होम",
+                navTeam: "टीम",
+                navJourney: "यात्रा",
+                navMilestones: "मील के पत्थर",
+                navPartners: "भागीदार",
+                navContact: "संपर्क",
+                missionVisionTitle: "हमारा मिशन & विज़न",
+                missionTitle: "हमारा मिशन",
+                missionText: "डिजिटल विभाजन को पाटने वाले नवीन प्रौद्योगिकी समाधानों के माध्यम से ग्रामीण समुदायों को सशक्त बनाना। हम AI, IoT और डेटा-संचालित अंतर्दृष्टि का उपयोग करके टिकाऊ पारिस्थितिकी तंत्र बनाने का प्रयास करते हैं जहां गांव आर्थिक, सामाजिक और पर्यावरणीय रूप से फल-फूल सकें।",
+                visionTitle: "हमारा विज़न",
+                visionText: "ग्रामीण भारत को आत्मनिर्भर, डिजिटल रूप से सशक्त स्मार्ट गांवों में बदलना जो विश्व स्तर पर टिकाऊ विकास के मॉडल के रूप में काम करें। हम एक ऐसे भविष्य की कल्पना करते हैं जहां हर गांव को स्वच्छ ऊर्जा, सटीक कृषि, गुणवत्तापूर्ण शिक्षा, पारदर्शी शासन और आर्थिक अवसरों तक पहुंच हो।",
+                teamTitle: "हमारी टीम से मिलें",
+                team1Name: "डॉ. राजेश कुमार",
+                team1Role: "परियोजना निदेशक & IoT विशेषज्ञ",
+                team1Desc: "स्मार्ट इन्फ्रास्ट्रक्चर और IoT समाधानों में 15+ वर्षों के अनुभव के साथ ग्रामीण प्रौद्योगिकी पहलों का नेतृत्व।",
+                team2Name: "प्रिया शर्मा",
+                team2Role: "AI & मशीन लर्निंग लीड",
+                team3Name: "वेंकट रेड्डी",
+                team3Role: "कृषि प्रौद्योगिकी विशेषज्ञ",
+                team3Desc: "पारंपरिक कृषि ज्ञान को आधुनिक सटीक कृषि और टिकाऊ प्रथाओं के साथ जोड़ना।",
+                team4Name: "लक्ष्मी देवी",
+                team4Role: "शिक्षा & प्रशिक्षण समन्वयक",
+                team4Desc: "ग्रामीण समुदायों के लिए समावेशी डिजिटल साक्षरता कार्यक्रमों और कौशल विकास पहलों को डिजाइन करना।",
+                team5Name: "अरुण पटेल",
+                team5Role: "नवीकरणीय ऊर्जा इंजीनियर",
+                team5Desc: "टिकाऊ गांव बिजली के लिए सोलर माइक्रोग्रिड और ऊर्जा प्रबंधन प्रणाली को लागू करना।",
+                team6Name: "स्नेहा मल्होत्रा",
+                team6Role: "समुदाय जुड़ाव प्रबंधक",
+                team6Desc: "जमीनी स्तर की सामुदायिक साझेदारी के माध्यम से विश्वास बनाना और प्रौद्योगिकी अपनाने को सुविधाजनक बनाना।",
+                journeyTitle: "हमारी यात्रा",
+                phase1Title: "विचार & अनुसंधान",
+                phase1Date: "Q1 2023",
+                phase1Desc: "50+ गांवों में व्यापक क्षेत्र अनुसंधान किया, ग्रामीण विकास में प्रौद्योगिकी हस्तक्षेप के लिए प्रमुख चुनौतियों और अवसरों की पहचान की।",
+                phase2Title: "प्रोटोटाइप विकास",
+                phase2Date: "Q2-Q3 2023",
+                phase2Desc: "ऊर्जा निगरानी, कृषि अंतर्दृष्टि और बुनियादी ई-गवर्नेंस के लिए मुख्य मॉड्यूल के साथ MVP बनाया। 5 गांवों में पायलट परीक्षण और सकारात्मक प्रतिक्रिया।",
+                phase3Title: "पूर्ण-स्तरीय विकास",
+                phase3Date: "Q4 2023 - Q2 2024",
+                phase3Desc: "AI-संचालित सुविधाओं, IoT एकीकरण, बहुभाषी समर्थन और गांव समुदायों के लिए व्यापक प्रशिक्षण कार्यक्रमों के साथ प्लेटफ़ॉर्म का विस्तार।",
+                phase4Title: "लॉन्च & विस्तार",
+                phase4Date: "Q3 2024 - वर्तमान",
+                phase4Desc: "100+ गांवों में सफलतापूर्वक तैनात, 50,000+ निवासियों को प्रभावित किया। समुदाय की प्रतिक्रिया और उभरती जरूरतों के आधार पर निरंतर सुधार।",
+                milestonesTitle: "प्रमुख मील के पत्थर",
+                milestone1Title: "राष्ट्रीय नवाचार पुरस्कार",
+                milestone1Date: "दिसंबर 2023",
+                milestone1Desc: "नवीन ग्रामीण प्रौद्योगिकी समाधानों और टिकाऊ विकास प्रभाव के लिए भारत सरकार द्वारा मान्यता।",
+                milestone2Title: "50,000+ उपयोगकर्ता शामिल",
+                milestone2Date: "मार्च 2024",
+                milestone2Desc: "100+ गांवों में 50,000 सक्रिय उपयोगकर्ताओं का मील का पत्थर हासिल किया, 85% संतुष्टि दर और बढ़ती सगाई।",
+                milestone3Title: "10 MW स्वच्छ ऊर्जा",
+                milestone3Date: "जून 2024",
+                milestone3Desc: "10 MW स्वच्छ ऊर्जा उत्पन्न करने वाले सौर बुनियादी ढांचे की स्थापना को सुविधाजनक बनाया, कार्बन फुटप्रिंट को काफी कम किया।",
+                milestone4Title: "डिजिटल साक्षरता कार्यक्रम",
+                milestone4Date: "अगस्त 2024",
+                milestone4Desc: "10,000+ ग्रामीणों को डिजिटल कौशल में प्रशिक्षित किया, सरकारी सेवाओं और ऑनलाइन अवसरों तक बेहतर पहुंच सक्षम की।",
+                milestone5Title: "₹50 करोड़ आर्थिक प्रभाव",
+                milestone5Date: "सितंबर 2024",
+                milestone5Desc: "बेहतर उपज, ऊर्जा बचत और बाजार पहुंच के माध्यम से ₹50 करोड़ का संचयी आर्थिक प्रभाव उत्पन्न किया।",
+                milestone6Title: "रणनीतिक साझेदारी",
+                milestone6Date: "अक्टूबर 2024",
+                milestone6Desc: "सरकारी निकायों, NGOs और प्रौद्योगिकी कंपनियों सहित 20+ संगठनों के साथ साझेदारी की।",
+                partnersTitle: "हमारे भागीदार & ब्रांडिंग",
+                partner1: "ग्रामीण विकास मंत्रालय",
+                partner2: "MLTC संस्थान",
+                partner3: "इसरो - अंतरिक्ष अनुप्रयोग",
+                partner4: "भारतीय कृषि अनुसंधान परिषद",
+                partner5: "राष्ट्रीय सूचना विज्ञान केंद्र",
+                partner6: "नवीन & नवीकरणीय ऊर्जा मंत्रालय",
+                partner7: "प्रौद्योगिकी नवाचार भागीदार",
+                partner8: "वैश्विक स्थिरता गठबंधन",
+                ctaTitle: "आंदोलन में शामिल हों",
+                ctaText: "भारत की ग्रामीण परिवर्तन यात्रा का हिस्सा बनें। चाहे आप एक गांव समुदाय, प्रौद्योगिकी भागीदार, सरकारी निकाय या व्यक्तिगत योगदानकर्ता हों, कल के लिए टिकाऊ स्मार्ट गांवों के निर्माण में आपकी भूमिका है।",
+                ctaButton1: "शामिल हों",
+                ctaButton2: "हमसे संपर्क करें",
+                footerAbout: "स्मार्ट विलेज के बारे में",
+                footerAboutText: "AI, IoT और टिकाऊ प्रौद्योगिकी समाधानों के माध्यम से ग्रामीण समुदायों को सशक्त बनाना। बेहतर कल के लिए आत्मनिर्भर गांवों का निर्माण।",
+                pwaBtnText: "ऐप इंस्टॉल करें",
+                footerQuickLinks: "त्वरित लिंक",
+                footerHome: "होम",
+                footerAboutLink: "हमारे बारे में",
+                footerModules: "मॉड्यूल",
+                footerModulesSection: "हमारे मॉड्यूल",
+                footerDashboard: "डैशबोर्ड",
+                footerNews: "समाचार & अपडेट",
+                footerEnergy: "स्मार्ट एनर्जी",
+                footerAgriculture: "स्मार्ट एग्रीकल्चर",
+                footerEducation: "ई-लर्निंग",
+                footerMarketplace: "गांव का बाज़ार",
+                footerWaste: "अपशिष्ट प्रबंधन",
+                footerContact: "हमसे संपर्क करें",
+                footerEmail: "ईमेल: info@smartvillage.gov.in",
+                footerPhone: "फोन: +91 1800-XXX-XXXX",
+                footerAddress: "पता: ग्रामीण विकास केंद्र, नई दिल्ली, भारत",
+                footerCopyright: "© 2025 स्मार्ट विलेज इकोसिस्टम। सर्वाधिकार सुरक्षित। | ग्रामीण भारत को सशक्त बनाना"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function translatePage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !expanded);
+        });
+        
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+        
+        const langToggle = document.getElementById('lang-toggle');
+        langToggle.addEventListener('change', (e) => {
+            const selectedLang = e.target.value;
+            translatePage(selectedLang);
+        });
+
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (savedLang && translations[savedLang]) {
+            langToggle.value = savedLang;
+            translatePage(savedLang);
+        }
+        
+        const voiceBtn = document.getElementById('voice-btn');
+        let isListening = false;
+        
+        voiceBtn.addEventListener('click', () => {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.lang = currentLang === 'en' ? 'en-US' : currentLang === 'hi' ? 'hi-IN' : currentLang === 'te' ? 'te-IN' : 'ta-IN';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                
+                if (!isListening) {
+                    recognition.start();
+                    isListening = true;
+                    voiceBtn.style.background = 'var(--accent-color)';
+                    
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        console.log('Voice command:', transcript);
+                        isListening = false;
+                        voiceBtn.style.background = '';
+                    };
+                    
+                    recognition.onerror = (event) => {
+                        console.error('Speech recognition error:', event.error);
+                        isListening = false;
+                        voiceBtn.style.background = '';
+                    };
+                    
+                    recognition.onend = () => {
+                        isListening = false;
+                        voiceBtn.style.background = '';
+                    };
+                } else {
+                    recognition.stop();
+                    isListening = false;
+                    voiceBtn.style.background = '';
+                }
+            } else {
+                alert('Voice recognition not supported in this browser. Please use Chrome or Edge.');
+            }
+        });
+        
+        let deferredPrompt;
+        const pwaInstallBtn = document.getElementById('pwa-install');
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            pwaInstallBtn.style.display = 'block';
+        });
+        
+        pwaInstallBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to install prompt: ${outcome}`);
+                deferredPrompt = null;
+                pwaInstallBtn.style.display = 'none';
+            }
+        });
+        
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA installed successfully');
+            pwaInstallBtn.style.display = 'none';
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+        
+        window.addEventListener('offline', () => {
+            const offlineMsg = document.createElement('div');
+            offlineMsg.id = 'offline-msg';
+            offlineMsg.textContent = '📡 You are offline. Some features may be limited.';
+            offlineMsg.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--accent-color);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                z-index: 9999;
+                animation: slideDown 0.3s ease;
+            `;
+            document.body.appendChild(offlineMsg);
+        });
+        
+        window.addEventListener('online', () => {
+            const offlineMsg = document.getElementById('offline-msg');
+            if (offlineMsg) {
+                offlineMsg.remove();
+            }
+        });
+    </script>
+</body>
+</html>
+

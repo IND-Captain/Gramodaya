@@ -1,0 +1,1644 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Village Job & Skill Hub - Smart Village Ecosystem</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.job-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.job-title {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.job-company {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.job-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.badge-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.badge-info {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.search-bar {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.course-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p, .footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--dark-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.close-modal {
+    background: transparent;
+    border: none;
+    color: var(--gray-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--light-text);
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--hover-shadow);
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    z-index: 3000;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .filters, .search-bar {
+        flex-direction: column;
+    }
+    
+    .job-header {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="education.html" data-translate="navEducation">Education</a></li>
+        <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="waste.html" data-translate="navWaste">Waste</a></li>
+        <li><a href="jobs.html" class="active" data-translate="navJobs">Jobs</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="voice-btn" title="Voice Search">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="jobsTitle">💼 Village Job & Skill Hub</h1>
+    <p data-translate="jobsSubtitle">Create local employment and digital opportunities for village youth</p>
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="browse" data-translate="btnBrowse">📢 Browse Jobs</button>
+        <button class="menu-btn" data-section="apply" data-translate="btnApply">📝 Apply</button>
+        <button class="menu-btn" data-section="skills" data-translate="btnSkills">📚 Skills</button>
+        <button class="menu-btn" data-section="profile" data-translate="btnProfile">👤 Profile</button>
+        <button class="menu-btn" data-section="my-applications" data-translate="btnApplications">📋 Applications</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="browse">
+        <h2 class="section-title" data-translate="browseTitle">Browse Job Opportunities</h2>
+        
+        <div class="grid stats-grid">
+            <div class="card stat-card">
+                <div class="stat-value" id="active-jobs-count">48</div>
+                <p style="color: var(--gray-text);" data-translate="activeJobs">Active Jobs</p>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-value" id="applicants-count">1,250</div>
+                <p style="color: var(--gray-text);" data-translate="applicants">Total Applicants</p>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-value" id="placed-count">320</div>
+                <p style="color: var(--gray-text);" data-translate="placed">People Placed</p>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <div class="search-bar">
+                <input class="input" type="text" id="job-search" placeholder="Search jobs..." data-translate-placeholder="searchPlaceholder">
+                <button class="btn btn-primary" onclick="searchJobs()" data-translate="btnSearch">Search</button>
+            </div>
+            
+            <select class="input" id="filter-type" style="max-width: 200px;" onchange="filterJobs()">
+                <option value="all" data-translate="filterAll">All Types</option>
+                <option value="farming" data-translate="filterFarming">Farming</option>
+                <option value="solar" data-translate="filterSolar">Solar/Energy</option>
+                <option value="teaching" data-translate="filterTeaching">Teaching</option>
+                <option value="digital" data-translate="filterDigital">Digital Work</option>
+                <option value="skilled" data-translate="filterSkilled">Skilled Labor</option>
+            </select>
+            
+            <select class="input" id="filter-language" style="max-width: 200px;" onchange="filterJobs()">
+                <option value="all" data-translate="filterLangAll">All Languages</option>
+                <option value="en" data-translate="langEnglish">English</option>
+                <option value="te" data-translate="langTelugu">Telugu</option>
+                <option value="ta" data-translate="langTamil">Tamil</option>
+                <option value="hi" data-translate="langHindi">Hindi</option>
+            </select>
+        </div>
+        
+        <div id="jobs-list" class="grid">
+        </div>
+    </div>
+
+    <div class="section-content" id="apply">
+        <h2 class="section-title" data-translate="applyTitle">Job Application Form</h2>
+        <div class="card">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <label data-translate="labelName">Full Name</label>
+                    <input class="input" type="text" id="apply-name" placeholder="Your full name">
+                </div>
+                <div>
+                    <label data-translate="labelEmail">Email</label>
+                    <input class="input" type="email" id="apply-email" placeholder="your@email.com">
+                </div>
+                <div>
+                    <label data-translate="labelPhone">Phone Number</label>
+                    <input class="input" type="tel" id="apply-phone" placeholder="+91 1234567890">
+                </div>
+                <div>
+                    <label data-translate="labelAge">Age</label>
+                    <input class="input" type="number" id="apply-age" min="18" max="65">
+                </div>
+                <div>
+                    <label data-translate="labelEducation">Highest Education</label>
+                    <select class="input" id="apply-education">
+                        <option value="10th" data-translate="edu10">10th Pass</option>
+                        <option value="12th" data-translate="edu12">12th Pass</option>
+                        <option value="diploma" data-translate="eduDiploma">Diploma</option>
+                        <option value="graduate" data-translate="eduGraduate">Graduate</option>
+                        <option value="postgraduate" data-translate="eduPostgrad">Post Graduate</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelJobType">Interested Job Type</label>
+                    <select class="input" id="apply-job-type">
+                        <option value="farming" data-translate="filterFarming">Farming</option>
+                        <option value="solar" data-translate="filterSolar">Solar/Energy</option>
+                        <option value="teaching" data-translate="filterTeaching">Teaching</option>
+                        <option value="digital" data-translate="filterDigital">Digital Work</option>
+                        <option value="skilled" data-translate="filterSkilled">Skilled Labor</option>
+                    </select>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelSkills">Your Skills (comma separated)</label>
+                    <input class="input" type="text" id="apply-skills" placeholder="e.g., Computer, English, Farming, Solar...">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelExperience">Work Experience</label>
+                    <textarea class="input" id="apply-experience" placeholder="Describe your previous work experience..."></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelResume">Upload Resume (Optional)</label>
+                    <input class="input" type="file" id="apply-resume" accept=".pdf,.doc,.docx">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="submitApplication()" data-translate="btnSubmitApp">Submit Application</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="skills">
+        <h2 class="section-title" data-translate="skillsTitle">Skill Development Courses</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="skillsDesc">Complete courses to earn certificates and eco-points for the leaderboard!</p>
+        
+        <div class="grid course-grid" id="courses-list">
+        </div>
+    </div>
+
+    <div class="section-content" id="profile">
+        <h2 class="section-title" data-translate="profileTitle">Build Your Profile/Resume</h2>
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="personalInfo">Personal Information</h3>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <label data-translate="labelName">Full Name</label>
+                    <input class="input" type="text" id="profile-name" placeholder="Your full name">
+                </div>
+                <div>
+                    <label data-translate="labelEmail">Email</label>
+                    <input class="input" type="email" id="profile-email" placeholder="your@email.com">
+                </div>
+                <div>
+                    <label data-translate="labelPhone">Phone Number</label>
+                    <input class="input" type="tel" id="profile-phone" placeholder="+91 1234567890">
+                </div>
+                <div>
+                    <label data-translate="labelAddress">Address</label>
+                    <input class="input" type="text" id="profile-address" placeholder="Village, District">
+                </div>
+                <div>
+                    <label data-translate="labelEducation">Education</label>
+                    <input class="input" type="text" id="profile-education" placeholder="e.g., 12th Pass, Graduate">
+                </div>
+                <div>
+                    <label data-translate="labelSkills">Skills</label>
+                    <input class="input" type="text" id="profile-skills" placeholder="e.g., Computer, English, Farming">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelBio">About You</label>
+                    <textarea class="input" id="profile-bio" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelExperience">Work Experience</label>
+                    <textarea class="input" id="profile-experience" placeholder="List your work experience..."></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelPhoto">Profile Photo (Optional)</label>
+                    <input class="input" type="file" id="profile-photo" accept="image/*">
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="saveProfile()" data-translate="btnSave">Save Profile</button>
+                <button class="btn btn-outline" onclick="downloadResume()" data-translate="btnDownload">📥 Download Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="my-applications">
+        <h2 class="section-title" data-translate="applicationsTitle">My Job Applications</h2>
+        <div id="applications-list" class="grid">
+        </div>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+        <a href="education.html" data-translate="navEducation">Education</a>
+        <a href="marketplace.html" data-translate="navMarketplace">Marketplace</a>
+        <a href="waste.html" data-translate="navWaste">Waste Management</a>
+        <a href="jobs.html" data-translate="navJobs">Jobs & Skills</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="modal" id="job-details-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-job-title">Job Details</h3>
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="modal-job-content">
+        </div>
+    </div>
+</div>
+
+<div class="notification" id="notification">
+    <span id="notification-text"></span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navAbout: "About",
+        navEnergy: "Energy",
+        navAgriculture: "Agriculture",
+        navEducation: "Education",
+        navMarketplace: "Marketplace",
+        navWaste: "Waste",
+        navJobs: "Jobs",
+        navContact: "Contact",
+        jobsTitle: "💼 Village Job & Skill Hub",
+        jobsSubtitle: "Create local employment and digital opportunities for village youth",
+        btnBrowse: "📢 Browse Jobs",
+        btnApply: "📝 Apply",
+        btnSkills: "📚 Skills",
+        btnProfile: "👤 Profile",
+        btnApplications: "📋 Applications",
+        browseTitle: "Browse Job Opportunities",
+        activeJobs: "Active Jobs",
+        applicants: "Total Applicants",
+        placed: "People Placed",
+        searchPlaceholder: "Search jobs...",
+        btnSearch: "Search",
+        filterAll: "All Types",
+        filterFarming: "Farming",
+        filterSolar: "Solar/Energy",
+        filterTeaching: "Teaching",
+        filterDigital: "Digital Work",
+        filterSkilled: "Skilled Labor",
+        filterLangAll: "All Languages",
+        langEnglish: "English",
+        langTelugu: "Telugu",
+        langTamil: "Tamil",
+        langHindi: "Hindi",
+        job1: "Solar Panel Technician",
+        job2: "Organic Farm Assistant",
+        job3: "Digital Content Creator",
+        job4: "Community Teacher",
+        badgeNew: "New",
+        badgeUrgent: "Urgent",
+        badgeRemote: "Remote",
+        btnApplyNow: "Apply Now",
+        btnDetails: "View Details",
+        applyTitle: "Job Application Form",
+        labelName: "Full Name",
+        labelEmail: "Email",
+        labelPhone: "Phone Number",
+        labelAge: "Age",
+        labelEducation: "Highest Education",
+        edu10: "10th Pass",
+        edu12: "12th Pass",
+        eduDiploma: "Diploma",
+        eduGraduate: "Graduate",
+        eduPostgrad: "Post Graduate",
+        labelJobType: "Interested Job Type",
+        labelSkills: "Your Skills (comma separated)",
+        labelExperience: "Work Experience",
+        labelResume: "Upload Resume (Optional)",
+        btnSubmitApp: "Submit Application",
+        skillsTitle: "Skill Development Courses",
+        skillsDesc: "Complete courses to earn certificates and eco-points for the leaderboard!",
+        course1: "Basic Computer Skills",
+        course2: "English Speaking",
+        course3: "Solar Installation",
+        course4: "Organic Farming",
+        course5: "Digital Marketing",
+        course6: "Basic Electrical Work",
+        btnStartCourse: "Start Course",
+        linkEducation: "→ Go to Education Hub",
+        linkAgriculture: "→ Go to Agriculture Hub",
+        profileTitle: "Build Your Profile/Resume",
+        personalInfo: "Personal Information",
+        labelAddress: "Address",
+        labelBio: "About You",
+        labelPhoto: "Profile Photo (Optional)",
+        btnSave: "Save Profile",
+        btnDownload: "📥 Download Resume",
+        applicationsTitle: "My Job Applications",
+        statusUnderReview: "Under Review",
+        statusShortlisted: "Shortlisted",
+        appliedOn: "Applied on:",
+        status: "Status:",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerQuickLinks: "Quick Links",
+        footerContact: "Contact Us",
+        footerEmail: "Email: info@smartvillage.gov.in",
+        footerPhone: "Phone: +91 1800-XXX-XXXX",
+        footerAddress: "Address: Rural Development Center, New Delhi, India",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved."
+    },
+    te: {
+        navJobs: "ఉద్యోగాలు",
+        jobsTitle: "💼 గ్రామ ఉద్యోగ & నైపుణ్య కేంద్రం",
+        jobsSubtitle: "గ్రామ యువతకు స్థానిక ఉపాధి మరియు డిజిటల్ అవకాశాలను సృష్టించండి",
+        btnBrowse: "📢 ఉద్యోగాలు బ్రౌజ్ చేయండి",
+        btnApply: "📝 దరఖాస్తు చేసుకోండి",
+        btnSkills: "📚 నైపుణ్యాలు",
+        btnProfile: "👤 ప్రొఫైల్",
+        btnApplications: "📋 దరఖాస్తులు"
+    },
+    ta: {
+        navJobs: "வேலைகள்",
+        jobsTitle: "💼 கிராம வேலை & திறன் மையம்",
+        jobsSubtitle: "கிராம இளைஞர்களுக்கு உள்ளூர் வேலைவாய்ப்பு மற்றும் டிஜிட்டல் வாய்ப்புகளை உருவாக்குங்கள்",
+        btnBrowse: "📢 வேலைகளை உலாவவும்",
+        btnApply: "📝 விண்ணப்பிக்கவும்",
+        btnSkills: "📚 திறன்கள்",
+        btnProfile: "👤 சுயவிவரம்",
+        btnApplications: "📋 விண்ணப்பங்கள்"
+    },
+    hi: {
+        navJobs: "नौकरियां",
+        jobsTitle: "💼 ग्राम नौकरी & कौशल केंद्र",
+        jobsSubtitle: "गांव के युवाओं के लिए स्थानीय रोजगार और डिजिटल अवसर बनाएं",
+        btnBrowse: "📢 नौकरियां ब्राउज़ करें",
+        btnApply: "📝 आवेदन करें",
+        btnSkills: "📚 कौशल",
+        btnProfile: "👤 प्रोफ़ाइल",
+        btnApplications: "📋 आवेदन"
+    }
+};
+
+let currentLang = 'en';
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    
+    document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-translate-placeholder');
+        if (translations[lang] && translations[lang][key]) {
+            el.placeholder = translations[lang][key];
+        }
+    });
+    
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+const menuBtns = document.querySelectorAll('.menu-btn');
+const sections = document.querySelectorAll('.section-content');
+
+menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach(section => section.classList.remove('active'));
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+    });
+});
+
+const jobsData = [
+    {
+        id: 1,
+        title: "Solar Panel Technician",
+        company: "Smart Village Energy Solutions",
+        location: "Local Village",
+        salary: "₹15,000-20,000/month",
+        type: "Full Time",
+        description: "Install and maintain solar panels. Training provided. Basic technical knowledge required.",
+        category: "solar",
+        language: "en",
+        badges: ["New", "Technical"],
+        postedDate: "2025-09-15"
+    },
+    {
+        id: 2,
+        title: "Organic Farm Assistant",
+        company: "Green Valley Organic Farms",
+        location: "5 km from village",
+        salary: "₹12,000-15,000/month",
+        type: "Full Time",
+        description: "Help with organic farming operations. Knowledge of sustainable agriculture preferred.",
+        category: "farming",
+        language: "en",
+        badges: ["Urgent", "Local"],
+        postedDate: "2025-09-10"
+    },
+    {
+        id: 3,
+        title: "Digital Content Creator",
+        company: "Village Media Network",
+        location: "Work from Home",
+        salary: "₹10,000-18,000/month",
+        type: "Flexible",
+        description: "Create social media content about village life. Smartphone and internet required.",
+        category: "digital",
+        language: "en",
+        badges: ["Remote", "Creative"],
+        postedDate: "2025-09-20"
+    },
+    {
+        id: 4,
+        title: "Community Teacher",
+        company: "Smart Village Education Hub",
+        location: "Local Village",
+        salary: "₹18,000-25,000/month",
+        type: "Part Time",
+        description: "Teach digital literacy and basic skills to village students. Graduate degree required.",
+        category: "teaching",
+        language: "en",
+        badges: ["New", "Impact"],
+        postedDate: "2025-09-25"
+    },
+    {
+        id: 5,
+        title: "Electrical Maintenance",
+        company: "Village Power Solutions",
+        location: "Local Village",
+        salary: "₹14,000-18,000/month",
+        type: "Full Time",
+        description: "Maintain electrical systems in the village. Basic electrical knowledge required.",
+        category: "skilled",
+        language: "en",
+        badges: ["Technical"],
+        postedDate: "2025-09-05"
+    },
+    {
+        id: 6,
+        title: "E-commerce Assistant",
+        company: "Village Marketplace",
+        location: "Work from Home",
+        salary: "₹8,000-12,000/month",
+        type: "Part Time",
+        description: "Help local artisans sell products online. Computer skills required.",
+        category: "digital",
+        language: "en",
+        badges: ["Remote"],
+        postedDate: "2025-09-18"
+    }
+];
+
+const coursesData = [
+    {
+        id: 1,
+        title: "Basic Computer Skills",
+        icon: "💻",
+        description: "Learn typing, Microsoft Office, email, and internet basics",
+        duration: "4 weeks",
+        points: 100,
+        category: "digital",
+        link: "education.html"
+    },
+    {
+        id: 2,
+        title: "English Speaking",
+        icon: "🗣️",
+        description: "Improve spoken English for better job opportunities",
+        duration: "6 weeks",
+        points: 120,
+        category: "digital",
+        link: "education.html"
+    },
+    {
+        id: 3,
+        title: "Solar Installation",
+        icon: "⚡",
+        description: "Learn to install and maintain solar panels professionally",
+        duration: "8 weeks",
+        points: 150,
+        category: "solar",
+        link: "education.html"
+    },
+    {
+        id: 4,
+        title: "Organic Farming",
+        icon: "🌱",
+        description: "Modern sustainable farming techniques and practices",
+        duration: "10 weeks",
+        points: 180,
+        category: "farming",
+        link: "agriculture.html"
+    },
+    {
+        id: 5,
+        title: "Digital Marketing",
+        icon: "📱",
+        description: "Social media, content creation, and online promotion",
+        duration: "6 weeks",
+        points: 140,
+        category: "digital",
+        link: "education.html"
+    },
+    {
+        id: 6,
+        title: "Basic Electrical Work",
+        icon: "🔧",
+        description: "Electrical repairs, wiring, and safety protocols",
+        duration: "8 weeks",
+        points: 160,
+        category: "skilled",
+        link: "education.html"
+    }
+];
+
+function renderJobs(jobsToRender = jobsData) {
+    const jobsList = document.getElementById('jobs-list');
+    jobsList.innerHTML = '';
+    
+    jobsToRender.forEach(job => {
+        const jobCard = document.createElement('div');
+        jobCard.className = 'card job-card';
+        
+        const badgesHTML = job.badges.map(badge => {
+            let badgeClass = 'badge-info';
+            if (badge === 'New') badgeClass = 'badge-success';
+            if (badge === 'Urgent') badgeClass = 'badge-warning';
+            return `<span class="badge ${badgeClass}">${badge}</span>`;
+        }).join('');
+        
+        jobCard.innerHTML = `
+            <div class="job-header">
+                <div>
+                    <h3 class="job-title">${job.title}</h3>
+                    <p class="job-company">${job.company}</p>
+                </div>
+                ${badgesHTML}
+            </div>
+            <div class="job-details">
+                <span>📍 ${job.location}</span>
+                <span>💰 ${job.salary}</span>
+                <span>⏰ ${job.type}</span>
+            </div>
+            <p style="color: var(--gray-text);">${job.description}</p>
+            <div>
+                <button class="btn btn-primary" onclick="applyJob(${job.id})" data-translate="btnApplyNow">Apply Now</button>
+                <button class="btn btn-outline" onclick="viewDetails(${job.id})" data-translate="btnDetails">View Details</button>
+            </div>
+        `;
+        
+        jobsList.appendChild(jobCard);
+    });
+    
+    document.getElementById('active-jobs-count').textContent = jobsToRender.length;
+}
+
+function searchJobs() {
+    const query = document.getElementById('job-search').value.toLowerCase();
+    const typeFilter = document.getElementById('filter-type').value;
+    const langFilter = document.getElementById('filter-language').value;
+    
+    let filteredJobs = jobsData.filter(job => {
+        const matchesQuery = !query || 
+            job.title.toLowerCase().includes(query) || 
+            job.company.toLowerCase().includes(query) || 
+            job.description.toLowerCase().includes(query);
+            
+        const matchesType = typeFilter === 'all' || job.category === typeFilter;
+        const matchesLang = langFilter === 'all' || job.language === langFilter;
+        
+        return matchesQuery && matchesType && matchesLang;
+    });
+    
+    renderJobs(filteredJobs);
+    
+    if (filteredJobs.length === 0) {
+        document.getElementById('jobs-list').innerHTML = '<div class="card"><p>No jobs found matching your criteria. Try adjusting your filters.</p></div>';
+    }
+}
+
+function filterJobs() {
+    searchJobs();
+}
+
+function applyJob(jobId) {
+    const job = jobsData.find(j => j.id === jobId);
+    if (!job) return;
+    
+    document.querySelector('[data-section="apply"]').click();
+    document.getElementById('apply-job-type').value = job.category;
+    
+    showNotification(`Ready to apply for: ${job.title}`);
+}
+
+function viewDetails(jobId) {
+    const job = jobsData.find(j => j.id === jobId);
+    if (!job) return;
+    
+    document.getElementById('modal-job-title').textContent = job.title;
+    
+    const badgesHTML = job.badges.map(badge => {
+        let badgeClass = 'badge-info';
+        if (badge === 'New') badgeClass = 'badge-success';
+        if (badge === 'Urgent') badgeClass = 'badge-warning';
+        return `<span class="badge ${badgeClass}">${badge}</span>`;
+    }).join('');
+    
+    document.getElementById('modal-job-content').innerHTML = `
+        <div class="job-header">
+            <div>
+                <h3 class="job-title">${job.title}</h3>
+                <p class="job-company">${job.company}</p>
+            </div>
+            ${badgesHTML}
+        </div>
+        <div class="job-details">
+            <span>📍 ${job.location}</span>
+            <span>💰 ${job.salary}</span>
+            <span>⏰ ${job.type}</span>
+            <span>📅 Posted: ${job.postedDate}</span>
+        </div>
+        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--primary-color);">Job Description</h4>
+        <p style="color: var(--gray-text); margin-bottom: 1.5rem;">${job.description}</p>
+        <h4 style="margin-bottom: 0.5rem; color: var(--primary-color);">Requirements</h4>
+        <ul style="color: var(--gray-text); margin-bottom: 1.5rem; padding-left: 1.5rem;">
+            <li>Age: 18-45 years</li>
+            <li>Basic ${job.category} knowledge preferred</li>
+            <li>Good communication skills</li>
+            <li>Willingness to learn and adapt</li>
+        </ul>
+        <h4 style="margin-bottom: 0.5rem; color: var(--primary-color);">Benefits</h4>
+        <ul style="color: var(--gray-text); margin-bottom: 1.5rem; padding-left: 1.5rem;">
+            <li>On-the-job training provided</li>
+            <li>Competitive salary</li>
+            <li>Work-life balance</li>
+            <li>Opportunity for growth</li>
+        </ul>
+        <div style="margin-top: 1.5rem;">
+            <button class="btn btn-primary" onclick="applyJob(${job.id}); closeModal();">Apply Now</button>
+        </div>
+    `;
+    
+    document.getElementById('job-details-modal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('job-details-modal').style.display = 'none';
+}
+
+function submitApplication() {
+    const name = document.getElementById('apply-name').value;
+    const email = document.getElementById('apply-email').value;
+    const phone = document.getElementById('apply-phone').value;
+    const age = document.getElementById('apply-age').value;
+    const education = document.getElementById('apply-education').value;
+    const jobType = document.getElementById('apply-job-type').value;
+    const skills = document.getElementById('apply-skills').value;
+    const experience = document.getElementById('apply-experience').value;
+    
+    if (!name || !email || !phone || !age) {
+        showNotification('Please fill in all required fields', 'error');
+        return;
+    }
+    
+    const application = {
+        id: Date.now(),
+        name,
+        email,
+        phone,
+        age,
+        education,
+        jobType,
+        skills,
+        experience,
+        date: new Date().toISOString().split('T')[0],
+        status: 'Under Review'
+    };
+    
+    let applications = JSON.parse(localStorage.getItem('jobApplications')) || [];
+    applications.push(application);
+    localStorage.setItem('jobApplications', JSON.stringify(applications));
+    
+    document.getElementById('apply-name').value = '';
+    document.getElementById('apply-email').value = '';
+    document.getElementById('apply-phone').value = '';
+    document.getElementById('apply-age').value = '';
+    document.getElementById('apply-education').value = '10th';
+    document.getElementById('apply-job-type').value = 'farming';
+    document.getElementById('apply-skills').value = '';
+    document.getElementById('apply-experience').value = '';
+    
+    showNotification('Application submitted successfully! You will receive a confirmation email shortly.');
+    
+    document.querySelector('[data-section="my-applications"]').click();
+    renderApplications();
+}
+
+function renderApplications() {
+    const applicationsList = document.getElementById('applications-list');
+    const applications = JSON.parse(localStorage.getItem('jobApplications')) || [];
+    
+    if (applications.length === 0) {
+        applicationsList.innerHTML = '<div class="card"><p>You have not submitted any applications yet.</p></div>';
+        return;
+    }
+    
+    applicationsList.innerHTML = '';
+    
+    applications.forEach(app => {
+        const appCard = document.createElement('div');
+        appCard.className = 'card';
+        
+        let statusBadge = 'badge-warning';
+        if (app.status === 'Shortlisted') statusBadge = 'badge-success';
+        if (app.status === 'Rejected') statusBadge = 'badge-info';
+        
+        const jobTitle = app.jobType.charAt(0).toUpperCase() + app.jobType.slice(1) + ' Position';
+        
+        appCard.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <div>
+                    <h3 style="color: var(--primary-color);">${jobTitle}</h3>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">Application ID: ${app.id}</p>
+                </div>
+                <span class="badge ${statusBadge}">${app.status}</span>
+            </div>
+            <p><strong data-translate="appliedOn">Applied on:</strong> ${app.date}</p>
+            <p><strong data-translate="status">Status:</strong> ${app.status === 'Under Review' ? 'Application received, reviewing candidates' : 
+                app.status === 'Shortlisted' ? 'Interview scheduled for next week' : 
+                'Thank you for your interest. This position is not a match at this time.'}</p>
+            <div style="margin-top: 1rem;">
+                <button class="btn btn-outline" onclick="withdrawApplication(${app.id})">Withdraw Application</button>
+            </div>
+        `;
+        
+        applicationsList.appendChild(appCard);
+    });
+}
+
+function withdrawApplication(appId) {
+    if (confirm('Are you sure you want to withdraw this application?')) {
+        let applications = JSON.parse(localStorage.getItem('jobApplications')) || [];
+        applications = applications.filter(app => app.id !== appId);
+        localStorage.setItem('jobApplications', JSON.stringify(applications));
+        
+        showNotification('Application withdrawn successfully');
+        renderApplications();
+    }
+}
+
+function renderCourses() {
+    const coursesList = document.getElementById('courses-list');
+    coursesList.innerHTML = '';
+    
+    coursesData.forEach(course => {
+        const courseCard = document.createElement('div');
+        courseCard.className = 'card';
+        
+        const linkText = course.category === 'farming' ? 'linkAgriculture' : 'linkEducation';
+        const linkHref = course.category === 'farming' ? 'agriculture.html' : 'education.html';
+        
+        courseCard.innerHTML = `
+            <div style="font-size: 3rem; margin-bottom: 1rem; text-align: center;">${course.icon}</div>
+            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">${course.title}</h3>
+            <p style="color: var(--gray-text); margin-bottom: 1rem;">${course.description}</p>
+            <div style="margin-bottom: 1rem;">
+                <span class="badge badge-info">Duration: ${course.duration}</span>
+                <span class="badge badge-success">+${course.points} Points</span>
+            </div>
+            <button class="btn btn-primary" onclick="startCourse(${course.id})" data-translate="btnStartCourse">Start Course</button>
+            <a href="${linkHref}" style="display: inline-block; margin-top: 0.5rem; color: var(--secondary-color);" data-translate="${linkText}">→ Go to ${course.category === 'farming' ? 'Agriculture' : 'Education'} Hub</a>
+        `;
+        
+        coursesList.appendChild(courseCard);
+    });
+}
+
+function startCourse(courseId) {
+    const course = coursesData.find(c => c.id === courseId);
+    if (!course) return;
+    
+    let enrolledCourses = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+    
+    if (enrolledCourses.includes(courseId)) {
+        showNotification(`You are already enrolled in ${course.title}`);
+        return;
+    }
+    
+    enrolledCourses.push(courseId);
+    localStorage.setItem('enrolledCourses', JSON.stringify(enrolledCourses));
+    
+    showNotification(`Successfully enrolled in ${course.title}! You will earn ${course.points} eco-points upon completion.`);
+    
+    setTimeout(() => {
+        window.location.href = course.category === 'farming' ? 'agriculture.html' : 'education.html';
+    }, 1500);
+}
+
+function saveProfile() {
+    const name = document.getElementById('profile-name').value;
+    const email = document.getElementById('profile-email').value;
+    const phone = document.getElementById('profile-phone').value;
+    const address = document.getElementById('profile-address').value;
+    const education = document.getElementById('profile-education').value;
+    const skills = document.getElementById('profile-skills').value;
+    const bio = document.getElementById('profile-bio').value;
+    const experience = document.getElementById('profile-experience').value;
+    
+    if (!name || !email) {
+        showNotification('Please fill in name and email at minimum', 'error');
+        return;
+    }
+    
+    const profile = {
+        name,
+        email,
+        phone,
+        address,
+        education,
+        skills,
+        bio,
+        experience,
+        savedAt: new Date().toISOString()
+    };
+    
+    localStorage.setItem('jobProfile', JSON.stringify(profile));
+    showNotification('Profile saved successfully!');
+}
+
+function downloadResume() {
+    const profile = JSON.parse(localStorage.getItem('jobProfile'));
+    
+    if (!profile) {
+        showNotification('Please save your profile first', 'error');
+        return;
+    }
+    
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    doc.setFontSize(20);
+    doc.text('Resume', 105, 20, { align: 'center' });
+    
+    doc.setFontSize(12);
+    doc.text(`Name: ${profile.name}`, 20, 40);
+    doc.text(`Email: ${profile.email}`, 20, 50);
+    doc.text(`Phone: ${profile.phone}`, 20, 60);
+    
+    if (profile.address) {
+        doc.text(`Address: ${profile.address}`, 20, 70);
+    }
+    
+    if (profile.education) {
+        doc.text(`Education: ${profile.education}`, 20, 80);
+    }
+    
+    if (profile.skills) {
+        doc.text(`Skills: ${profile.skills}`, 20, 90);
+    }
+    
+    if (profile.bio) {
+        doc.text('About:', 20, 100);
+        const splitBio = doc.splitTextToSize(profile.bio, 170);
+        doc.text(splitBio, 20, 110);
+    }
+    
+    if (profile.experience) {
+        doc.text('Experience:', 20, 130);
+        const splitExp = doc.splitTextToSize(profile.experience, 170);
+        doc.text(splitExp, 20, 140);
+    }
+    
+    doc.save(`${profile.name}_Resume.pdf`);
+    showNotification('Resume downloaded successfully!');
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notification-text');
+    
+    notificationText.textContent = message;
+    
+    if (type === 'error') {
+        notification.style.background = 'var(--accent-color)';
+    } else {
+        notification.style.background = 'var(--primary-color)';
+    }
+    
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+const langToggle = document.getElementById('lang-toggle');
+langToggle.addEventListener('change', (e) => {
+    translatePage(e.target.value);
+});
+
+const savedLang = localStorage.getItem('preferredLanguage');
+if (savedLang && translations[savedLang]) {
+    langToggle.value = savedLang;
+    translatePage(savedLang);
+}
+
+const savedProfile = localStorage.getItem('jobProfile');
+if (savedProfile) {
+    const profile = JSON.parse(savedProfile);
+    document.getElementById('profile-name').value = profile.name || '';
+    document.getElementById('profile-email').value = profile.email || '';
+    document.getElementById('profile-phone').value = profile.phone || '';
+    document.getElementById('profile-address').value = profile.address || '';
+    document.getElementById('profile-education').value = profile.education || '';
+    document.getElementById('profile-skills').value = profile.skills || '';
+    document.getElementById('profile-bio').value = profile.bio || '';
+    document.getElementById('profile-experience').value = profile.experience || '';
+}
+
+const voiceBtn = document.getElementById('voice-btn');
+voiceBtn.addEventListener('click', () => {
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = currentLang === 'en' ? 'en-US' : 
+                           currentLang === 'hi' ? 'hi-IN' : 
+                           currentLang === 'te' ? 'te-IN' : 'ta-IN';
+        
+        recognition.onstart = () => {
+            showNotification('Listening... Speak now');
+        };
+        
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript.toLowerCase();
+            document.getElementById('job-search').value = transcript;
+            searchJobs();
+            showNotification(`Searching for: ${transcript}`);
+        };
+        
+        recognition.onerror = (event) => {
+            showNotification('Voice recognition error. Please try again.', 'error');
+        };
+        
+        recognition.start();
+    } else {
+        showNotification('Voice search not supported. Please use Chrome or Edge browser.', 'error');
+    }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    renderJobs();
+    renderCourses();
+    renderApplications();
+});
+
+window.addEventListener('click', (event) => {
+    const modal = document.getElementById('job-details-modal');
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+</script>
+</body>
+</html>

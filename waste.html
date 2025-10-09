@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Waste-to-Wealth Tracker - Smart Village Ecosystem</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--gray-text);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.badge-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.badge-gold {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.leaderboard-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.rank {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 50px;
+    text-align: center;
+}
+
+.rank.gold {
+    color: #ffd700;
+}
+
+.rank.silver {
+    color: #c0c0c0;
+}
+
+.rank.bronze {
+    color: #cd7f32;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.tips-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.tip-card {
+    text-align: center;
+}
+
+.tip-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p, .footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--dark-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--hover-shadow);
+    z-index: 3000;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.achievement {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.achievement-icon {
+    font-size: 2rem;
+}
+
+.achievement-info h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.achievement-info p {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.schedule-day {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.schedule-time {
+    color: var(--gray-text);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .leaderboard-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="education.html" data-translate="navEducation">Education</a></li>
+        <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="waste.html" class="active" data-translate="navWaste">Waste</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="profile-btn" title="User Profile">👤</button>
+        <button class="btn-icon" id="voice-btn" title="Voice Assistant">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="wasteTitle">♻️ Waste-to-Wealth Tracker</h1>
+    <p data-translate="wasteSubtitle">Clean village, sustainable future, earn eco-points for green actions!</p>
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="overview" data-translate="btnOverview">📊 Overview</button>
+        <button class="menu-btn" data-section="log" data-translate="btnLog">📝 Log Waste</button>
+        <button class="menu-btn" data-section="trends" data-translate="btnTrends">📈 Trends</button>
+        <button class="menu-btn" data-section="rewards" data-translate="btnRewards">🏅 Rewards</button>
+        <button class="menu-btn" data-section="recycling" data-translate="btnRecycling">🔁 Recycling Info</button>
+        <button class="menu-btn" data-section="tips" data-translate="btnTips">🧠 Eco Tips</button>
+        <button class="menu-btn" data-section="leaderboard" data-translate="btnLeaderboard">🏆 Leaderboard</button>
+        <button class="menu-btn" data-section="achievements" data-translate="btnAchievements">🏆 Achievements</button>
+        <button class="menu-btn" data-section="schedule" data-translate="btnSchedule">📅 Collection Schedule</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="overview">
+        <h2 class="section-title" data-translate="overviewTitle">Waste Management Overview</h2>
+        <div class="grid stats-grid">
+            <div class="card">
+                <div class="stat-icon">🗑️</div>
+                <div class="stat-value" id="total-waste">0 kg</div>
+                <div class="stat-label" data-translate="totalWaste">Total Waste This Month</div>
+            </div>
+            
+            <div class="card">
+                <div class="stat-icon">♻️</div>
+                <div class="stat-value" id="recycled">0 kg</div>
+                <div class="stat-label" data-translate="recycled">Recycled Waste</div>
+            </div>
+            
+            <div class="card">
+                <div class="stat-icon">🌟</div>
+                <div class="stat-value" id="eco-points">0</div>
+                <div class="stat-label" data-translate="ecoPoints">Eco Points Earned</div>
+            </div>
+            
+            <div class="card">
+                <div class="stat-icon">🌱</div>
+                <div class="stat-value" id="co2-saved">0 kg</div>
+                <div class="stat-label" data-translate="co2Saved">CO₂ Saved</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="log">
+        <h2 class="section-title" data-translate="logTitle">Log Your Waste</h2>
+        <div class="card">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <label data-translate="labelWasteType">Waste Type</label>
+                    <select class="input" id="waste-type">
+                        <option value="organic" data-translate="typeOrganic">Organic/Food Waste</option>
+                        <option value="plastic" data-translate="typePlastic">Plastic</option>
+                        <option value="paper" data-translate="typePaper">Paper/Cardboard</option>
+                        <option value="glass" data-translate="typeGlass">Glass</option>
+                        <option value="metal" data-translate="typeMetal">Metal</option>
+                        <option value="ewaste" data-translate="typeEwaste">E-Waste</option>
+                        <option value="other" data-translate="typeOther">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label data-translate="labelWeight">Weight (kg)</label>
+                    <input class="input" type="number" id="waste-weight" min="0" step="0.1" value="1">
+                </div>
+                
+                <div>
+                    <label data-translate="labelDate">Date</label>
+                    <input class="input" type="date" id="waste-date">
+                </div>
+                
+                <div>
+                    <label data-translate="labelDisposal">Disposal Method</label>
+                    <select class="input" id="disposal-method">
+                        <option value="recycling" data-translate="methodRecycling">Recycling Center</option>
+                        <option value="composting" data-translate="methodComposting">Composting</option>
+                        <option value="biogas" data-translate="methodBiogas">Biogas Plant</option>
+                        <option value="landfill" data-translate="methodLandfill">Landfill</option>
+                    </select>
+                </div>
+                
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelNotes">Notes (Optional)</label>
+                    <input class="input" type="text" id="waste-notes" placeholder="Any additional details...">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="logWaste()" data-translate="btnSubmit">Submit Waste Log</button>
+                <button class="btn btn-outline" onclick="scanQR()" data-translate="btnScanQR">📱 Scan QR Code</button>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;" data-translate="recentLogs">Recent Logs</h3>
+        <div id="logs-list" class="grid"></div>
+    </div>
+
+    <div class="section-content" id="trends">
+        <h2 class="section-title" data-translate="trendsTitle">Waste Trends</h2>
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="monthlyTrend">Monthly Waste by Type</h3>
+            <div style="height: 300px; position: relative;">
+                <canvas id="waste-chart"></canvas>
+            </div>
+        </div>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 2rem;">
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="recyclingRate">Recycling Rate</h3>
+                <div style="height: 200px; position: relative;">
+                    <canvas id="recycling-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="wasteReduction">Waste Reduction</h3>
+                <div style="height: 200px; position: relative;">
+                    <canvas id="reduction-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="rewards">
+        <h2 class="section-title" data-translate="rewardsTitle">Eco Points & Rewards</h2>
+        
+        <div class="card" style="text-align: center; margin-bottom: 2rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🌟</div>
+            <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color); margin-bottom: 0.5rem;" id="user-points">0</div>
+            <p style="color: var(--gray-text);" data-translate="yourPoints">Your Total Eco Points</p>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="redeemRewards">Redeem Your Points</h3>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));" id="rewards-list">
+        </div>
+    </div>
+
+    <div class="section-content" id="recycling">
+        <h2 class="section-title" data-translate="recyclingTitle">Recycling & Biogas Info</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">♻️ <span data-translate="recyclingProcess">Recycling Process</span></h3>
+                <p style="color: var(--gray-text); line-height: 1.8;" data-translate="recyclingDesc">
+                    Bring recyclable materials (plastic, paper, glass, metal) to the village recycling center. 
+                    Materials are sorted, cleaned, and sent to processing facilities. 
+                    You earn eco-points for every kg recycled!
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <p><strong data-translate="centerLocation">Recycling Center Location:</strong> Village Main Road, Near Panchayat Office</p>
+                    <p><strong data-translate="centerTiming">Timing:</strong> Mon-Sat, 9 AM - 5 PM</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🔥 <span data-translate="biogasProcess">Biogas Conversion</span></h3>
+                <p style="color: var(--gray-text); line-height: 1.8;" data-translate="biogasDesc">
+                    Organic waste (food scraps, animal waste) is converted to biogas through anaerobic digestion. 
+                    This generates clean cooking fuel and organic fertilizer. 
+                    Each household can set up a small biogas unit!
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <p><strong data-translate="benefitEnergy">Energy:</strong> 1 kg organic waste = 0.3 m³ biogas</p>
+                    <p><strong data-translate="benefitFertilizer">Fertilizer:</strong> Nutrient-rich slurry for crops</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🌱 <span data-translate="compostingProcess">Composting</span></h3>
+                <p style="color: var(--gray-text); line-height: 1.8;" data-translate="compostingDesc">
+                    Convert kitchen waste into nutrient-rich compost for your garden. 
+                    Mix green waste (vegetable peels) with brown waste (dry leaves). 
+                    Ready in 2-3 months!
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <p><strong data-translate="compostRatio">Ideal Ratio:</strong> 2:1 (Green:Brown)</p>
+                    <p><strong data-translate="compostTime">Time:</strong> 60-90 days for rich compost</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="tips">
+        <h2 class="section-title" data-translate="tipsTitle">Sustainable Living Tips</h2>
+        <div class="grid tips-grid">
+            <div class="card tip-card">
+                <div class="tip-icon">🚰</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="tip1Title">Reduce Water Waste</h3>
+                <p style="color: var(--gray-text);" data-translate="tip1Desc">Fix leaky taps, collect rainwater, and reuse water from washing vegetables for plants.</p>
+            </div>
+            
+            <div class="card tip-card">
+                <div class="tip-icon">🛍️</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="tip2Title">Say No to Single-Use Plastic</h3>
+                <p style="color: var(--gray-text);" data-translate="tip2Desc">Carry reusable bags, bottles, and containers. Avoid plastic straws and disposable cutlery.</p>
+            </div>
+            
+            <div class="card tip-card">
+                <div class="tip-icon">♻️</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="tip3Title">Segregate at Source</h3>
+                <p style="color: var(--gray-text);" data-translate="tip3Desc">Separate wet waste, dry waste, and hazardous waste at home. Makes recycling efficient.</p>
+            </div>
+            
+            <div class="card tip-card">
+                <div class="tip-icon">🌿</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="tip4Title">Grow Your Own Food</h3>
+                <p style="color: var(--gray-text);" data-translate="tip4Desc">Start a kitchen garden. Grow vegetables, herbs, and fruits. Reduces packaging waste.</p>
+            </div>
+            
+            <div class="card tip-card">
+                <div class="tip-icon">💡</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="tip5Title">Save Energy</h3>
+                <p style="color: var(--gray-text);" data-translate="tip5Desc">Use LED bulbs, solar lights, and turn off appliances when not in use. Save money and planet.</p>
+            </div>
+            
+            <div class="card tip-card">
+                <div class="tip-icon">🎁</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="tip6Title">Donate & Reuse</h3>
+                <p style="color: var(--gray-text);" data-translate="tip6Desc">Give away old clothes, books, and items. Repair before replacing. Reduce, Reuse, Recycle!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="leaderboard">
+        <h2 class="section-title" data-translate="leaderboardTitle">Eco Champions Leaderboard</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="leaderboardDesc">Top contributors making our village cleaner and greener!</p>
+        
+        <div id="leaderboard-list">
+        </div>
+    </div>
+
+    <div class="section-content" id="achievements">
+        <h2 class="section-title" data-translate="achievementsTitle">Your Achievements</h2>
+        <div id="achievements-list" class="grid">
+        </div>
+    </div>
+
+    <div class="section-content" id="schedule">
+        <h2 class="section-title" data-translate="scheduleTitle">Waste Collection Schedule</h2>
+        <div id="schedule-list" class="grid">
+        </div>
+    </div>
+</div>
+</main>
+
+<div class="modal" id="profile-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>User Profile</h2>
+            <button class="modal-close" onclick="closeModal('profile-modal')">&times;</button>
+        </div>
+        <div class="user-profile">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+                <h3 id="profile-name">Guest User</h3>
+                <p id="profile-email">Not logged in</p>
+            </div>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div>
+                <label>Full Name</label>
+                <input class="input" type="text" id="profile-input-name" placeholder="Your Name">
+            </div>
+            <div>
+                <label>Email</label>
+                <input class="input" type="email" id="profile-input-email" placeholder="Your Email">
+            </div>
+            <div>
+                <label>Phone</label>
+                <input class="input" type="tel" id="profile-input-phone" placeholder="Your Phone">
+            </div>
+            <div>
+                <label>Address</label>
+                <input class="input" type="text" id="profile-input-address" placeholder="Your Address">
+            </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="updateProfile()">Update Profile</button>
+    </div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+        <a href="education.html" data-translate="navEducation">Education</a>
+        <a href="marketplace.html" data-translate="navMarketplace">Marketplace</a>
+        <a href="waste.html" data-translate="navWaste">Waste Management</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navAbout: "About",
+        navEnergy: "Energy",
+        navAgriculture: "Agriculture",
+        navEducation: "Education",
+        navMarketplace: "Marketplace",
+        navWaste: "Waste",
+        navContact: "Contact",
+        wasteTitle: "♻️ Waste-to-Wealth Tracker",
+        wasteSubtitle: "Clean village, sustainable future, earn eco-points for green actions!",
+        btnOverview: "📊 Overview",
+        btnLog: "📝 Log Waste",
+        btnTrends: "📈 Trends",
+        btnRewards: "🏅 Rewards",
+        btnRecycling: "🔁 Recycling Info",
+        btnTips: "🧠 Eco Tips",
+        btnLeaderboard: "🏆 Leaderboard",
+        btnAchievements: "🏆 Achievements",
+        btnSchedule: "📅 Collection Schedule",
+        overviewTitle: "Waste Management Overview",
+        totalWaste: "Total Waste This Month",
+        recycled: "Recycled Waste",
+        ecoPoints: "Eco Points Earned",
+        co2Saved: "CO₂ Saved",
+        logTitle: "Log Your Waste",
+        labelWasteType: "Waste Type",
+        typeOrganic: "Organic/Food Waste",
+        typePlastic: "Plastic",
+        typePaper: "Paper/Cardboard",
+        typeGlass: "Glass",
+        typeMetal: "Metal",
+        typeEwaste: "E-Waste",
+        typeOther: "Other",
+        labelWeight: "Weight (kg)",
+        labelDate: "Date",
+        labelDisposal: "Disposal Method",
+        methodRecycling: "Recycling Center",
+        methodComposting: "Composting",
+        methodBiogas: "Biogas Plant",
+        methodLandfill: "Landfill",
+        labelNotes: "Notes (Optional)",
+        btnSubmit: "Submit Waste Log",
+        btnScanQR: "📱 Scan QR Code",
+        recentLogs: "Recent Logs",
+        trendsTitle: "Waste Trends",
+        monthlyTrend: "Monthly Waste by Type",
+        recyclingRate: "Recycling Rate",
+        wasteReduction: "Waste Reduction",
+        rewardsTitle: "Eco Points & Rewards",
+        yourPoints: "Your Total Eco Points",
+        redeemRewards: "Redeem Your Points",
+        reward1: "Free Seedlings",
+        reward2: "Shopping Voucher",
+        reward3: "Eco Bag",
+        reward4: "Solar Lamp",
+        btnRedeem: "Redeem",
+        recyclingTitle: "Recycling & Biogas Info",
+        recyclingProcess: "Recycling Process",
+        biogasProcess: "Biogas Conversion",
+        compostingProcess: "Composting",
+        tipsTitle: "Sustainable Living Tips",
+        tip1Title: "Reduce Water Waste",
+        tip2Title: "Say No to Single-Use Plastic",
+        tip3Title: "Segregate at Source",
+        tip4Title: "Grow Your Own Food",
+        tip5Title: "Save Energy",
+        tip6Title: "Donate & Reuse",
+        leaderboardTitle: "Eco Champions Leaderboard",
+        leaderboardDesc: "Top contributors making our village cleaner and greener!",
+        badgeChampion: "Eco Champion",
+        badgeHero: "Eco Hero",
+        badgeWarrior: "Eco Warrior",
+        badgeFriend: "Eco Friend",
+        achievementsTitle: "Your Achievements",
+        scheduleTitle: "Waste Collection Schedule",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerQuickLinks: "Quick Links",
+        footerContact: "Contact Us",
+        footerEmail: "Email: info@smartvillage.gov.in",
+        footerPhone: "Phone: +91 1800-XXX-XXXX",
+        footerAddress: "Address: Rural Development Center, New Delhi, India",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved."
+    },
+    te: {
+        navWaste: "వ్యర్థాలు",
+        wasteTitle: "♻️ వేస్ట్-టు-వెల్త్ ట్రాకర్",
+        wasteSubtitle: "స్వచ్ఛమైన గ్రామం, స్థిరమైన భవిష్యత్తు, పచ్చ చర్యలకు పర్యావరణ పాయింట్లు సంపాదించండి!",
+        btnOverview: "📊 అవలోకనం",
+        btnLog: "📝 వ్యర్థాలను లాగ్ చేయండి",
+        btnTrends: "📈 ట్రెండ్స్",
+        btnRewards: "🏅 బహుమతులు",
+        btnRecycling: "🔁 రీసైక్లింగ్ సమాచారం",
+        btnTips: "🧠 పర్యావరణ చిట్కాలు",
+        btnLeaderboard: "🏆 లీడర్‌బోర్డ్"
+    },
+    ta: {
+        navWaste: "கழிவு",
+        wasteTitle: "♻️ கழிவு-செல்வம் கண்காணிப்பு",
+        wasteSubtitle: "சுத்தமான கிராமம், நிலையான எதிர்காலம், பசுமையான செயல்களுக்கு சூழல் புள்ளிகள் சம்பாதிக்கவும்!",
+        btnOverview: "📊 கண்ணோட்டம்",
+        btnLog: "📝 கழிவைப் பதிவு செய்யவும்",
+        btnTrends: "📈 போக்குகள்",
+        btnRewards: "🏅 வெகுமதிகள்",
+        btnRecycling: "🔁 மறுசுழற்சி தகவல்",
+        btnTips: "🧠 சூழல் குறிப்புகள்",
+        btnLeaderboard: "🏆 தலைவர் பலகை"
+    },
+    hi: {
+        navWaste: "कचरा",
+        wasteTitle: "♻️ वेस्ट-टू-वेल्थ ट्रैकर",
+        wasteSubtitle: "स्वच्छ गाँव, टिकाऊ भविष्य, हरित कार्यों के लिए इको-पॉइंट्स अर्जित करें!",
+        btnOverview: "📊 अवलोकन",
+        btnLog: "📝 कचरा लॉग करें",
+        btnTrends: "📈 रुझान",
+        btnRewards: "🏅 पुरस्कार",
+        btnRecycling: "🔁 रीसाइक्लिंग जानकारी",
+        btnTips: "🧠 इको टिप्स",
+        btnLeaderboard: "🏆 लीडरबोर्ड"
+    }
+};
+
+let currentLang = 'en';
+let wasteChart, recyclingChart, reductionChart;
+let userProfile = {
+    name: 'Guest User',
+    email: 'Not logged in',
+    phone: '',
+    address: '',
+    points: 0,
+    wasteLogs: [],
+    redeemedRewards: [],
+    achievements: []
+};
+
+let rewards = [
+    {
+        id: 'seedlings',
+        name: 'Free Seedlings',
+        description: 'Get 10 free vegetable seedlings',
+        points: 500,
+        icon: '🌱'
+    },
+    {
+        id: 'voucher',
+        name: 'Shopping Voucher',
+        description: '₹100 marketplace voucher',
+        points: 800,
+        icon: '🛍️'
+    },
+    {
+        id: 'bag',
+        name: 'Eco Bag',
+        description: 'Reusable jute shopping bag',
+        points: 300,
+        icon: '🎒'
+    },
+    {
+        id: 'lamp',
+        name: 'Solar Lamp',
+        description: 'Portable solar-powered lamp',
+        points: 1200,
+        icon: '🔋'
+    }
+];
+
+let achievements = [
+    {
+        id: 'first-log',
+        name: 'First Step',
+        description: 'Log your first waste entry',
+        icon: '👣',
+        unlocked: false
+    },
+    {
+        id: 'recycler',
+        name: 'Recycler',
+        description: 'Recycle 50kg of waste',
+        icon: '♻️',
+        unlocked: false
+    },
+    {
+        id: 'eco-warrior',
+        name: 'Eco Warrior',
+        description: 'Earn 1000 eco points',
+        icon: '🌟',
+        unlocked: false
+    },
+    {
+        id: 'consistent',
+        name: 'Consistent Contributor',
+        description: 'Log waste for 7 consecutive days',
+        icon: '📅',
+        unlocked: false
+    }
+];
+
+let leaderboard = [
+    {
+        name: 'Lakshmi Devi',
+        points: 2450,
+        recycled: 185,
+        avatar: '👩',
+        rank: 1
+    },
+    {
+        name: 'Ramesh Kumar',
+        points: 2120,
+        recycled: 160,
+        avatar: '👨',
+        rank: 2
+    },
+    {
+        name: 'Suresh Reddy',
+        points: 1850,
+        recycled: 142,
+        avatar: '👨',
+        rank: 3
+    },
+    {
+        name: 'Priya Sharma',
+        points: 1620,
+        recycled: 125,
+        avatar: '👩',
+        rank: 4
+    },
+    {
+        name: 'Venkat Naidu',
+        points: 1250,
+        recycled: 98,
+        avatar: '👨',
+        rank: 5
+    }
+];
+
+let collectionSchedule = [
+    {
+        day: 'Monday',
+        time: '8:00 AM - 10:00 AM',
+        type: 'Organic Waste'
+    },
+    {
+        day: 'Wednesday',
+        time: '8:00 AM - 10:00 AM',
+        type: 'Recyclables (Plastic, Paper, Glass, Metal)'
+    },
+    {
+        day: 'Friday',
+        time: '8:00 AM - 10:00 AM',
+        type: 'E-Waste & Hazardous Waste'
+    },
+    {
+        day: 'Saturday',
+        time: '2:00 PM - 4:00 PM',
+        type: 'All Types (Special Collection)'
+    }
+];
+
+function initializeData() {
+    const savedProfile = localStorage.getItem('wasteUserProfile');
+    if (savedProfile) {
+        userProfile = JSON.parse(savedProfile);
+    }
+    
+    const savedLeaderboard = localStorage.getItem('wasteLeaderboard');
+    if (savedLeaderboard) {
+        leaderboard = JSON.parse(savedLeaderboard);
+    }
+    
+    const savedAchievements = localStorage.getItem('wasteAchievements');
+    if (savedAchievements) {
+        achievements = JSON.parse(savedAchievements);
+    }
+    
+    updateUI();
+}
+
+function saveData() {
+    localStorage.setItem('wasteUserProfile', JSON.stringify(userProfile));
+    localStorage.setItem('wasteLeaderboard', JSON.stringify(leaderboard));
+    localStorage.setItem('wasteAchievements', JSON.stringify(achievements));
+}
+
+function updateUI() {
+    document.getElementById('user-points').textContent = userProfile.points;
+    document.getElementById('eco-points').textContent = userProfile.points;
+    
+    const currentMonth = new Date().getMonth();
+    const currentYear = new Date().getFullYear();
+    
+    const monthlyWaste = userProfile.wasteLogs.filter(log => {
+        const logDate = new Date(log.date);
+        return logDate.getMonth() === currentMonth && logDate.getFullYear() === currentYear;
+    });
+    
+    const totalWaste = monthlyWaste.reduce((sum, log) => sum + parseFloat(log.weight), 0);
+    const recycledWaste = monthlyWaste.filter(log => log.method === 'recycling').reduce((sum, log) => sum + parseFloat(log.weight), 0);
+    const co2Saved = Math.round(recycledWaste * 0.8);
+    
+    document.getElementById('total-waste').textContent = `${totalWaste} kg`;
+    document.getElementById('recycled').textContent = `${recycledWaste} kg`;
+    document.getElementById('co2-saved').textContent = `${co2Saved} kg`;
+    
+    renderLogs();
+    renderRewards();
+    renderLeaderboard();
+    renderAchievements();
+    renderSchedule();
+    updateCharts();
+}
+
+function renderLogs() {
+    const logsList = document.getElementById('logs-list');
+    logsList.innerHTML = '';
+    
+    if (userProfile.wasteLogs.length === 0) {
+        logsList.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No waste logs yet. Start logging your waste!</p>';
+        return;
+    }
+    
+    const recentLogs = [...userProfile.wasteLogs].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+    
+    recentLogs.forEach(log => {
+        const logCard = document.createElement('div');
+        logCard.className = 'card';
+        
+        const wasteTypeIcons = {
+            'organic': '🍃',
+            'plastic': '🍶',
+            'paper': '📄',
+            'glass': '🍾',
+            'metal': '🔧',
+            'ewaste': '💻',
+            'other': '🗑️'
+        };
+        
+        const methodIcons = {
+            'recycling': '♻️',
+            'composting': '🌱',
+            'biogas': '🔥',
+            'landfill': '🏔️'
+        };
+        
+        logCard.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1.5rem;">${wasteTypeIcons[log.type] || '🗑️'}</span>
+                    <h3 style="color: var(--primary-color);">${log.type.charAt(0).toUpperCase() + log.type.slice(1)} Waste</h3>
+                </div>
+                <span style="color: var(--gray-text);">${formatDate(log.date)}</span>
+            </div>
+            <p><strong>Weight:</strong> ${log.weight} kg</p>
+            <p><strong>Method:</strong> ${log.method.charAt(0).toUpperCase() + log.method.slice(1)} ${methodIcons[log.method] || ''}</p>
+            <p><strong>Points Earned:</strong> +${log.points} 🌟</p>
+            ${log.notes ? `<p><strong>Notes:</strong> ${log.notes}</p>` : ''}
+        `;
+        
+        logsList.appendChild(logCard);
+    });
+}
+
+function renderRewards() {
+    const rewardsList = document.getElementById('rewards-list');
+    rewardsList.innerHTML = '';
+    
+    rewards.forEach(reward => {
+        const rewardCard = document.createElement('div');
+        rewardCard.className = 'card';
+        
+        const isRedeemed = userProfile.redeemedRewards.includes(reward.id);
+        const canRedeem = userProfile.points >= reward.points && !isRedeemed;
+        
+        rewardCard.innerHTML = `
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">${reward.icon}</div>
+            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">${reward.name}</h4>
+            <p style="color: var(--gray-text); margin-bottom: 1rem;">${reward.description}</p>
+            <p style="font-weight: bold; margin-bottom: 1rem;">${reward.points} Points</p>
+            <button class="btn ${canRedeem ? 'btn-primary' : 'btn-outline'}" onclick="redeemReward('${reward.id}', ${reward.points})" ${!canRedeemed ? 'disabled' : ''}>
+                ${isRedeemed ? 'Redeemed' : 'Redeem'}
+            </button>
+        `;
+        
+        rewardsList.appendChild(rewardCard);
+    });
+}
+
+function renderLeaderboard() {
+    const leaderboardList = document.getElementById('leaderboard-list');
+    leaderboardList.innerHTML = '';
+    
+    const userInLeaderboard = {
+        name: userProfile.name,
+        points: userProfile.points,
+        recycled: userProfile.wasteLogs.filter(log => log.method === 'recycling').reduce((sum, log) => sum + parseFloat(log.weight), 0),
+        avatar: '👤',
+        rank: null
+    };
+    
+    const allUsers = [...leaderboard, userInLeaderboard].sort((a, b) => b.points - a.points);
+    
+    allUsers.forEach((user, index) => {
+        if (user.name === userProfile.name) {
+            user.rank = index + 1;
+        }
+    });
+    
+    const topUsers = allUsers.slice(0, 5);
+    
+    topUsers.forEach((user, index) => {
+        const leaderboardItem = document.createElement('div');
+        leaderboardItem.className = 'leaderboard-item';
+        
+        if (user.name === userProfile.name) {
+            leaderboardItem.style.border = '2px solid var(--primary-color)';
+        }
+        
+        let rankClass = '';
+        let rankDisplay = index + 1;
+        
+        if (index === 0) {
+            rankClass = 'gold';
+            rankDisplay = '🥇 1';
+        } else if (index === 1) {
+            rankClass = 'silver';
+            rankDisplay = '🥈 2';
+        } else if (index === 2) {
+            rankClass = 'bronze';
+            rankDisplay = '🥉 3';
+        }
+        
+        let badgeClass = 'badge-warning';
+        let badgeText = 'Eco Friend';
+        
+        if (index === 0) {
+            badgeClass = 'badge-gold';
+            badgeText = 'Eco Champion';
+        } else if (index === 1) {
+            badgeClass = 'badge-success';
+            badgeText = 'Eco Hero';
+        } else if (index === 2) {
+            badgeClass = 'badge-success';
+            badgeText = 'Eco Warrior';
+        }
+        
+        leaderboardItem.innerHTML = `
+            <div class="rank ${rankClass}">${rankDisplay}</div>
+            <div class="user-avatar">${user.avatar}</div>
+            <div class="user-info">
+                <h3 style="color: var(--primary-color);">${user.name}</h3>
+                <p style="color: var(--gray-text);">${user.points} Eco Points | ${user.recycled} kg recycled</p>
+            </div>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+        `;
+        
+        leaderboardList.appendChild(leaderboardItem);
+    });
+}
+
+function renderAchievements() {
+    const achievementsList = document.getElementById('achievements-list');
+    achievementsList.innerHTML = '';
+    
+    achievements.forEach(achievement => {
+        const achievementCard = document.createElement('div');
+        achievementCard.className = 'achievement';
+        
+        const isUnlocked = achievement.unlocked;
+        
+        achievementCard.innerHTML = `
+            <div class="achievement-icon" style="opacity: ${isUnlocked ? '1' : '0.5'}">${achievement.icon}</div>
+            <div class="achievement-info">
+                <h4 style="color: ${isUnlocked ? 'var(--primary-color)' : 'var(--gray-text)'}">${achievement.name}</h4>
+                <p style="color: var(--gray-text);">${achievement.description}</p>
+            </div>
+            <div style="margin-left: auto;">
+                ${isUnlocked ? '<span class="badge badge-success">Unlocked</span>' : '<span class="badge badge-warning">Locked</span>'}
+            </div>
+        `;
+        
+        achievementsList.appendChild(achievementCard);
+    });
+}
+
+function renderSchedule() {
+    const scheduleList = document.getElementById('schedule-list');
+    scheduleList.innerHTML = '';
+    
+    collectionSchedule.forEach(item => {
+        const scheduleItem = document.createElement('div');
+        scheduleItem.className = 'schedule-item';
+        
+        scheduleItem.innerHTML = `
+            <div>
+                <div class="schedule-day">${item.day}</div>
+                <div style="color: var(--gray-text); margin-top: 0.25rem;">${item.type}</div>
+            </div>
+            <div class="schedule-time">${item.time}</div>
+        `;
+        
+        scheduleList.appendChild(scheduleItem);
+    });
+}
+
+function updateCharts() {
+    if (!wasteChart || !recyclingChart || !reductionChart) return;
+    
+    const currentMonth = new Date().getMonth();
+    const currentYear = new Date().getFullYear();
+    
+    const monthlyWaste = userProfile.wasteLogs.filter(log => {
+        const logDate = new Date(log.date);
+        return logDate.getMonth() === currentMonth && logDate.getFullYear() === currentYear;
+    });
+    
+    const wasteByType = {
+        'organic': 0,
+        'plastic': 0,
+        'paper': 0,
+        'glass': 0,
+        'metal': 0,
+        'ewaste': 0,
+        'other': 0
+    };
+    
+    monthlyWaste.forEach(log => {
+        wasteByType[log.type] += parseFloat(log.weight);
+    });
+    
+    wasteChart.data.datasets[0].data = Object.values(wasteByType);
+    wasteChart.update();
+    
+    const totalWaste = monthlyWaste.reduce((sum, log) => sum + parseFloat(log.weight), 0);
+    const recycledWaste = monthlyWaste.filter(log => log.method === 'recycling').reduce((sum, log) => sum + parseFloat(log.weight), 0);
+    const recyclingRate = totalWaste > 0 ? Math.round((recycledWaste / totalWaste) * 100) : 0;
+    
+    recyclingChart.data.datasets[0].data = [recyclingRate, 100 - recyclingRate];
+    recyclingChart.update();
+    
+    const lastSixMonths = [];
+    const wasteByMonth = [];
+    
+    for (let i = 5; i >= 0; i--) {
+        const date = new Date();
+        date.setMonth(date.getMonth() - i);
+        const month = date.getMonth();
+        const year = date.getFullYear();
+        
+        const monthName = date.toLocaleDateString('en', { month: 'short' });
+        lastSixMonths.push(monthName);
+        
+        const monthWaste = userProfile.wasteLogs.filter(log => {
+            const logDate = new Date(log.date);
+            return logDate.getMonth() === month && logDate.getFullYear() === year;
+        }).reduce((sum, log) => sum + parseFloat(log.weight), 0);
+        
+        wasteByMonth.push(monthWaste);
+    }
+    
+    reductionChart.data.labels = lastSixMonths;
+    reductionChart.data.datasets[0].data = wasteByMonth;
+    reductionChart.update();
+}
+
+function logWaste() {
+    const type = document.getElementById('waste-type').value;
+    const weight = document.getElementById('waste-weight').value;
+    const date = document.getElementById('waste-date').value;
+    const method = document.getElementById('disposal-method').value;
+    const notes = document.getElementById('waste-notes').value;
+    
+    if (!weight || !date) {
+        showNotification('Please fill in weight and date');
+        return;
+    }
+    
+    let points = 0;
+    if (method === 'recycling') points = Math.round(weight * 10);
+    else if (method === 'composting' || method === 'biogas') points = Math.round(weight * 8);
+    else points = Math.round(weight * 2);
+    
+    const newLog = {
+        type,
+        weight,
+        date,
+        method,
+        notes,
+        points,
+        timestamp: new Date().toISOString()
+    };
+    
+    userProfile.wasteLogs.push(newLog);
+    userProfile.points += points;
+    
+    checkAchievements();
+    updateLeaderboard();
+    saveData();
+    updateUI();
+    
+    showNotification(`Waste logged successfully! +${points} Eco Points earned! 🌟`);
+    
+    document.getElementById('waste-weight').value = '1';
+    document.getElementById('waste-notes').value = '';
+}
+
+function checkAchievements() {
+    if (userProfile.wasteLogs.length === 1 && !achievements[0].unlocked) {
+        achievements[0].unlocked = true;
+        showNotification('Achievement Unlocked: First Step! 🎉');
+    }
+    
+    const recycledWaste = userProfile.wasteLogs.filter(log => log.method === 'recycling').reduce((sum, log) => sum + parseFloat(log.weight), 0);
+    if (recycledWaste >= 50 && !achievements[1].unlocked) {
+        achievements[1].unlocked = true;
+        showNotification('Achievement Unlocked: Recycler! 🎉');
+    }
+    
+    if (userProfile.points >= 1000 && !achievements[2].unlocked) {
+        achievements[2].unlocked = true;
+        showNotification('Achievement Unlocked: Eco Warrior! 🎉');
+    }
+    
+    const lastSevenDays = [];
+    for (let i = 0; i < 7; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        lastSevenDays.push(date.toDateString());
+    }
+    
+    const logsInLastSevenDays = userProfile.wasteLogs.filter(log => {
+        return lastSevenDays.includes(new Date(log.date).toDateString());
+    });
+    
+    if (logsInLastSevenDays.length >= 7 && !achievements[3].unlocked) {
+        achievements[3].unlocked = true;
+        showNotification('Achievement Unlocked: Consistent Contributor! 🎉');
+    }
+}
+
+function updateLeaderboard() {
+    const userIndex = leaderboard.findIndex(user => user.name === userProfile.name);
+    
+    if (userIndex !== -1) {
+        leaderboard[userIndex].points = userProfile.points;
+        leaderboard[userIndex].recycled = userProfile.wasteLogs.filter(log => log.method === 'recycling').reduce((sum, log) => sum + parseFloat(log.weight), 0);
+    } else if (userProfile.name !== 'Guest User') {
+        leaderboard.push({
+            name: userProfile.name,
+            points: userProfile.points,
+            recycled: userProfile.wasteLogs.filter(log => log.method === 'recycling').reduce((sum, log) => sum + parseFloat(log.weight), 0),
+            avatar: '👤',
+            rank: null
+        });
+    }
+    
+    leaderboard.sort((a, b) => b.points - a.points);
+    
+    leaderboard.forEach((user, index) => {
+        user.rank = index + 1;
+    });
+}
+
+function redeemReward(rewardId, points) {
+    if (userProfile.points < points) {
+        showNotification(`Sorry, you need ${points - userProfile.points} more points to redeem this reward.`);
+        return;
+    }
+    
+    if (userProfile.redeemedRewards.includes(rewardId)) {
+        showNotification('You have already redeemed this reward.');
+        return;
+    }
+    
+    userProfile.points -= points;
+    userProfile.redeemedRewards.push(rewardId);
+    
+    const reward = rewards.find(r => r.id === rewardId);
+    showNotification(`🎉 Reward Redeemed! You have redeemed: ${reward.name}. Collect your reward from the Panchayat office!`);
+    
+    saveData();
+    updateUI();
+}
+
+function scanQR() {
+    showNotification('📱 QR Scanner: Place QR code in front of camera to log waste collection automatically.');
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = 'flex';
+    
+    if (modalId === 'profile-modal') {
+        document.getElementById('profile-input-name').value = userProfile.name !== 'Guest User' ? userProfile.name : '';
+        document.getElementById('profile-input-email').value = userProfile.email !== 'Not logged in' ? userProfile.email : '';
+        document.getElementById('profile-input-phone').value = userProfile.phone;
+        document.getElementById('profile-input-address').value = userProfile.address;
+    }
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+function updateProfile() {
+    const name = document.getElementById('profile-input-name').value;
+    const email = document.getElementById('profile-input-email').value;
+    const phone = document.getElementById('profile-input-phone').value;
+    const address = document.getElementById('profile-input-address').value;
+    
+    if (name) userProfile.name = name;
+    if (email) userProfile.email = email;
+    if (phone) userProfile.phone = phone;
+    if (address) userProfile.address = address;
+    
+    saveData();
+    updateUI();
+    closeModal('profile-modal');
+    showNotification('Profile updated successfully!');
+}
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+const menuBtns = document.querySelectorAll('.menu-btn');
+const sections = document.querySelectorAll('.section-content');
+
+menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach(section => section.classList.remove('active'));
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+    });
+});
+
+window.addEventListener('load', () => {
+    const ctx1 = document.getElementById('waste-chart').getContext('2d');
+    wasteChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: ['Organic', 'Plastic', 'Paper', 'Glass', 'Metal', 'E-Waste'],
+            datasets: [{
+                label: 'Waste (kg)',
+                data: [0, 0, 0, 0, 0, 0],
+                backgroundColor: ['#2ecc71', '#e74c3c', '#f39c12', '#3498db', '#9b59b6', '#34495e']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#fff' } } },
+            scales: {
+                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+            }
+        }
+    });
+    
+    const ctx2 = document.getElementById('recycling-chart').getContext('2d');
+    recyclingChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Recycled', 'Not Recycled'],
+            datasets: [{
+                data: [0, 100],
+                backgroundColor: ['#2ecc71', '#e74c3c']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#fff' } } }
+        }
+    });
+    
+    const ctx3 = document.getElementById('reduction-chart').getContext('2d');
+    reductionChart = new Chart(ctx3, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Waste (kg)',
+                data: [0, 0, 0, 0, 0, 0],
+                borderColor: '#2ecc71',
+                backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#fff' } } },
+            scales: {
+                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+            }
+        }
+    });
+    
+    document.getElementById('waste-date').valueAsDate = new Date();
+    
+    initializeData();
+});
+
+const langToggle = document.getElementById('lang-toggle');
+langToggle.addEventListener('change', (e) => {
+    translatePage(e.target.value);
+});
+
+const savedLang = localStorage.getItem('preferredLanguage');
+if (savedLang && translations[savedLang]) {
+    langToggle.value = savedLang;
+    translatePage(savedLang);
+}
+
+const voiceBtn = document.getElementById('voice-btn');
+voiceBtn.addEventListener('click', () => {
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+        
+        recognition.onstart = () => {
+            showNotification('Listening... Say "Log waste" or "Show leaderboard" or "Eco tips"');
+        };
+        
+        recognition.onresult = (event) => {
+            const command = event.results[0][0].transcript.toLowerCase();
+            
+            if (command.includes('log waste')) {
+                menuBtns[1].click();
+                showNotification('Opening waste log form');
+            } else if (command.includes('leaderboard')) {
+                menuBtns[6].click();
+                showNotification('Showing leaderboard');
+            } else if (command.includes('tips')) {
+                menuBtns[5].click();
+                showNotification('Showing eco tips');
+            } else if (command.includes('rewards')) {
+                menuBtns[3].click();
+                showNotification('Showing rewards');
+            } else if (command.includes('overview')) {
+                menuBtns[0].click();
+                showNotification('Showing overview');
+            } else {
+                showNotification(`Command not recognized: "${command}"`);
+            }
+        };
+        
+        recognition.onerror = () => {
+            showNotification('Voice recognition error. Please try again.');
+        };
+        
+        recognition.start();
+    } else {
+        showNotification('Voice recognition is not supported in your browser');
+    }
+});
+
+document.getElementById('profile-btn').addEventListener('click', () => {
+    openModal('profile-modal');
+});
+
+window.onclick = (event) => {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+};
+</script>
+</body>
+</html>

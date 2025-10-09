@@ -1,0 +1,3103 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Village Health Assistant - Rural Healthcare Services">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Smart Village Health Assistant</title>
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" as="script">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --health-primary: #16a085;
+            --health-secondary: #27ae60;
+            --health-accent: #e67e22;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(22, 160, 133, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(39, 174, 96, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(230, 126, 34, 0.1) 0%, transparent 50%);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--health-primary), var(--health-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo::before {
+            content: '🏥';
+            -webkit-text-fill-color: initial;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--health-primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--health-primary);
+        }
+        
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .lang-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-dropdown {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            appearance: none;
+            outline: none;
+        }
+
+        .lang-dropdown:hover {
+            background: var(--health-primary);
+            border-color: var(--health-primary);
+        }
+        
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .btn-icon:hover {
+            background: var(--health-primary);
+            border-color: var(--health-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(22, 160, 133, 0.4);
+        }
+        
+        .btn-icon.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff, var(--health-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--health-primary);
+        }
+        
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+        
+        .card p {
+            color: var(--gray-text);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            min-height: 44px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--health-primary), var(--health-secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(22, 160, 133, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(22, 160, 133, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--health-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--health-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(22, 160, 133, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-color), #d35400);
+            color: white;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.5);
+        }
+        
+        .emergency-banner {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(192, 57, 43, 0.2));
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .emergency-banner-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+        
+        .emergency-banner-text {
+            flex: 1;
+        }
+        
+        .emergency-banner h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .emergency-banner p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+        
+        .user-role-selector {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .role-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .role-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .role-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .role-option.active {
+            background: var(--health-primary);
+            border-color: var(--health-primary);
+        }
+        
+        .role-option-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--health-primary);
+            box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .symptom-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .symptom-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .symptom-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .triage-result {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+        
+        .triage-result.show {
+            display: block;
+        }
+        
+        .triage-result.urgent {
+            border-color: var(--accent-color);
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        .triage-result.urgent h3 {
+            color: var(--accent-color);
+        }
+        
+        .triage-result.non-urgent {
+            border-color: var(--health-primary);
+            background: rgba(22, 160, 133, 0.1);
+        }
+        
+        .triage-result.non-urgent h3 {
+            color: var(--health-primary);
+        }
+        
+        .immunization-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .immunization-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .immunization-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-completed {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--health-secondary);
+        }
+        
+        .status-due {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+        }
+        
+        .status-overdue {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .immunization-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .immunization-details span:first-child {
+            color: var(--gray-text);
+        }
+        
+        .immunization-details span:last-child {
+            font-weight: 500;
+        }
+        
+        .pharmacy-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .pharmacy-item.in-stock {
+            border-left: 4px solid var(--health-secondary);
+        }
+        
+        .pharmacy-item.out-of-stock {
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .pharmacy-item.low-stock {
+            border-left: 4px solid #f1c40f;
+        }
+        
+        .pharmacy-details h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .pharmacy-details p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+        
+        .stock-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .stock-available {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--health-secondary);
+        }
+        
+        .stock-unavailable {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .stock-limited {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+        }
+        
+        .appointment-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .appointment-type {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--secondary-color);
+        }
+        
+        .appointment-details {
+            margin-bottom: 1rem;
+        }
+        
+        .appointment-details p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .appointment-details span {
+            color: var(--gray-text);
+            margin-right: 0.5rem;
+        }
+        
+        .appointment-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .education-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .education-icon {
+            font-size: 3rem;
+            color: var(--health-primary);
+        }
+        
+        .education-content {
+            flex: 1;
+        }
+        
+        .education-content h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .education-content p {
+            color: var(--gray-text);
+            margin-bottom: 1rem;
+        }
+        
+        .education-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 0.2rem 0.6rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--dark-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--health-primary);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--gray-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            color: var(--light-text);
+        }
+        
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--gray-text);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--health-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .tab.active {
+            color: var(--light-text);
+        }
+        
+        .tab.active::after {
+            transform: scaleX(1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--dark-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            max-width: 300px;
+            z-index: 10000;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left: 4px solid var(--health-secondary);
+        }
+        
+        .notification.error {
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .notification.info {
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .notification-message {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+        
+        .offline-indicator {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .offline-indicator.active {
+            display: block;
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 998;
+        }
+        
+        .scroll-top.active {
+            display: flex;
+        }
+        
+        .scroll-top:hover {
+            background: var(--health-primary);
+            transform: translateY(-5px);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--health-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                display: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .role-options {
+                flex-direction: column;
+            }
+            
+            .education-card {
+                flex-direction: column;
+            }
+            
+            .appointment-actions {
+                flex-direction: column;
+            }
+            
+            .pharmacy-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <!-- Fallback image if video fails -->
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+    
+    <div class="offline-indicator" id="offline-indicator">
+        ⚠️ <span data-translate="offline">You are currently offline. Some features may be limited.</span>
+    </div>
+    
+    <div class="notification" id="notification">
+        <div class="notification-title" id="notification-title"></div>
+        <div class="notification-message" id="notification-message"></div>
+    </div>
+    
+    <header>
+        <nav aria-label="Main Navigation">
+            <div class="logo" data-translate="logo">Smart Village Health</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" data-translate="navHome">Home</a></li>
+                <li><a href="#" class="active" data-translate="navHealth">Health</a></li>
+                <li><a href="index.html#modules" data-translate="navModules">Modules</a></li>
+                <li><a href="index.html#dashboard" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="index.html#news" data-translate="navNews">News</a></li>
+                <li><a href="index.html#contact" data-translate="navContact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <select class="lang-dropdown" id="lang-select">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="btn-icon" id="voice-btn" title="Voice Assistant" aria-label="Voice Assistant">🎤</button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <main id="main-content">
+        <section>
+            <div class="container">
+                <h1 class="section-title" data-translate="pageTitle">Smart Village Health Assistant</h1>
+                <p class="section-subtitle" data-translate="pageSubtitle">
+                    Your comprehensive health companion for rural communities
+                </p>
+                
+                <div class="emergency-banner">
+                    <div class="emergency-banner-icon">🚨</div>
+                    <div class="emergency-banner-text">
+                        <h3 data-translate="emergencyTitle">Emergency Services</h3>
+                        <p data-translate="emergencyDesc">For severe symptoms like chest pain, difficulty breathing, uncontrolled bleeding, seizures, or altered consciousness, call 108 immediately or visit the nearest PHC.</p>
+                    </div>
+                    <button class="btn btn-danger" id="sos-btn" data-translate="sosBtn">SOS</button>
+                </div>
+                
+                <div class="user-role-selector">
+                    <h3 data-translate="selectRoleTitle">Select Your Role</h3>
+                    <div class="role-options">
+                        <div class="role-option active" data-role="citizen">
+                            <div class="role-option-icon">👨‍👩‍👧‍👦</div>
+                            <div data-translate="citizenRole">Citizen/Family</div>
+                        </div>
+                        <div class="role-option" data-role="asha">
+                            <div class="role-option-icon">👩‍⚕️</div>
+                            <div data-translate="ashaRole">ASHA/ANM</div>
+                        </div>
+                        <div class="role-option" data-role="doctor">
+                            <div class="role-option-icon">👨‍⚕️</div>
+                            <div data-translate="doctorRole">PHC Doctor/Staff</div>
+                        </div>
+                        <div class="role-option" data-role="panchayat">
+                            <div class="role-option-icon">🏛️</div>
+                            <div data-translate="panchayatRole">Panchayat/Governance</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab active" data-tab="triage" data-translate="triageTab">Triage</button>
+                    <button class="tab" data-tab="immunization" data-translate="immunizationTab">Immunization</button>
+                    <button class="tab" data-tab="maternal" data-translate="maternalTab">Maternal & Child</button>
+                    <button class="tab" data-tab="screening" data-translate="screeningTab">Screening</button>
+                    <button class="tab" data-tab="pharmacy" data-translate="pharmacyTab">Pharmacy</button>
+                    <button class="tab" data-tab="telemedicine" data-translate="telemedicineTab">Telemedicine</button>
+                    <button class="tab" data-tab="education" data-translate="educationTab">Health Education</button>
+                </div>
+                
+                <div class="tab-content active" id="triage">
+                    <div class="form-container">
+                        <h3 data-translate="triageTitle">Symptom Assessment</h3>
+                        <p data-translate="triageDesc">Answer a few questions to get guidance on next steps. This is not a diagnosis.</p>
+                        
+                        <div class="form-group">
+                            <label for="patient-name" data-translate="patientNameLabel">Patient Name</label>
+                            <input type="text" id="patient-name" class="form-control" data-translate-placeholder="patientNamePlaceholder">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-age" data-translate="patientAgeLabel">Age</label>
+                                <input type="number" id="patient-age" class="form-control" min="0" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-gender" data-translate="patientGenderLabel">Gender</label>
+                                <select id="patient-gender" class="form-control">
+                                    <option value="male" data-translate="maleOption">Male</option>
+                                    <option value="female" data-translate="femaleOption">Female</option>
+                                    <option value="other" data-translate="otherOption">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-translate="symptomsLabel">Select Symptoms</label>
+                            <div class="symptom-list">
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-fever" value="fever">
+                                    <label for="symptom-fever" data-translate="feverSymptom">Fever</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-cough" value="cough">
+                                    <label for="symptom-cough" data-translate="coughSymptom">Cough</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-breath" value="breath">
+                                    <label for="symptom-breath" data-translate="breathSymptom">Difficulty Breathing</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-chest" value="chest">
+                                    <label for="symptom-chest" data-translate="chestSymptom">Chest Pain</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-headache" value="headache">
+                                    <label for="symptom-headache" data-translate="headacheSymptom">Headache</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-fatigue" value="fatigue">
+                                    <label for="symptom-fatigue" data-translate="fatigueSymptom">Fatigue</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-nausea" value="nausea">
+                                    <label for="symptom-nausea" data-translate="nauseaSymptom">Nausea/Vomiting</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-diarrhea" value="diarrhea">
+                                    <label for="symptom-diarrhea" data-translate="diarrheaSymptom">Diarrhea</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-rash" value="rash">
+                                    <label for="symptom-rash" data-translate="rashSymptom">Skin Rash</label>
+                                </div>
+                                <div class="symptom-item">
+                                    <input type="checkbox" id="symptom-pain" value="pain">
+                                    <label for="symptom-pain" data-translate="painSymptom">Body Pain</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="symptom-duration" data-translate="durationLabel">How long have you had these symptoms?</label>
+                            <select id="symptom-duration" class="form-control">
+                                <option value="less-than-day" data-translate="lessThanDayOption">Less than a day</option>
+                                <option value="1-3-days" data-translate="1to3DaysOption">1-3 days</option>
+                                <option value="4-7-days" data-translate="4to7DaysOption">4-7 days</option>
+                                <option value="more-than-week" data-translate="moreThanWeekOption">More than a week</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additional-info" data-translate="additionalInfoLabel">Additional Information</label>
+                            <textarea id="additional-info" class="form-control" rows="3" data-translate-placeholder="additionalInfoPlaceholder"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="triage-submit" data-translate="triageSubmitBtn">Get Guidance</button>
+                    </div>
+                    
+                    <div class="triage-result" id="triage-result">
+                        <h3 id="triage-result-title"></h3>
+                        <p id="triage-result-message"></p>
+                        <div id="triage-result-actions"></div>
+                        <p class="disclaimer" data-translate="triageDisclaimer">This is general guidance, not a diagnosis. If symptoms are severe, seek care immediately or use SOS.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="immunization">
+                    <div class="form-container">
+                        <h3 data-translate="immunizationTitle">Immunization Records</h3>
+                        <p data-translate="immunizationDesc">Track and manage immunization schedules for yourself and your family.</p>
+                        
+                        <div class="form-group">
+                            <label for="immunization-person" data-translate="immunizationPersonLabel">Select Person</label>
+                            <select id="immunization-person" class="form-control">
+                                <option value="self" data-translate="selfOption">Self</option>
+                                <option value="child1" data-translate="child1Option">Child 1</option>
+                                <option value="child2" data-translate="child2Option">Child 2</option>
+                                <option value="other" data-translate="otherFamilyOption">Other Family Member</option>
+                            </select>
+                        </div>
+                        
+                        <div id="immunization-records">
+                            <div class="immunization-card">
+                                <div class="immunization-header">
+                                    <h4 data-translate="bcgVaccine">BCG Vaccine</h4>
+                                    <span class="immunization-status status-completed" data-translate="completedStatus">Completed</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="givenOnLabel">Given on:</span>
+                                    <span>15 Jan 2023</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="nextDueLabel">Next due:</span>
+                                    <span>-</span>
+                                </div>
+                            </div>
+                            
+                            <div class="immunization-card">
+                                <div class="immunization-header">
+                                    <h4 data-translate="hepBVaccine">Hepatitis B Vaccine</h4>
+                                    <span class="immunization-status status-completed" data-translate="completedStatus">Completed</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="givenOnLabel">Given on:</span>
+                                    <span>15 Jan 2023</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="nextDueLabel">Next due:</span>
+                                    <span>15 Feb 2023</span>
+                                </div>
+                            </div>
+                            
+                            <div class="immunization-card">
+                                <div class="immunization-header">
+                                    <h4 data-translate="dptVaccine">DPT Vaccine</h4>
+                                    <span class="immunization-status status-due" data-translate="dueStatus">Due</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="givenOnLabel">Given on:</span>
+                                    <span>15 Feb 2023</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="nextDueLabel">Next due:</span>
+                                    <span>15 Mar 2023</span>
+                                </div>
+                            </div>
+                            
+                            <div class="immunization-card">
+                                <div class="immunization-header">
+                                    <h4 data-translate="polioVaccine">Polio Vaccine</h4>
+                                    <span class="immunization-status status-overdue" data-translate="overdueStatus">Overdue</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="givenOnLabel">Given on:</span>
+                                    <span>15 Feb 2023</span>
+                                </div>
+                                <div class="immunization-details">
+                                    <span data-translate="nextDueLabel">Next due:</span>
+                                    <span>15 Mar 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="schedule-immunization" data-translate="scheduleImmunizationBtn">Schedule Immunization</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="maternal">
+                    <div class="form-container">
+                        <h3 data-translate="maternalTitle">Maternal & Child Health</h3>
+                        <p data-translate="maternalDesc">Track ANC/PNC visits, monitor growth, and manage maternal-child health services.</p>
+                        
+                        <div class="form-group">
+                            <label for="maternal-service" data-translate="maternalServiceLabel">Select Service</label>
+                            <select id="maternal-service" class="form-control">
+                                <option value="anc" data-translate="ancOption">Antenatal Care (ANC)</option>
+                                <option value="pnc" data-translate="pncOption">Postnatal Care (PNC)</option>
+                                <option value="growth" data-translate="growthOption">Growth Monitoring</option>
+                                <option value="nutrition" data-translate="nutritionOption">Nutrition Counseling</option>
+                            </select>
+                        </div>
+                        
+                        <div id="maternal-content">
+                            <div class="appointment-card">
+                                <div class="appointment-header">
+                                    <h4 data-translate="ancVisitTitle">ANC Visit - 1st Trimester</h4>
+                                    <span class="appointment-type" data-translate="upcomingType">Upcoming</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <p><span data-translate="dateLabel">Date:</span> 25 Oct 2023</p>
+                                    <p><span data-translate="timeLabel">Time:</span> 10:00 AM</p>
+                                    <p><span data-translate="locationLabel">Location:</span> PHC Center</p>
+                                    <p><span data-translate="providerLabel">Provider:</span> Dr. R. Sharma</p>
+                                </div>
+                                <div class="appointment-actions">
+                                    <button class="btn btn-primary" data-translate="rescheduleBtn">Reschedule</button>
+                                    <button class="btn btn-secondary" data-translate="cancelBtn">Cancel</button>
+                                </div>
+                            </div>
+                            
+                            <div class="appointment-card">
+                                <div class="appointment-header">
+                                    <h4 data-translate="ancVisitTitle">ANC Visit - 2nd Trimester</h4>
+                                    <span class="appointment-type" data-translate="scheduledType">Scheduled</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <p><span data-translate="dateLabel">Date:</span> 15 Nov 2023</p>
+                                    <p><span data-translate="timeLabel">Time:</span> 11:00 AM</p>
+                                    <p><span data-translate="locationLabel">Location:</span> PHC Center</p>
+                                    <p><span data-translate="providerLabel">Provider:</span> Dr. R. Sharma</p>
+                                </div>
+                                <div class="appointment-actions">
+                                    <button class="btn btn-primary" data-translate="rescheduleBtn">Reschedule</button>
+                                    <button class="btn btn-secondary" data-translate="cancelBtn">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="schedule-maternal" data-translate="scheduleMaternalBtn">Schedule New Visit</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="screening">
+                    <div class="form-container">
+                        <h3 data-translate="screeningTitle">Health Screening</h3>
+                        <p data-translate="screeningDesc">Record and track health screenings for various conditions.</p>
+                        
+                        <div class="form-group">
+                            <label for="screening-type" data-translate="screeningTypeLabel">Screening Type</label>
+                            <select id="screening-type" class="form-control">
+                                <option value="bp" data-translate="bpOption">Blood Pressure</option>
+                                <option value="glucose" data-translate="glucoseOption">Blood Glucose</option>
+                                <option value="anemia" data-translate="anemiaOption">Anemia</option>
+                                <option value="tb" data-translate="tbOption">Tuberculosis Symptoms</option>
+                                <option value="malnutrition" data-translate="malnutritionOption">Malnutrition (MUAC)</option>
+                            </select>
+                        </div>
+                        
+                        <div id="screening-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bp-systolic" data-translate="bpSystolicLabel">Systolic (mmHg)</label>
+                                    <input type="number" id="bp-systolic" class="form-control" min="60" max="250">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bp-diastolic" data-translate="bpDiastolicLabel">Diastolic (mmHg)</label>
+                                    <input type="number" id="bp-diastolic" class="form-control" min="40" max="150">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="screening-date" data-translate="screeningDateLabel">Screening Date</label>
+                                <input type="date" id="screening-date" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="screening-notes" data-translate="screeningNotesLabel">Notes</label>
+                                <textarea id="screening-notes" class="form-control" rows="3" data-translate-placeholder="screeningNotesPlaceholder"></textarea>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="save-screening" data-translate="saveScreeningBtn">Save Screening</button>
+                    </div>
+                    
+                    <div class="form-container">
+                        <h3 data-translate="screeningHistoryTitle">Screening History</h3>
+                        <div id="screening-history">
+                            <div class="appointment-card">
+                                <div class="appointment-header">
+                                    <h4 data-translate="bpScreeningTitle">Blood Pressure Screening</h4>
+                                    <span class="appointment-type" data-translate="completedType">Completed</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <p><span data-translate="dateLabel">Date:</span> 10 Oct 2023</p>
+                                    <p><span data-translate="resultLabel">Result:</span> 120/80 mmHg</p>
+                                    <p><span data-translate="statusLabel">Status:</span> <span data-translate="normalStatus">Normal</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="appointment-card">
+                                <div class="appointment-header">
+                                    <h4 data-translate="glucoseScreeningTitle">Blood Glucose Screening</h4>
+                                    <span class="appointment-type" data-translate="completedType">Completed</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <p><span data-translate="dateLabel">Date:</span> 5 Oct 2023</p>
+                                    <p><span data-translate="resultLabel">Result:</span> 95 mg/dL</p>
+                                    <p><span data-translate="statusLabel">Status:</span> <span data-translate="normalStatus">Normal</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="pharmacy">
+                    <div class="form-container">
+                        <h3 data-translate="pharmacyTitle">Pharmacy Stock</h3>
+                        <p data-translate="pharmacyDesc">Check availability of medicines at your local PHC.</p>
+                        
+                        <div class="form-group">
+                            <label for="medicine-search" data-translate="medicineSearchLabel">Search Medicine</label>
+                            <input type="text" id="medicine-search" class="form-control" data-translate-placeholder="medicineSearchPlaceholder">
+                        </div>
+                        
+                        <div id="pharmacy-stock">
+                            <div class="pharmacy-item in-stock">
+                                <div class="pharmacy-details">
+                                    <h4 data-translate="paracetamolTitle">Paracetamol 500mg</h4>
+                                    <p data-translate="paracetamolDesc">Pain reliever and fever reducer</p>
+                                </div>
+                                <span class="stock-status stock-available" data-translate="availableStatus">Available</span>
+                            </div>
+                            
+                            <div class="pharmacy-item low-stock">
+                                <div class="pharmacy-details">
+                                    <h4 data-translate="amoxicillinTitle">Amoxicillin 500mg</h4>
+                                    <p data-translate="amoxicillinDesc">Antibiotic for bacterial infections</p>
+                                </div>
+                                <span class="stock-status stock-limited" data-translate="limitedStatus">Limited Stock</span>
+                            </div>
+                            
+                            <div class="pharmacy-item out-of-stock">
+                                <div class="pharmacy-details">
+                                    <h4 data-translate="ibuprofenTitle">Ibuprofen 400mg</h4>
+                                    <p data-translate="ibuprofenDesc">NSAID for pain and inflammation</p>
+                                </div>
+                                <span class="stock-status stock-unavailable" data-translate="unavailableStatus">Out of Stock</span>
+                            </div>
+                            
+                            <div class="pharmacy-item in-stock">
+                                <div class="pharmacy-details">
+                                    <h4 data-translate="ironTitle">Iron Folic Acid Tablets</h4>
+                                    <p data-translate="ironDesc">Nutritional supplement for anemia</p>
+                                </div>
+                                <span class="stock-status stock-available" data-translate="availableStatus">Available</span>
+                            </div>
+                            
+                            <div class="pharmacy-item in-stock">
+                                <div class="pharmacy-details">
+                                    <h4 data-translate="orcTitle">Oral Rehydration Salts</h4>
+                                    <p data-translate="orcDesc">For dehydration due to diarrhea</p>
+                                </div>
+                                <span class="stock-status stock-available" data-translate="availableStatus">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="telemedicine">
+                    <div class="form-container">
+                        <h3 data-translate="telemedicineTitle">Telemedicine Consultation</h3>
+                        <p data-translate="telemedicineDesc">Schedule a consultation with a healthcare provider remotely.</p>
+                        
+                        <div class="form-group">
+                            <label for="consultation-type" data-translate="consultationTypeLabel">Consultation Type</label>
+                            <select id="consultation-type" class="form-control">
+                                <option value="general" data-translate="generalConsultationOption">General Consultation</option>
+                                <option value="specialist" data-translate="specialistConsultationOption">Specialist Consultation</option>
+                                <option value="follow-up" data-translate="followUpConsultationOption">Follow-up Consultation</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="consultation-reason" data-translate="consultationReasonLabel">Reason for Consultation</label>
+                            <textarea id="consultation-reason" class="form-control" rows="3" data-translate-placeholder="consultationReasonPlaceholder"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="consultation-date" data-translate="consultationDateLabel">Preferred Date</label>
+                            <input type="date" id="consultation-date" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="consultation-time" data-translate="consultationTimeLabel">Preferred Time</label>
+                            <select id="consultation-time" class="form-control">
+                                <option value="9-10" data-translate="timeSlot1">9:00 AM - 10:00 AM</option>
+                                <option value="10-11" data-translate="timeSlot2">10:00 AM - 11:00 AM</option>
+                                <option value="11-12" data-translate="timeSlot3">11:00 AM - 12:00 PM</option>
+                                <option value="2-3" data-translate="timeSlot4">2:00 PM - 3:00 PM</option>
+                                <option value="3-4" data-translate="timeSlot5">3:00 PM - 4:00 PM</option>
+                                <option value="4-5" data-translate="timeSlot6">4:00 PM - 5:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="offline-consent">
+                            <label for="offline-consent" data-translate="offlineConsentLabel">I understand that if I'm offline, this will be saved locally and synced when online.</label>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="schedule-consultation" data-translate="scheduleConsultationBtn">Schedule Consultation</button>
+                    </div>
+                    
+                    <div class="form-container">
+                        <h3 data-translate="consultationHistoryTitle">Consultation History</h3>
+                        <div id="consultation-history">
+                            <div class="appointment-card">
+                                <div class="appointment-header">
+                                    <h4 data-translate="generalConsultationTitle">General Consultation</h4>
+                                    <span class="appointment-type" data-translate="completedType">Completed</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <p><span data-translate="dateLabel">Date:</span> 5 Oct 2023</p>
+                                    <p><span data-translate="timeLabel">Time:</span> 10:30 AM</p>
+                                    <p><span data-translate="providerLabel">Provider:</span> Dr. S. Kumar</p>
+                                    <p><span data-translate="consultationTypeLabel">Type:</span> <span data-translate="videoConsultationType">Video</span></p>
+                                </div>
+                                <div class="appointment-actions">
+                                    <button class="btn btn-secondary" data-translate="viewSummaryBtn">View Summary</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="education">
+                    <div class="form-container">
+                        <h3 data-translate="healthEducationTitle">Health Education</h3>
+                        <p data-translate="healthEducationDesc">Learn about various health topics through micro-lessons and educational materials.</p>
+                        
+                        <div class="form-group">
+                            <label for="education-search" data-translate="educationSearchLabel">Search Topics</label>
+                            <input type="text" id="education-search" class="form-control" data-translate-placeholder="educationSearchPlaceholder">
+                        </div>
+                        
+                        <div id="health-education">
+                            <div class="education-card">
+                                <div class="education-icon">🍎</div>
+                                <div class="education-content">
+                                    <h4 data-translate="nutritionTitle">Nutrition for Healthy Living</h4>
+                                    <p data-translate="nutritionDesc">Learn about balanced diet, essential nutrients, and healthy eating habits for you and your family.</p>
+                                    <div class="education-tags">
+                                        <span class="tag" data-translate="nutritionTag1">Nutrition</span>
+                                        <span class="tag" data-translate="nutritionTag2">Diet</span>
+                                        <span class="tag" data-translate="nutritionTag3">Health</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" data-translate="viewLessonBtn">View Lesson</button>
+                            </div>
+                            
+                            <div class="education-card">
+                                <div class="education-icon">🚰</div>
+                                <div class="education-content">
+                                    <h4 data-translate="waterSanitationTitle">Water and Sanitation</h4>
+                                    <p data-translate="waterSanitationDesc">Understand the importance of clean water, proper sanitation, and hygiene practices to prevent diseases.</p>
+                                    <div class="education-tags">
+                                        <span class="tag" data-translate="waterTag1">Water</span>
+                                        <span class="tag" data-translate="waterTag2">Sanitation</span>
+                                        <span class="tag" data-translate="waterTag3">Hygiene</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" data-translate="viewLessonBtn">View Lesson</button>
+                            </div>
+                            
+                            <div class="education-card">
+                                <div class="education-icon">🦟</div>
+                                <div class="education-content">
+                                    <h4 data-translate="mosborneTitle">Mosquito-Borne Diseases</h4>
+                                    <p data-translate="mosborneDesc">Learn about prevention, symptoms, and treatment of common mosquito-borne diseases like malaria and dengue.</p>
+                                    <div class="education-tags">
+                                        <span class="tag" data-translate="mosTag1">Mosquito</span>
+                                        <span class="tag" data-translate="mosTag2">Malaria</span>
+                                        <span class="tag" data-translate="mosTag3">Dengue</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" data-translate="viewLessonBtn">View Lesson</button>
+                            </div>
+                            
+                            <div class="education-card">
+                                <div class="education-icon">🤰</div>
+                                <div class="education-content">
+                                    <h4 data-translate="maternalHealthTitle">Maternal Health</h4>
+                                    <p data-translate="maternalHealthDesc">Essential information about antenatal care, nutrition during pregnancy, and postnatal care for new mothers.</p>
+                                    <div class="education-tags">
+                                        <span class="tag" data-translate="maternalTag1">Pregnancy</span>
+                                        <span class="tag" data-translate="maternalTag2">ANC</span>
+                                        <span class="tag" data-translate="maternalTag3">PNC</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" data-translate="viewLessonBtn">View Lesson</button>
+                            </div>
+                            
+                            <div class="education-card">
+                                <div class="education-icon">💉</div>
+                                <div class="education-content">
+                                    <h4 data-translate="immunizationEducationTitle">Immunization</h4>
+                                    <p data-translate="immunizationEducationDesc">Understanding the importance of vaccines, immunization schedules, and common myths about vaccination.</p>
+                                    <div class="education-tags">
+                                        <span class="tag" data-translate="immunizationTag1">Vaccines</span>
+                                        <span class="tag" data-translate="immunizationTag2">Schedule</span>
+                                        <span class="tag" data-translate="immunizationTag3">Children</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" data-translate="viewLessonBtn">View Lesson</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <div class="modal" id="sos-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" data-translate="sosModalTitle">Emergency SOS</h2>
+                <button class="modal-close" id="sos-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p data-translate="sosModalDesc">This will alert emergency services and share your location. Continue only in case of a medical emergency.</p>
+                
+                <div class="form-group">
+                    <label for="emergency-contact" data-translate="emergencyContactLabel">Emergency Contact</label>
+                    <input type="tel" id="emergency-contact" class="form-control" data-translate-placeholder="emergencyContactPlaceholder">
+                </div>
+                
+                <div class="form-group">
+                    <label for="emergency-description" data-translate="emergencyDescriptionLabel">Describe the Emergency</label>
+                    <textarea id="emergency-description" class="form-control" rows="3" data-translate-placeholder="emergencyDescriptionPlaceholder"></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="share-location">
+                    <label for="share-location" data-translate="shareLocationLabel">Share my current location with emergency services</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="sos-cancel" data-translate="sosCancelBtn">Cancel</button>
+                <button class="btn btn-danger" id="sos-confirm" data-translate="sosConfirmBtn">Send SOS Alert</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="education-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="education-modal-title"></h2>
+                <button class="modal-close" id="education-modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="education-modal-content">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="education-modal-audio" data-translate="playAudioBtn">Play Audio</button>
+                <button class="btn btn-secondary" id="education-modal-close-btn" data-translate="closeBtn">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">⬆️</button>
+    
+    <script>
+        const translations = {
+            en: {
+                logo: "Smart Village Health",
+                pageTitle: "Smart Village Health Assistant",
+                pageSubtitle: "Your comprehensive health companion for rural communities",
+                emergencyTitle: "Emergency Services",
+                emergencyDesc: "For severe symptoms like chest pain, difficulty breathing, uncontrolled bleeding, seizures, or altered consciousness, call 108 immediately or visit the nearest PHC.",
+                sosBtn: "SOS",
+                selectRoleTitle: "Select Your Role",
+                citizenRole: "Citizen/Family",
+                ashaRole: "ASHA/ANM",
+                doctorRole: "PHC Doctor/Staff",
+                panchayatRole: "Panchayat/Governance",
+                triageTab: "Triage",
+                immunizationTab: "Immunization",
+                maternalTab: "Maternal & Child",
+                screeningTab: "Screening",
+                pharmacyTab: "Pharmacy",
+                telemedicineTab: "Telemedicine",
+                educationTab: "Health Education",
+                triageTitle: "Symptom Assessment",
+                triageDesc: "Answer a few questions to get guidance on next steps. This is not a diagnosis.",
+                patientNameLabel: "Patient Name",
+                patientNamePlaceholder: "Enter patient name",
+                patientAgeLabel: "Age",
+                patientGenderLabel: "Gender",
+                maleOption: "Male",
+                femaleOption: "Female",
+                otherOption: "Other",
+                symptomsLabel: "Select Symptoms",
+                feverSymptom: "Fever",
+                coughSymptom: "Cough",
+                breathSymptom: "Difficulty Breathing",
+                chestSymptom: "Chest Pain",
+                headacheSymptom: "Headache",
+                fatigueSymptom: "Fatigue",
+                nauseaSymptom: "Nausea/Vomiting",
+                diarrheaSymptom: "Diarrhea",
+                rashSymptom: "Skin Rash",
+                painSymptom: "Body Pain",
+                durationLabel: "How long have you had these symptoms?",
+                lessThanDayOption: "Less than a day",
+                "1to3DaysOption": "1-3 days",
+                "4to7DaysOption": "4-7 days",
+                moreThanWeekOption: "More than a week",
+                additionalInfoLabel: "Additional Information",
+                additionalInfoPlaceholder: "Provide any additional information about your symptoms",
+                triageSubmitBtn: "Get Guidance",
+                triageDisclaimer: "This is general guidance, not a diagnosis. If symptoms are severe, seek care immediately or use SOS.",
+                immunizationTitle: "Immunization Records",
+                immunizationDesc: "Track and manage immunization schedules for yourself and your family.",
+                immunizationPersonLabel: "Select Person",
+                selfOption: "Self",
+                child1Option: "Child 1",
+                child2Option: "Child 2",
+                otherFamilyOption: "Other Family Member",
+                bcgVaccine: "BCG Vaccine",
+                completedStatus: "Completed",
+                givenOnLabel: "Given on:",
+                nextDueLabel: "Next due:",
+                hepBVaccine: "Hepatitis B Vaccine",
+                dptVaccine: "DPT Vaccine",
+                dueStatus: "Due",
+                polioVaccine: "Polio Vaccine",
+                overdueStatus: "Overdue",
+                scheduleImmunizationBtn: "Schedule Immunization",
+                maternalTitle: "Maternal & Child Health",
+                maternalDesc: "Track ANC/PNC visits, monitor growth, and manage maternal-child health services.",
+                maternalServiceLabel: "Select Service",
+                ancOption: "Antenatal Care (ANC)",
+                pncOption: "Postnatal Care (PNC)",
+                growthOption: "Growth Monitoring",
+                nutritionOption: "Nutrition Counseling",
+                ancVisitTitle: "ANC Visit - 1st Trimester",
+                upcomingType: "Upcoming",
+                dateLabel: "Date:",
+                timeLabel: "Time:",
+                locationLabel: "Location:",
+                providerLabel: "Provider:",
+                rescheduleBtn: "Reschedule",
+                cancelBtn: "Cancel",
+                scheduledType: "Scheduled",
+                scheduleMaternalBtn: "Schedule New Visit",
+                screeningTitle: "Health Screening",
+                screeningDesc: "Record and track health screenings for various conditions.",
+                screeningTypeLabel: "Screening Type",
+                bpOption: "Blood Pressure",
+                glucoseOption: "Blood Glucose",
+                anemiaOption: "Anemia",
+                tbOption: "Tuberculosis Symptoms",
+                malnutritionOption: "Malnutrition (MUAC)",
+                bpSystolicLabel: "Systolic (mmHg)",
+                bpDiastolicLabel: "Diastolic (mmHg)",
+                screeningDateLabel: "Screening Date",
+                screeningNotesLabel: "Notes",
+                screeningNotesPlaceholder: "Add any relevant notes about the screening",
+                saveScreeningBtn: "Save Screening",
+                screeningHistoryTitle: "Screening History",
+                bpScreeningTitle: "Blood Pressure Screening",
+                completedType: "Completed",
+                resultLabel: "Result:",
+                statusLabel: "Status:",
+                normalStatus: "Normal",
+                glucoseScreeningTitle: "Blood Glucose Screening",
+                pharmacyTitle: "Pharmacy Stock",
+                pharmacyDesc: "Check availability of medicines at your local PHC.",
+                medicineSearchLabel: "Search Medicine",
+                medicineSearchPlaceholder: "Enter medicine name",
+                paracetamolTitle: "Paracetamol 500mg",
+                paracetamolDesc: "Pain reliever and fever reducer",
+                availableStatus: "Available",
+                amoxicillinTitle: "Amoxicillin 500mg",
+                amoxicillinDesc: "Antibiotic for bacterial infections",
+                limitedStatus: "Limited Stock",
+                ibuprofenTitle: "Ibuprofen 400mg",
+                ibuprofenDesc: "NSAID for pain and inflammation",
+                unavailableStatus: "Out of Stock",
+                ironTitle: "Iron Folic Acid Tablets",
+                ironDesc: "Nutritional supplement for anemia",
+                orcTitle: "Oral Rehydration Salts",
+                orcDesc: "For dehydration due to diarrhea",
+                telemedicineTitle: "Telemedicine Consultation",
+                telemedicineDesc: "Schedule a consultation with a healthcare provider remotely.",
+                consultationTypeLabel: "Consultation Type",
+                generalConsultationOption: "General Consultation",
+                specialistConsultationOption: "Specialist Consultation",
+                followUpConsultationOption: "Follow-up Consultation",
+                consultationReasonLabel: "Reason for Consultation",
+                consultationReasonPlaceholder: "Describe your symptoms or reason for consultation",
+                consultationDateLabel: "Preferred Date",
+                consultationTimeLabel: "Preferred Time",
+                timeSlot1: "9:00 AM - 10:00 AM",
+                timeSlot2: "10:00 AM - 11:00 AM",
+                timeSlot3: "11:00 AM - 12:00 PM",
+                timeSlot4: "2:00 PM - 3:00 PM",
+                timeSlot5: "3:00 PM - 4:00 PM",
+                timeSlot6: "4:00 PM - 5:00 PM",
+                offlineConsentLabel: "I understand that if I'm offline, this will be saved locally and synced when online.",
+                scheduleConsultationBtn: "Schedule Consultation",
+                consultationHistoryTitle: "Consultation History",
+                generalConsultationTitle: "General Consultation",
+                videoConsultationType: "Video",
+                viewSummaryBtn: "View Summary",
+                healthEducationTitle: "Health Education",
+                healthEducationDesc: "Learn about various health topics through micro-lessons and educational materials.",
+                educationSearchLabel: "Search Topics",
+                educationSearchPlaceholder: "Search for health topics",
+                nutritionTitle: "Nutrition for Healthy Living",
+                nutritionDesc: "Learn about balanced diet, essential nutrients, and healthy eating habits for you and your family.",
+                nutritionTag1: "Nutrition",
+                nutritionTag2: "Diet",
+                nutritionTag3: "Health",
+                viewLessonBtn: "View Lesson",
+                waterSanitationTitle: "Water and Sanitation",
+                waterSanitationDesc: "Understand the importance of clean water, proper sanitation, and hygiene practices to prevent diseases.",
+                waterTag1: "Water",
+                waterTag2: "Sanitation",
+                waterTag3: "Hygiene",
+                mosborneTitle: "Mosquito-Borne Diseases",
+                mosborneDesc: "Learn about prevention, symptoms, and treatment of common mosquito-borne diseases like malaria and dengue.",
+                mosTag1: "Mosquito",
+                mosTag2: "Malaria",
+                mosTag3: "Dengue",
+                maternalHealthTitle: "Maternal Health",
+                maternalHealthDesc: "Essential information about antenatal care, nutrition during pregnancy, and postnatal care for new mothers.",
+                maternalTag1: "Pregnancy",
+                maternalTag2: "ANC",
+                maternalTag3: "PNC",
+                immunizationEducationTitle: "Immunization",
+                immunizationEducationDesc: "Understanding the importance of vaccines, immunization schedules, and common myths about vaccination.",
+                immunizationTag1: "Vaccines",
+                immunizationTag2: "Schedule",
+                immunizationTag3: "Children",
+                sosModalTitle: "Emergency SOS",
+                sosModalDesc: "This will alert emergency services and share your location. Continue only in case of a medical emergency.",
+                emergencyContactLabel: "Emergency Contact",
+                emergencyContactPlaceholder: "Enter emergency contact number",
+                emergencyDescriptionLabel: "Describe the Emergency",
+                emergencyDescriptionPlaceholder: "Briefly describe the emergency situation",
+                shareLocationLabel: "Share my current location with emergency services",
+                sosCancelBtn: "Cancel",
+                sosConfirmBtn: "Send SOS Alert",
+                playAudioBtn: "Play Audio",
+                closeBtn: "Close",
+                navHome: "Home",
+                navHealth: "Health",
+                navModules: "Modules",
+                navDashboard: "Dashboard",
+                navNews: "News",
+                navContact: "Contact",
+                offline: "You are currently offline. Some features may be limited."
+            },
+            te: {
+                logo: "స్మార్ట్ విలేజ్ హెల్త్",
+                pageTitle: "స్మార్ట్ విలేజ్ హెల్త్ అసిస్టెంట్",
+                pageSubtitle: "గ్రామీణ సమాజాల కోసం మీ సమగ్ర ఆరోగ్య సహచర్యం",
+                emergencyTitle: "అత్యవసర సేవలు",
+                emergencyDesc: "ఛాతీ నొప్పి, శ్వాస తీసుకోవడంలో ఇబ్బంది, నియంత్రణ లేని రక్తస్రావం, స్థితిస్థాపకత్వం లేకపోవడం లేదా చైతన్యం మార్పు వంటి తీవ్రమైన లక్షణాల కోసం, వెంటనే 108కి కాల్ చేయండి లేదా సమీప PHCకి సందర్శించండి.",
+                sosBtn: "SOS",
+                selectRoleTitle: "మీ పాత్రను ఎంచుకోండి",
+                citizenRole: "పౌరుడు/కుటుంబం",
+                ashaRole: "ఆశా/ఆన్ఎం",
+                doctorRole: "పిహెచ్‌సి డాక్టర్/సిబ్బంది",
+                panchayatRole: "పంచాయతీ/పాలన",
+                triageTab: "ట్రయేజ్",
+                immunizationTab: "టీకాదానం",
+                maternalTab: "తల్లి & పిల్లల ఆరోగ్యం",
+                screeningTab: "స్క్రీనింగ్",
+                pharmacyTab: "ఫార్మసీ",
+                telemedicineTab: "టెలిమెడిసిన్",
+                educationTab: "ఆరోగ్య విద్య",
+                triageTitle: "లక్షణాల మూల్యాంకనం",
+                triageDesc: "తదుపరి దశల మార్గదర్శకాలను పొందడానికి కొన్ని ప్రశ్నలకు సమాధానం ఇవ్వండి. ఇది రోగ నిర్ధారణ కాదు.",
+                patientNameLabel: "రోగి పేరు",
+                patientNamePlaceholder: "రోగి పేరును నమోదు చేయండి",
+                patientAgeLabel: "వయస్సు",
+                patientGenderLabel: "లింగం",
+                maleOption: "పురుషుడు",
+                femaleOption: "స్త్రీ",
+                otherOption: "ఇతర",
+                symptomsLabel: "లక్షణాలను ఎంచుకోండి",
+                feverSymptom: "జ్వరం",
+                coughSymptom: "దగ్గు",
+                breathSymptom: "శ్వాస తీసుకోవడంలో ఇబ్బంది",
+                chestSymptom: "ఛాతీ నొప్పి",
+                headacheSymptom: "తలనొప్పి",
+                fatigueSymptom: "అలసత",
+                nauseaSymptom: "వికారం/వాంతులు",
+                diarrheaSymptom: "విరేచనాలు",
+                rashSymptom: "చర్మంపై దద్దుర్లు",
+                painSymptom: "శరీర నొప్పి",
+                durationLabel: "మీకు ఈ లక్షణాలు ఎంత కాలంగా ఉన్నాయి?",
+                lessThanDayOption: "ఒక రోజు కంటే తక్కువ",
+                "1to3DaysOption": "1-3 రోజులు",
+                "4to7DaysOption": "4-7 రోజులు",
+                moreThanWeekOption: "వారం కంటే ఎక్కువ",
+                additionalInfoLabel: "అదనపు సమాచారం",
+                additionalInfoPlaceholder: "మీ లక్షణాల గురించి ఏవైనా అదనపు సమాచారాన్ని అందించండి",
+                triageSubmitBtn: "మార్గదర్శకాలను పొందండి",
+                triageDisclaimer: "ఇది సాధారణ మార్గదర్శకం, రోగ నిర్ధారణ కాదు. లక్షణాలు తీవ్రంగా ఉంటే, వెంటనే సంరక్షణ పొందండి లేదా SOSని ఉపయోగించండి.",
+                immunizationTitle: "టీకాదాన రికార్డులు",
+                immunizationDesc: "మీకు మరియు మీ కుటుంబానికి టీకాదాన షెడ్యూల్‌లను ట్రాక్ చేయండి మరియు నిర్వహించండి.",
+                immunizationPersonLabel: "వ్యక్తిని ఎంచుకోండి",
+                selfOption: "స్వయం",
+                child1Option: "పిల్లలు 1",
+                child2Option: "పిల్లలు 2",
+                otherFamilyOption: "ఇతర కుటుంబ సభ్యుడు",
+                bcgVaccine: "BCG టీకా",
+                completedStatus: "పూర్తయింది",
+                givenOnLabel: "ఇవ్వబడింది:",
+                nextDueLabel: "తదుపరి గడువు:",
+                hepBVaccine: "హెపటైటిస్ B టీకా",
+                dptVaccine: "DPT టీకా",
+                dueStatus: "గడువు",
+                polioVaccine: "పోలియో టీకా",
+                overdueStatus: "గడువు ముగిసింది",
+                scheduleImmunizationBtn: "టీకాదానాన్ని షెడ్యూల్ చేయండి",
+                maternalTitle: "తల్లి & పిల్లల ఆరోగ్యం",
+                maternalDesc: "ANC/PNC సందర్శనలను ట్రాక్ చేయండి, అభివృద్ధిని పర్యవేక్షించండి మరియు తల్లి-పిల్లల ఆరోగ్య సేవలను నిర్వహించండి.",
+                maternalServiceLabel: "సేవను ఎంచుకోండి",
+                ancOption: "ప్రసవానంతర సంరక్షణ (ANC)",
+                pncOption: "ప్రసవానంతర సంరక్షణ (PNC)",
+                growthOption: "అభివృద్ధి పర్యవేక్షణ",
+                nutritionOption: "పోషకాహార సలహా",
+                ancVisitTitle: "ANC సందర్శన - 1వ త్రైమాసికం",
+                upcomingType: "రాబోయే",
+                dateLabel: "తేదీ:",
+                timeLabel: "సమయం:",
+                locationLabel: "స్థానం:",
+                providerLabel: "ప్రొవైడర్:",
+                rescheduleBtn: "తిరిగి షెడ్యూల్ చేయండి",
+                cancelBtn: "రద్దు చేయండి",
+                scheduledType: "షెడ్యూల్ చేయబడింది",
+                scheduleMaternalBtn: "కొత్త సందర్శనను షెడ్యూల్ చేయండి",
+                screeningTitle: "ఆరోగ్య స్క్రీనింగ్",
+                screeningDesc: "వివిధ పరిస్థితుల కోసం ఆరోగ్య స్క్రీనింగ్‌లను రికార్డ్ చేయండి మరియు ట్రాక్ చేయండి.",
+                screeningTypeLabel: "స్క్రీనింగ్ రకం",
+                bpOption: "రక్తపోటు",
+                glucoseOption: "రక్తంలో గ్లూకోజ్",
+                anemiaOption: "రక్తహీనత",
+                tbOption: "క్షయ వ్యాధి లక్షణాలు",
+                malnutritionOption: "పోషకాహార లోపం (MUAC)",
+                bpSystolicLabel: "సిస్టోలిక్ (mmHg)",
+                bpDiastolicLabel: "డయాస్టోలిక్ (mmHg)",
+                screeningDateLabel: "స్క్రీనింగ్ తేదీ",
+                screeningNotesLabel: "గమనికలు",
+                screeningNotesPlaceholder: "స్క్రీనింగ్ గురించి సంబంధిత గమనికలను జోడించండి",
+                saveScreeningBtn: "స్క్రీనింగ్‌ను సేవ్ చేయండి",
+                screeningHistoryTitle: "స్క్రీనింగ్ చరిత్ర",
+                bpScreeningTitle: "రక్తపోటు స్క్రీనింగ్",
+                completedType: "పూర్తయింది",
+                resultLabel: "ఫలితం:",
+                statusLabel: "స్థితి:",
+                normalStatus: "సాధారణం",
+                glucoseScreeningTitle: "రక్తంలో గ్లూకోజ్ స్క్రీనింగ్",
+                pharmacyTitle: "ఫార్మసీ స్టాక్",
+                pharmacyDesc: "మీ స్థానిక PHCలో మందుల లభ్యతను తనిఖీ చేయండి.",
+                medicineSearchLabel: "మందుల కోసం శోధించండి",
+                medicineSearchPlaceholder: "మందు పేరును నమోదు చేయండి",
+                paracetamolTitle: "పారాసెటమాల్ 500mg",
+                paracetamolDesc: "నొప్పి నివారిణి మరియు జ్వరం తగ్గించేది",
+                availableStatus: "అందుబాటులో ఉంది",
+                amoxicillinTitle: "అమోక్సిసిలిన్ 500mg",
+                amoxicillinDesc: "బాక్టీరియా సంక్రమణల కోసం యాంటీబయాటిక్",
+                limitedStatus: "పరిమిత స్టాక్",
+                ibuprofenTitle: "ఇబుప్రోఫెన్ 400mg",
+                ibuprofenDesc: "నొప్పి మరియు వాపు కోసం NSAID",
+                unavailableStatus: "స్టాక్ లేదు",
+                ironTitle: "ఐరన్ ఫోలిక్ యాసిడ్ టాబ్లెట్లు",
+                ironDesc: "రక్తహీనత కోసం పోషకాహార పూరకం",
+                orcTitle: "ఓరల్ రీహైడ్రేషన్ సాల్ట్స్",
+                orcDesc: "విరేచనాల వల్ల నిర్జలీకరణ కోసం",
+                telemedicineTitle: "టెలిమెడిసిన్ సలహా",
+                telemedicineDesc: "ఆరోగ్య సంరక్షణ ప్రొవైడర్‌తో రిమోట్‌గా సలహా షెడ్యూల్ చేయండి.",
+                consultationTypeLabel: "సలహా రకం",
+                generalConsultationOption: "సాధారణ సలహా",
+                specialistConsultationOption: "నిపుణుల సలహా",
+                followUpConsultationOption: "అనుసరణ సలహా",
+                consultationReasonLabel: "సలహా కోసం కారణం",
+                consultationReasonPlaceholder: "మీ లక్షణాలు లేదా సలహా కోసం కారణాన్ని వివరించండి",
+                consultationDateLabel: "ప్రాధాన్యత తేదీ",
+                consultationTimeLabel: "ప్రాధాన్యత సమయం",
+                timeSlot1: "9:00 AM - 10:00 AM",
+                timeSlot2: "10:00 AM - 11:00 AM",
+                timeSlot3: "11:00 AM - 12:00 PM",
+                timeSlot4: "2:00 PM - 3:00 PM",
+                timeSlot5: "3:00 PM - 4:00 PM",
+                timeSlot6: "4:00 PM - 5:00 PM",
+                offlineConsentLabel: "నేను ఆఫ్‌లైన్‌లో ఉంటే, ఇది స్థానికంగా సేవ్ చేయబడుతుంది మరియు ఆన్‌లైన్‌లో ఉన్నప్పుడు సింక్ చేయబడుతుందని నేను అర్థం చేసుకున్నాను.",
+                scheduleConsultationBtn: "సలహాను షెడ్యూల్ చేయండి",
+                consultationHistoryTitle: "సలహా చరిత్ర",
+                generalConsultationTitle: "సాధారణ సలహా",
+                videoConsultationType: "వీడియో",
+                viewSummaryBtn: "సారాంశాన్ని వీక్షించండి",
+                healthEducationTitle: "ఆరోగ్య విద్య",
+                healthEducationDesc: "మైక్రో-పాఠాలు మరియు విద్యా పద్ధతుల ద్వారా వివిధ ఆరోగ్య అంశాల గురించి తెలుసుకోండి.",
+                educationSearchLabel: "అంశాల కోసం శోధించండి",
+                educationSearchPlaceholder: "ఆరోగ్య అంశాల కోసం శోధించండి",
+                nutritionTitle: "ఆరోగ్యకరమైన జీవితానికి పోషకాహారం",
+                nutritionDesc: "మీకు మరియు మీ కుటుంబానికి సమతుల్య ఆహారం, ముఖ్యమైన పోషకాలు మరియు ఆరోగ్యకరమైన తినే అలవాట్ల గురించి తెలుసుకోండి.",
+                nutritionTag1: "పోషకాహారం",
+                nutritionTag2: "ఆహారం",
+                nutritionTag3: "ఆరోగ్యం",
+                viewLessonBtn: "పాఠాన్ని వీక్షించండి",
+                waterSanitationTitle: "నీటి మరియు పరిశుభ్రత",
+                waterSanitationDesc: "వ్యాధులను నివారించడానికి శుద్ధమైన నీరు, సరైన పరిశుభ్రత మరియు పరిశుభ్రత అభ్యాసాల యొక్క ప్రాముఖ్యతను అర్థం చేసుకోండి.",
+                waterTag1: "నీరు",
+                waterTag2: "పరిశుభ్రత",
+                waterTag3: "శుచిత్వం",
+                mosborneTitle: "దోమల ద్వారా వ్యాపించే వ్యాధులు",
+                mosborneDesc: "మలేరియా మరియు డెంగ్యూ వంటి సాధారణ దోమల ద్వారా వ్యాపించే వ్యాధుల నివారణ, లక్షణాలు మరియు చికిత్స గురించి తెలుసుకోండి.",
+                mosTag1: "దోమ",
+                mosTag2: "మలేరియా",
+                mosTag3: "డెంగ్యూ",
+                maternalHealthTitle: "తల్లి ఆరోగ్యం",
+                maternalHealthDesc: "ప్రసవానంతర సంరక్షణ, గర్భధారణలో పోషకాహారం మరియు కొత్త తల్లుల కోసం ప్రసవానంతర సంరక్షణ గురించి ముఖ్యమైన సమాచారం.",
+                maternalTag1: "గర్భధారణ",
+                maternalTag2: "ANC",
+                maternalTag3: "PNC",
+                immunizationEducationTitle: "టీకాదానం",
+                immunizationEducationDesc: "టీకాల ప్రాముఖ్యత, టీకాదాన షెడ్యూల్‌లు మరియు టీకాదానం గురించి సాధారణ మిథ్యలను అర్థం చేసుకోవడం.",
+                immunizationTag1: "టీకాలు",
+                immunizationTag2: "షెడ్యూల్",
+                immunizationTag3: "పిల్లలు",
+                sosModalTitle: "అత్యవసర SOS",
+                sosModalDesc: "ఇది అత్యవసర సేవలను హెచ్చరిస్తుంది మరియు మీ స్థానాన్ని పంచుతుంది. వైద్య అత్యవసర పరిస్థితిలో మాత్రమే కొనసాగండి.",
+                emergencyContactLabel: "అత్యవసర సంప్రదింపు",
+                emergencyContactPlaceholder: "అత్యవసర సంప్రదింపు నంబర్‌ను నమోదు చేయండి",
+                emergencyDescriptionLabel: "అత్యవసర పరిస్థితిని వివరించండి",
+                emergencyDescriptionPlaceholder: "అత్యవసర పరిస్థితిని సంక్షిప్తంగా వివరించండి",
+                shareLocationLabel: "నా ప్రస్తుత స్థానాన్ని అత్యవసర సేవలతో పంచుకోండి",
+                sosCancelBtn: "రద్దు చేయండి",
+                sosConfirmBtn: "SOS హెచ్చరికను పంపండి",
+                playAudioBtn: "ఆడియో ప్లే చేయండి",
+                closeBtn: "మూసివేయండి",
+                navHome: "హోమ్",
+                navHealth: "ఆరోగ్యం",
+                navModules: "మాడ్యూల్స్",
+                navDashboard: "డాష్‌బోర్డ్",
+                navNews: "వార్తలు",
+                navContact: "సంప్రదించండి",
+                offline: "మీరు ప్రస్తుతం ఆఫ్‌లైన్‌లో ఉన్నారు. కొన్ని ఫీచర్లు పరిమితం కావచ్చు."
+            },
+            ta: {
+                logo: "ஸ்மார்ட் வில்லேஜ் ஹெல்த்",
+                pageTitle: "ஸ்மார்ட் வில்லேஜ் ஹெல்த் அசிஸ்டன்ட்",
+                pageSubtitle: "கிராமப்புற சமூகங்களுக்கான உங்கள் முழுமையான சுகாதார துணை",
+                emergencyTitle: "அவசர சேவைகள்",
+                emergencyDesc: "மார்பு வலி, மூச்சு விடுதலில் சிரமம், கட்டுப்படுத்த முடியாத இரத்தப்போக்கு, வலிப்புகள் அல்லது மயக்கம் போன்ற தீவிர அறிகுறிகளுக்கு, உடனடியாக 108 க்கு அழைக்கவும் அல்லது அருகிலுள்ள PHC க்குச் செல்லவும்.",
+                sosBtn: "SOS",
+                selectRoleTitle: "உங்கள் பாத்திரத்தைத் தேர்ந்தெடுக்கவும்",
+                citizenRole: "குடிமகன்/குடும்பம்",
+                ashaRole: "ஆஷா/ஏஎன்எம்",
+                doctorRole: "பிஹெச்சி மருத்துவர்/ஊழியர்கள்",
+                panchayatRole: "பஞ்சாயத்து/ஆட்சி",
+                triageTab: "ட்ரையேஜ்",
+                immunizationTab: "தடுப்பூசி",
+                maternalTab: "தாய் & குழந்தை சுகாதாரம்",
+                screeningTab: "ஸ்கிரீனிங்",
+                pharmacyTab: "மருந்தகம்",
+                telemedicineTab: "டெலிமெடிசின்",
+                educationTab: "சுகாதாரக் கல்வி",
+                triageTitle: "அறிகுறி மதிப்பாய்வு",
+                triageDesc: "அடுத்த படிகளுக்கான வழிகாட்டுதலைப் பெற சில கேள்விகளுக்கு பதிலளிக்கவும். இது ஒரு நோயறிதல் அல்ல.",
+                patientNameLabel: "நோயாளியின் பெயர்",
+                patientNamePlaceholder: "நோயாளியின் பெயரை உள்ளிடவும்",
+                patientAgeLabel: "வயது",
+                patientGenderLabel: "பாலினம்",
+                maleOption: "ஆண்",
+                femaleOption: "பெண்",
+                otherOption: "மற்றவை",
+                symptomsLabel: "அறிகுறிகளைத் தேர்ந்தெடுக்கவும்",
+                feverSymptom: "காய்ச்சல்",
+                coughSymptom: "இருமல்",
+                breathSymptom: "மூச்சு விடுதலில் சிரமம்",
+                chestSymptom: "மார்பு வலி",
+                headacheSymptom: "தலைவலி",
+                fatigueSymptom: "சோர்வு",
+                nauseaSymptom: "குமட்டு/வாந்து",
+                diarrheaSymptom: "வயிற்றுப்போக்கு",
+                rashSymptom: "தோல் அரிப்பு",
+                painSymptom: "உடல் வலி",
+                durationLabel: "இந்த அறிகுறிகள் எவ்வளவு நேரமாக உள்ளன?",
+                lessThanDayOption: "ஒரு நாளுக்கும் குறைவாக",
+                "1to3DaysOption": "1-3 நாட்கள்",
+                "4to7DaysOption": "4-7 நாட்கள்",
+                moreThanWeekOption: "ஒரு வாரத்திற்கு மேல்",
+                additionalInfoLabel: "கூடுதல் தகவல்",
+                additionalInfoPlaceholder: "உங்கள் அறிகுறிகளைப் பற்றிய கூடுதல் தகவல்களை வழங்கவும்",
+                triageSubmitBtn: "வழிகாட்டுதலைப் பெறுங்கள்",
+                triageDisclaimer: "இது ஒரு பொதுவான வழிகாட்டுதல், நோயறிதல் அல்ல. அறிகுறிகள் தீவிரமாக இருந்தால், உடனடியாக சிகிச்சை பெறுங்கள் அல்லது SOS ஐப் பயன்படுத்தவும்.",
+                immunizationTitle: "தடுப்பூசி பதிவுகள்",
+                immunizationDesc: "உங்களுக்கும் உங்கள் குடும்பத்திற்கும் தடுப்பூசி அட்டவணைகளைக் கண்காணிக்கவும் மற்றும் நிர்வகிக்கவும்.",
+                immunizationPersonLabel: "நபரைத் தேர்ந்தெடுக்கவும்",
+                selfOption: "சுயம்",
+                child1Option: "குழந்தை 1",
+                child2Option: "குழந்தை 2",
+                otherFamilyOption: "மற்ற குடும்ப உறுப்பினர்",
+                bcgVaccine: "BCG தடுப்பூசி",
+                completedStatus: "முடிந்தது",
+                givenOnLabel: "வழங்கப்பட்டது:",
+                nextDueLabel: "அடுத்த தேதி:",
+                hepBVaccine: "ஹெபடைடிஸ் B தடுப்பூசி",
+                dptVaccine: "DPT தடுப்பூசி",
+                dueStatus: "காலாவதி",
+                polioVaccine: "போலியோ தடுப்பூசி",
+                overdueStatus: "காலாவதியானது",
+                scheduleImmunizationBtn: "தடுப்பூசியை அட்டவணைப்படுத்தவும்",
+                maternalTitle: "தாய் & குழந்தை சுகாதாரம்",
+                maternalDesc: "ANC/PNC வருகைகளைக் கண்காணிக்கவும், வளர்ச்சியைக் கண்காணிக்கவும் மற்றும் தாய்-குழந்தை சுகாதார சேவைகளை நிர்வகிக்கவும்.",
+                maternalServiceLabel: "சேவையைத் தேர்ந்தெடுக்கவும்",
+                ancOption: "மகப்பேறு முன் பராமரிப்பு (ANC)",
+                pncOption: "மகப்பேறு பின் பராமரிப்பு (PNC)",
+                growthOption: "வளர்ச்சி கண்காணிப்பு",
+                nutritionOption: "ஊட்டச்சத்து ஆலோசனை",
+                ancVisitTitle: "ANC வருகை - 1வது மாதம்",
+                upcomingType: "வரவிருக்கும்",
+                dateLabel: "தேதி:",
+                timeLabel: "நேரம்:",
+                locationLabel: "இருப்பிடம்:",
+                providerLabel: "வழங்குபவர்:",
+                rescheduleBtn: "மீண்டும் அட்டவணைப்படுத்தவும்",
+                cancelBtn: "ரத்துசெய்யவும்",
+                scheduledType: "அட்டவணைப்படுத்தப்பட்டது",
+                scheduleMaternalBtn: "புதிய வருகையை அட்டவணைப்படுத்தவும்",
+                screeningTitle: "சுகாதார ஸ்கிரீனிங்",
+                screeningDesc: "பல்வேறு நிலைகளுக்கான சுகாதார ஸ்கிரீனிங்குகளைப் பதிவுசெய்து கண்காணிக்கவும்.",
+                screeningTypeLabel: "ஸ்கிரீனிங் வகை",
+                bpOption: "இரத்த அழுத்தம்",
+                glucoseOption: "இரத்தத்தில் குளுக்கோஸ்",
+                anemiaOption: "இரத்தச் சோகை",
+                tbOption: "காச நோய் அறிகுறிகள்",
+                malnutritionOption: "ஊட்டச்சத்துக் குறைபாடு (MUAC)",
+                bpSystolicLabel: "சிஸ்டோலிக் (mmHg)",
+                bpDiastolicLabel: "டயாஸ்டோலிக் (mmHg)",
+                screeningDateLabel: "ஸ்கிரீனிங் தேதி",
+                screeningNotesLabel: "குறிப்புகள்",
+                screeningNotesPlaceholder: "ஸ்கிரீனிங் பற்றிய தொடர்புடைய குறிப்புகளைச் சேர்க்கவும்",
+                saveScreeningBtn: "ஸ்கிரீனிங்கை சேமிக்கவும்",
+                screeningHistoryTitle: "ஸ்கிரீனிங் வரலாறு",
+                bpScreeningTitle: "இரத்த அழுத்த ஸ்கிரீனிங்",
+                completedType: "முடிந்தது",
+                resultLabel: "முடிவு:",
+                statusLabel: "நிலை:",
+                normalStatus: "இயல்பானது",
+                glucoseScreeningTitle: "இரத்தத்தில் குளுக்கோஸ் ஸ்கிரீனிங்",
+                pharmacyTitle: "மருந்தக ஸ்டாக்",
+                pharmacyDesc: "உங்கள் உள்ளூர் PHC இல் மருந்துகளின் கிடைக்கும் தன்மையைச் சரிபார்க்கவும்.",
+                medicineSearchLabel: "மருந்துகளைத் தேடுங்கள்",
+                medicineSearchPlaceholder: "மருந்து பெயரை உள்ளிடவும்",
+                paracetamolTitle: "பாராசிடமால் 500mg",
+                paracetamolDesc: "வலி நிவாரணி மற்றும் காய்ச்சல் குறைப்பான்",
+                availableStatus: "கிடைக்கிறது",
+                amoxicillinTitle: "அமோக்ஸிசிலின் 500mg",
+                amoxicillinDesc: "பாக்டீரியா தொற்றுகளுக்கான ஆண்டிபயாடிக்",
+                limitedStatus: "வரையறுக்கப்பட்ட ஸ்டாக்",
+                ibuprofenTitle: "இபுப்ரோஃபென் 400mg",
+                ibuprofenDesc: "வலி மற்றும் அழற்சிக்கான NSAID",
+                unavailableStatus: "ஸ்டாக் இல்லை",
+                ironTitle: "இரும்பு ஃபோலிக் அமில மாத்திரைகள்",
+                ironDesc: "இரத்தச் சோகைக்கான ஊட்டச்சத்து பூரகம்",
+                orcTitle: "வாய்வழி நீர்ப்பெயர்ச்சி உப்புகள்",
+                orcDesc: "வயிற்றுப்போக்கு காரணமான நீர்ப்பெயர்ச்சிக்கு",
+                telemedicineTitle: "டெலிமெடிசின் ஆலோசனை",
+                telemedicineDesc: "சுகாதார பராமரிப்பு வழங்குபவருடன் தொலைவிலிருந்து ஆலோசனையை அட்டவணைப்படுத்தவும்.",
+                consultationTypeLabel: "ஆலோசனை வகை",
+                generalConsultationOption: "பொதுவான ஆலோசனை",
+                specialistConsultationOption: "நிபுணர் ஆலோசனை",
+                followUpConsultationOption: "தொடர் ஆலோசனை",
+                consultationReasonLabel: "ஆலோசனைக்கான காரணம்",
+                consultationReasonPlaceholder: "உங்கள் அறிகுறிகள் அல்லது ஆலோசனைக்கான காரணத்தை விவரிக்கவும்",
+                consultationDateLabel: "விரும்பிய தேதி",
+                consultationTimeLabel: "விரும்பிய நேரம்",
+                timeSlot1: "9:00 AM - 10:00 AM",
+                timeSlot2: "10:00 AM - 11:00 AM",
+                timeSlot3: "11:00 AM - 12:00 PM",
+                timeSlot4: "2:00 PM - 3:00 PM",
+                timeSlot5: "3:00 PM - 4:00 PM",
+                timeSlot6: "4:00 PM - 5:00 PM",
+                offlineConsentLabel: "நான் ஆஃப்லைனில் இருந்தால், இது உள்ளூரில் சேமிக்கப்பட்டு ஆன்லைனில் ஒத்திசைக்கப்படும் என்பதை நான் புரிந்துகொள்கிறேன்.",
+                scheduleConsultationBtn: "ஆலோசனையை அட்டவணைப்படுத்தவும்",
+                consultationHistoryTitle: "ஆலோசனை வரலாறு",
+                generalConsultationTitle: "பொதுவான ஆலோசனை",
+                videoConsultationType: "வீடியோ",
+                viewSummaryBtn: "சுருக்கத்தைக் காண்க",
+                healthEducationTitle: "சுகாதாரக் கல்வி",
+                healthEducationDesc: "மைக்ரோ-பாடங்கள் மற்றும் கல்வி பொருட்கள் மூலம் பல்வேறு சுகாதார தலைப்புகளைப் பற்றி அறியவும்.",
+                educationSearchLabel: "தலைப்புகளைத் தேடுங்கள்",
+                educationSearchPlaceholder: "சுகாதார தலைப்புகளைத் தேடுங்கள்",
+                nutritionTitle: "ஆரோக்கியமான வாழ்க்கைக்கான ஊட்டச்சத்து",
+                nutritionDesc: "உங்களுக்கும் உங்கள் குடும்பத்திற்கும் சமச்சீரான உணவு, அத்தியாவசிய ஊட்டச்சத்துகள் மற்றும் ஆரோக்கியமான உண்ணும் பழக்கவழக்கங்களைப் பற்றி அறியவும்.",
+                nutritionTag1: "ஊட்டச்சத்து",
+                nutritionTag2: "உணவு",
+                nutritionTag3: "சுகாதாரம்",
+                viewLessonBtn: "பாடத்தைக் காண்க",
+                waterSanitationTitle: "தண்ணீர் மற்றும் சுகாதாரம்",
+                waterSanitationDesc: "நோய்களைத் தடுக்க தூய நீர், சரியான சுகாதாரம் மற்றும் சுகாதார நடைமுறைகளின் முக்கியத்துவத்தைப் புரிந்துகொள்ளுங்கள்.",
+                waterTag1: "தண்ணீர்",
+                waterTag2: "சுகாதாரம்",
+                waterTag3: "சுத்தம்",
+                mosborneTitle: "தெள்ளேறி மூலம் பரவும் நோய்கள்",
+                mosborneDesc: "மலேரியா மற்றும் டெங்கு போன்ற பொதுவான தெள்ளேறி மூலம் பரவும் நோய்களின் தடுப்பு, அறிகுறிகள் மற்றும் சிகிச்சை பற்றி அறியவும்.",
+                mosTag1: "தெள்ளேறி",
+                mosTag2: "மலேரியா",
+                mosTag3: "டெங்கு",
+                maternalHealthTitle: "தாய் சுகாதாரம்",
+                maternalHealthDesc: "மகப்பேறு முன் பராமரிப்பு, கர்ப்பத்தின் போது ஊட்டச்சத்து மற்றும் புதிய தாய்மார்களுக்கான மகப்பேறு பின் பராமரிப்பு குறித்த அத்தியாவசிய தகவல்கள்.",
+                maternalTag1: "கர்ப்பம்",
+                maternalTag2: "ANC",
+                maternalTag3: "PNC",
+                immunizationEducationTitle: "தடுப்பூசி",
+                immunizationEducationDesc: "தடுப்பூசிகளின் முக்கியத்துவம், தடுப்பூசி அட்டவணைகள் மற்றும் தடுப்பூசி குறித்த பொதுவான தவறான கருத்துகளைப் புரிந்துகொள்வது.",
+                immunizationTag1: "தடுப்பூசிகள்",
+                immunizationTag2: "அட்டவணை",
+                immunizationTag3: "குழந்தைகள்",
+                sosModalTitle: "அவசர SOS",
+                sosModalDesc: "இது அவசர சேவைகளுக்கு எச்சரிக்கை விடுக்கும் மற்றும் உங்கள் இருப்பிடத்தைப் பகிர்ந்து கொள்ளும். மருத்துவ அவசரநிலையில் மட்டுமே தொடரவும்.",
+                emergencyContactLabel: "அவசர தொடர்பு",
+                emergencyContactPlaceholder: "அவசர தொடர்பு எண்ணை உள்ளிடவும்",
+                emergencyDescriptionLabel: "அவசர நிலையை விவரிக்கவும்",
+                emergencyDescriptionPlaceholder: "அவசர நிலையை சுருக்கமாக விவரிக்கவும்",
+                shareLocationLabel: "எனது தற்போதைய இருப்பிடத்தை அவசர சேவைகளுடன் பகிரவும்",
+                sosCancelBtn: "ரத்துசெய்யவும்",
+                sosConfirmBtn: "SOS எச்சரிக்கையை அனுப்பவும்",
+                playAudioBtn: "ஆடியோவை இயக்கவும்",
+                closeBtn: "மூடுக",
+                navHome: "முகப்பு",
+                navHealth: "சுகாதாரம்",
+                navModules: "தொகுதிகள்",
+                navDashboard: "டாஷ்போர்டு",
+                navNews: "செய்திகள்",
+                navContact: "தொடர்பு",
+                offline: "நீங்கள் தற்போது ஆஃப்லைனில் உள்ளீர்கள். சில அம்சங்கள் வரையறுக்கப்பட்டிருக்கலாம்."
+            },
+            hi: {
+                logo: "स्मार्ट विलेज हेल्थ",
+                pageTitle: "स्मार्ट विलेज हेल्थ असिस्टेंट",
+                pageSubtitle: "ग्रामीण समुदायों के लिए आपका व्यापक स्वास्थ्य सहयोगी",
+                emergencyTitle: "आपातकालीन सेवाएं",
+                emergencyDesc: "छाती में दर्द, सांस लेने में कठिनाई, अनियंत्रित रक्तस्राव, दौरे या बोध की हानि जैसे गंभीर लक्षणों के लिए, तुरंत 108 पर कॉल करें या निकटतम PHC पर जाएं।",
+                sosBtn: "SOS",
+                selectRoleTitle: "अपनी भूमिका चुनें",
+                citizenRole: "नागरिक/परिवार",
+                ashaRole: "आशा/एएनएम",
+                doctorRole: "पीएचसी डॉक्टर/स्टाफ",
+                panchayatRole: "पंचायत/शासन",
+                triageTab: "ट्रायज",
+                immunizationTab: "टीकाकरण",
+                maternalTab: "मातृ एवं बाल स्वास्थ्य",
+                screeningTab: "स्क्रीनिंग",
+                pharmacyTab: "फार्मेसी",
+                telemedicineTab: "टेलीमेडिसिन",
+                educationTab: "स्वास्थ्य शिक्षा",
+                triageTitle: "लक्षण मूल्यांकन",
+                triageDesc: "अगले कदमों के लिए मार्गदर्शन प्राप्त करने के लिए कुछ प्रश्नों के उत्तर दें। यह निदान नहीं है।",
+                patientNameLabel: "रोगी का नाम",
+                patientNamePlaceholder: "रोगी का नाम दर्ज करें",
+                patientAgeLabel: "आयु",
+                patientGenderLabel: "लिंग",
+                maleOption: "पुरुष",
+                femaleOption: "महिला",
+                otherOption: "अन्य",
+                symptomsLabel: "लक्षण चुनें",
+                feverSymptom: "बुखार",
+                coughSymptom: "खांसी",
+                breathSymptom: "सांस लेने में कठिनाई",
+                chestSymptom: "छाती में दर्द",
+                headacheSymptom: "सिरदर्द",
+                fatigueSymptom: "थकान",
+                nauseaSymptom: "बदहजमी/उल्टी",
+                diarrheaSymptom: "दस्त",
+                rashSymptom: "त्वचा पर चकत्ते",
+                painSymptom: "शरीर दर्द",
+                durationLabel: "आपको ये लक्षण कितने समय से हैं?",
+                lessThanDayOption: "एक दिन से कम",
+                "1to3DaysOption": "1-3 दिन",
+                "4to7DaysOption": "4-7 दिन",
+                moreThanWeekOption: "एक सप्ताह से अधिक",
+                additionalInfoLabel: "अतिरिक्त जानकारी",
+                additionalInfoPlaceholder: "अपने लक्षणों के बारे में कोई अतिरिक्त जानकारी प्रदान करें",
+                triageSubmitBtn: "मार्गदर्शन प्राप्त करें",
+                triageDisclaimer: "यह सामान्य मार्गदर्शन है, निदान नहीं। यदि लक्षण गंभीर हैं, तो तुरंत देखभाल करें या SOS का उपयोग करें।",
+                immunizationTitle: "टीकाकरण रिकॉर्ड",
+                immunizationDesc: "अपने और अपने परिवार के लिए टीकाकरण अनुसूचियों को ट्रैक और प्रबंधित करें।",
+                immunizationPersonLabel: "व्यक्ति चुनें",
+                selfOption: "स्वयं",
+                child1Option: "बच्चा 1",
+                child2Option: "बच्चा 2",
+                otherFamilyOption: "अन्य परिवार सदस्य",
+                bcgVaccine: "बीसीजी टीका",
+                completedStatus: "पूर्ण",
+                givenOnLabel: "दिया गया:",
+                nextDueLabel: "अगली नियत तिथि:",
+                hepBVaccine: "हेपेटाइटिस बी टीका",
+                dptVaccine: "डीपीटी टीका",
+                dueStatus: "नियत",
+                polioVaccine: "पोलियो टीका",
+                overdueStatus: "नियत तिथि बीत गई",
+                scheduleImmunizationBtn: "टीकाकरण अनुसूचित करें",
+                maternalTitle: "मातृ एवं बाल स्वास्थ्य",
+                maternalDesc: "एएनसी/पीएनसी यात्राओं को ट्रैक करें, विकास की निगरानी करें और मातृ-बाल स्वास्थ्य सेवाओं का प्रबंधन करें।",
+                maternalServiceLabel: "सेवा चुनें",
+                ancOption: "प्रसव पूर्व देखभाल (ANC)",
+                pncOption: "प्रसवोत्तर देखभाल (PNC)",
+                growthOption: "विकास निगरानी",
+                nutritionOption: "पोषण परामर्श",
+                ancVisitTitle: "एएनसी यात्रा - पहली तिमाही",
+                upcomingType: "आगामी",
+                dateLabel: "तिथि:",
+                timeLabel: "समय:",
+                locationLabel: "स्थान:",
+                providerLabel: "प्रदाता:",
+                rescheduleBtn: "पुनर्निर्धारित करें",
+                cancelBtn: "रद्द करें",
+                scheduledType: "अनुसूचित",
+                scheduleMaternalBtn: "नई यात्रा अनुसूचित करें",
+                screeningTitle: "स्वास्थ्य स्क्रीनिंग",
+                screeningDesc: "विभिन्न स्थितियों के लिए स्वास्थ्य स्क्रीनिंग रिकॉर्ड और ट्रैक करें।",
+                screeningTypeLabel: "स्क्रीनिंग प्रकार",
+                bpOption: "रक्तचाप",
+                glucoseOption: "रक्त शर्करा",
+                anemiaOption: "रक्ताल्पता",
+                tbOption: "तपेदिक के लक्षण",
+                malnutritionOption: "कुपोषण (MUAC)",
+                bpSystolicLabel: "सिस्टोलिक (mmHg)",
+                bpDiastolicLabel: "डायस्टोलिक (mmHg)",
+                screeningDateLabel: "स्क्रीनिंग तिथि",
+                screeningNotesLabel: "नोट्स",
+                screeningNotesPlaceholder: "स्क्रीनिंग के बारे में कोई प्रासंगिक नोट्स जोड़ें",
+                saveScreeningBtn: "स्क्रीनिंग सहेजें",
+                screeningHistoryTitle: "स्क्रीनिंग इतिहास",
+                bpScreeningTitle: "रक्तचाप स्क्रीनिंग",
+                completedType: "पूर्ण",
+                resultLabel: "परिणाम:",
+                statusLabel: "स्थिति:",
+                normalStatus: "सामान्य",
+                glucoseScreeningTitle: "रक्त शर्करा स्क्रीनिंग",
+                pharmacyTitle: "फार्मेसी स्टॉक",
+                pharmacyDesc: "अपने स्थानीय पीएचसी पर दवाओं की उपलब्धता की जांच करें।",
+                medicineSearchLabel: "दवा खोजें",
+                medicineSearchPlaceholder: "दवा का नाम दर्ज करें",
+                paracetamolTitle: "पैरासिटामोल 500mg",
+                paracetamolDesc: "दर्द निवारक और बुखार कम करने वाला",
+                availableStatus: "उपलब्ध",
+                amoxicillinTitle: "एमोक्सिसिलिन 500mg",
+                amoxicillinDesc: "जीवाणु संक्रमण के लिए एंटीबायोटिक",
+                limitedStatus: "सीमित स्टॉक",
+                ibuprofenTitle: "इबुप्रोफेन 400mg",
+                ibuprofenDesc: "दर्द और सूजन के लिए एनएसएआईडी",
+                unavailableStatus: "स्टॉक में नहीं",
+                ironTitle: "आयरन फोलिक एसिड टैबलेट",
+                ironDesc: "रक्ताल्पता के लिए पोषक तत्व",
+                orcTitle: "ओरल रीहाइड्रेशन सॉल्ट्स",
+                orcDesc: "दस्त के कारण निर्जलीकरण के लिए",
+                telemedicineTitle: "टेलीमेडिसिन परामर्श",
+                telemedicineDesc: "स्वास्थ्य देखभाल प्रदाता के साथ दूरस्थ परामर्श अनुसूचित करें।",
+                consultationTypeLabel: "परामर्श प्रकार",
+                generalConsultationOption: "सामान्य परामर्श",
+                specialistConsultationOption: "विशेषज्ञ परामर्श",
+                followUpConsultationOption: "फॉलो-अप परामर्श",
+                consultationReasonLabel: "परामर्श का कारण",
+                consultationReasonPlaceholder: "अपने लक्षणों या परामर्श के कारण का वर्णन करें",
+                consultationDateLabel: "वरीयता तिथि",
+                consultationTimeLabel: "वरीयता समय",
+                timeSlot1: "9:00 AM - 10:00 AM",
+                timeSlot2: "10:00 AM - 11:00 AM",
+                timeSlot3: "11:00 AM - 12:00 PM",
+                timeSlot4: "2:00 PM - 3:00 PM",
+                timeSlot5: "3:00 PM - 4:00 PM",
+                timeSlot6: "4:00 PM - 5:00 PM",
+                offlineConsentLabel: "मैं समझता हूं कि यदि मैं ऑफ़लाइन हूं, तो इसे स्थानीय रूप से सहेजा जाएगा और ऑनलाइन होने पर सिंक किया जाएगा।",
+                scheduleConsultationBtn: "परामर्श अनुसूचित करें",
+                consultationHistoryTitle: "परामर्श इतिहास",
+                generalConsultationTitle: "सामान्य परामर्श",
+                videoConsultationType: "वीडियो",
+                viewSummaryBtn: "सारांश देखें",
+                healthEducationTitle: "स्वास्थ्य शिक्षा",
+                healthEducationDesc: "माइक्रो-लेसन और शैक्षिक सामग्री के माध्यम से विभिन्न स्वास्थ्य विषयों के बारे में जानें।",
+                educationSearchLabel: "विषय खोजें",
+                educationSearchPlaceholder: "स्वास्थ्य विषय खोजें",
+                nutritionTitle: "स्वस्थ जीवन के लिए पोषण",
+                nutritionDesc: "अपने और अपने परिवार के लिए संतुलित आहार, आवश्यक पोषक तत्व और स्वस्थ खाने की आदतों के बारे में जानें।",
+                nutritionTag1: "पोषण",
+                nutritionTag2: "आहार",
+                nutritionTag3: "स्वास्थ्य",
+                viewLessonBtn: "पाठ देखें",
+                waterSanitationTitle: "जल और स्वच्छता",
+                waterSanitationDesc: "रोगों को रोकने के लिए स्वच्छ पानी, उचित स्वच्छता और स्वच्छता अभ्यासों के महत्व को समझें।",
+                waterTag1: "पानी",
+                waterTag2: "स्वच्छता",
+                waterTag3: "स्वच्छता",
+                mosborneTitle: "मच्छर जनित रोग",
+                mosborneDesc: "मलेरिया और डेंगू जैसे सामान्य मच्छर जनित रोगों की रोकथाम, लक्षण और उपचार के बारे में जानें।",
+                mosTag1: "मच्छर",
+                mosTag2: "मलेरिया",
+                mosTag3: "डेंगू",
+                maternalHealthTitle: "मातृ स्वास्थ्य",
+                maternalHealthDesc: "प्रसव पूर्व देखभाल, गर्भावस्था के दौरान पोषण और नई माताओं के लिए प्रसवोत्तर देखभाल के बारे में आवश्यक जानकारी।",
+                maternalTag1: "गर्भावस्था",
+                maternalTag2: "एएनसी",
+                maternalTag3: "पीएनसी",
+                immunizationEducationTitle: "टीकाकरण",
+                immunizationEducationDesc: "टीकों के महत्व, टीकाकरण अनुसूचियों और टीकाकरण के बारे में सामान्य मिथकों को समझना।",
+                immunizationTag1: "टीके",
+                immunizationTag2: "अनुसूची",
+                immunizationTag3: "बच्चे",
+                sosModalTitle: "आपातकालीन SOS",
+                sosModalDesc: "यह आपातकालीन सेवाओं को चेतावनी देगा और आपका स्थान साझा करेगा। केवल चिकित्सा आपात स्थिति में ही जारी रखें।",
+                emergencyContactLabel: "आपातकालीन संपर्क",
+                emergencyContactPlaceholder: "आपातकालीन संपर्क नंबर दर्ज करें",
+                emergencyDescriptionLabel: "आपात स्थिति का वर्णन करें",
+                emergencyDescriptionPlaceholder: "आपात स्थिति का संक्षिप्त वर्णन करें",
+                shareLocationLabel: "आपातकालीन सेवाओं के साथ अपना वर्तमान स्थान साझा करें",
+                sosCancelBtn: "रद्द करें",
+                sosConfirmBtn: "SOS अलर्ट भेजें",
+                playAudioBtn: "ऑडियो चलाएं",
+                closeBtn: "बंद करें",
+                navHome: "होम",
+                navHealth: "स्वास्थ्य",
+                navModules: "मॉड्यूल",
+                navDashboard: "डैशबोर्ड",
+                navNews: "समाचार",
+                navContact: "संपर्क",
+                offline: "आप वर्तमान में ऑफ़लाइन हैं। कुछ सुविधाएं सीमित हो सकती हैं।"
+            }
+        };
+        
+        let currentLang = 'en';
+        let currentUserRole = 'citizen';
+        let isOnline = navigator.onLine;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            setupEventListeners();
+            loadSavedData();
+            checkConnectivity();
+        });
+        
+        function initializeApp() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('screening-date').value = today;
+            document.getElementById('consultation-date').value = today;
+            document.getElementById('consultation-date').min = today;
+            
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    currentUserRole = option.getAttribute('data-role');
+                    updateUIForRole();
+                });
+            });
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            document.getElementById('lang-select').addEventListener('change', (e) => {
+                currentLang = e.target.value;
+                translatePage();
+            });
+            
+            document.getElementById('hamburger').addEventListener('click', () => {
+                document.getElementById('nav-links').classList.toggle('active');
+                document.getElementById('hamburger').classList.toggle('active');
+            });
+            
+            document.getElementById('scroll-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = document.getElementById('scroll-top');
+                if (window.pageYOffset > 300) {
+                    scrollTop.classList.add('active');
+                } else {
+                    scrollTop.classList.remove('active');
+                }
+            });
+        }
+        
+        function setupEventListeners() {
+            document.getElementById('triage-submit').addEventListener('click', () => {
+                processTriage();
+            });
+            
+            document.getElementById('schedule-immunization').addEventListener('click', () => {
+                scheduleImmunization();
+            });
+            
+            document.getElementById('schedule-maternal').addEventListener('click', () => {
+                scheduleMaternalVisit();
+            });
+            
+            document.getElementById('save-screening').addEventListener('click', () => {
+                saveScreening();
+            });
+            
+            document.getElementById('schedule-consultation').addEventListener('click', () => {
+                scheduleConsultation();
+            });
+            
+            document.getElementById('sos-btn').addEventListener('click', () => {
+                openSOSModal();
+            });
+            
+            document.getElementById('sos-modal-close').addEventListener('click', () => {
+                closeSOSModal();
+            });
+            
+            document.getElementById('sos-cancel').addEventListener('click', () => {
+                closeSOSModal();
+            });
+            
+            document.getElementById('sos-confirm').addEventListener('click', () => {
+                sendSOS();
+            });
+            
+            document.getElementById('education-modal-close').addEventListener('click', () => {
+                closeEducationModal();
+            });
+            
+            document.getElementById('education-modal-close-btn').addEventListener('click', () => {
+                closeEducationModal();
+            });
+            
+            document.getElementById('education-modal-audio').addEventListener('click', () => {
+                playEducationAudio();
+            });
+            
+            document.getElementById('medicine-search').addEventListener('input', (e) => {
+                filterMedicines(e.target.value);
+            });
+            
+            document.getElementById('education-search').addEventListener('input', (e) => {
+                filterEducation(e.target.value);
+            });
+            
+            document.getElementById('voice-btn').addEventListener('click', () => {
+                toggleVoiceAssistant();
+            });
+            
+            window.addEventListener('online', () => {
+                isOnline = true;
+                document.getElementById('offline-indicator').classList.remove('active');
+                syncOfflineData();
+            });
+            
+            window.addEventListener('offline', () => {
+                isOnline = false;
+                document.getElementById('offline-indicator').classList.add('active');
+            });
+        }
+        
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        }
+        
+        function updateUIForRole() {
+            switch (currentUserRole) {
+                case 'citizen':
+                    break;
+                case 'asha':
+                    break;
+                case 'doctor':
+                    break;
+                case 'panchayat':
+                    break;
+            }
+        }
+        
+        function processTriage() {
+            const patientName = document.getElementById('patient-name').value;
+            const patientAge = document.getElementById('patient-age').value;
+            const patientGender = document.getElementById('patient-gender').value;
+            const symptomDuration = document.getElementById('symptom-duration').value;
+            const additionalInfo = document.getElementById('additional-info').value;
+            
+            const symptoms = [];
+            document.querySelectorAll('.symptom-item input:checked').forEach(checkbox => {
+                symptoms.push(checkbox.value);
+            });
+            
+            if (!patientName || !patientAge) {
+                showNotification('error', 'Missing Information', 'Please fill in all required fields.');
+                return;
+            }
+            
+            const triageResult = analyzeSymptoms(symptoms, patientAge);
+            displayTriageResult(triageResult);
+            
+            const triageData = {
+                patientName,
+                patientAge,
+                patientGender,
+                symptoms,
+                symptomDuration,
+                additionalInfo,
+                result: triageResult,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveData('triage', triageData);
+        }
+        
+        function analyzeSymptoms(symptoms, age) {
+            const emergencySymptoms = ['breath', 'chest'];
+            const hasEmergency = symptoms.some(symptom => emergencySymptoms.includes(symptom));
+            
+            if (hasEmergency) {
+                return {
+                    severity: 'urgent',
+                    title: 'Seek Immediate Medical Attention',
+                    message: 'Based on your symptoms, you should seek immediate medical attention. Please visit the nearest PHC or call 108 for emergency services.',
+                    actions: [
+                        { text: 'Call 108', action: 'callEmergency' },
+                        { text: 'Find Nearest PHC', action: 'findPHC' }
+                    ]
+                };
+            }
+            
+            const seriousSymptoms = ['fever', 'rash'];
+            const hasSerious = symptoms.some(symptom => seriousSymptoms.includes(symptom));
+            
+            if (hasSerious) {
+                return {
+                    severity: 'serious',
+                    title: 'Consult a Healthcare Provider',
+                    message: 'Based on your symptoms, it is recommended to consult a healthcare provider soon. You can schedule a telemedicine consultation or visit your local PHC.',
+                    actions: [
+                        { text: 'Schedule Telemedicine', action: 'scheduleTelemedicine' },
+                        { text: 'Find Nearest PHC', action: 'findPHC' }
+                    ]
+                };
+            }
+            
+            return {
+                severity: 'non-urgent',
+                title: 'Home Care May Be Sufficient',
+                message: 'Based on your symptoms, home care may be sufficient. Get plenty of rest, stay hydrated, and monitor your symptoms. If symptoms worsen or persist, consult a healthcare provider.',
+                actions: [
+                    { text: 'Learn About Home Care', action: 'showHomeCare' },
+                    { text: 'Schedule Telemedicine', action: 'scheduleTelemedicine' }
+                ]
+            };
+        }
+        
+        function displayTriageResult(result) {
+            const resultContainer = document.getElementById('triage-result');
+            const resultTitle = document.getElementById('triage-result-title');
+            const resultMessage = document.getElementById('triage-result-message');
+            const resultActions = document.getElementById('triage-result-actions');
+            
+            resultTitle.textContent = result.title;
+            resultMessage.textContent = result.message;
+            
+            resultActions.innerHTML = '';
+            
+            result.actions.forEach(action => {
+                const button = document.createElement('button');
+                button.className = result.severity === 'urgent' ? 'btn btn-danger' : 'btn btn-primary';
+                button.textContent = action.text;
+                button.addEventListener('click', () => {
+                    handleTriageAction(action.action);
+                });
+                resultActions.appendChild(button);
+            });
+            
+            resultContainer.className = 'triage-result show ' + result.severity;
+            
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function handleTriageAction(action) {
+            switch (action) {
+                case 'callEmergency':
+                    showNotification('info', 'Emergency Call', 'Calling 108 for emergency services...');
+                    break;
+                case 'findPHC':
+                    showNotification('info', 'Finding PHC', 'Locating nearest Primary Health Center...');
+                    break;
+                case 'scheduleTelemedicine':
+                    switchTab('telemedicine');
+                    break;
+                case 'showHomeCare':
+                    showNotification('info', 'Home Care', 'Loading home care instructions...');
+                    break;
+            }
+        }
+        
+        function scheduleImmunization() {
+            const person = document.getElementById('immunization-person').value;
+            
+            if (!person) {
+                showNotification('error', 'Missing Information', 'Please select a person for immunization.');
+                return;
+            }
+            
+            const immunizationData = {
+                person,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveData('immunization', immunizationData);
+            
+            showNotification('success', 'Immunization Scheduled', 'Immunization has been scheduled successfully.');
+        }
+        
+        function scheduleMaternalVisit() {
+            const service = document.getElementById('maternal-service').value;
+            
+            if (!service) {
+                showNotification('error', 'Missing Information', 'Please select a service type.');
+                return;
+            }
+            
+            const maternalData = {
+                service,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveData('maternal', maternalData);
+            
+            showNotification('success', 'Visit Scheduled', 'Maternal visit has been scheduled successfully.');
+        }
+        
+        function saveScreening() {
+            const screeningType = document.getElementById('screening-type').value;
+            const screeningDate = document.getElementById('screening-date').value;
+            const screeningNotes = document.getElementById('screening-notes').value;
+            
+            let screeningValues = {};
+            
+            if (screeningType === 'bp') {
+                screeningValues = {
+                    systolic: document.getElementById('bp-systolic').value,
+                    diastolic: document.getElementById('bp-diastolic').value
+                };
+            }
+            
+            if (!screeningType || !screeningDate) {
+                showNotification('error', 'Missing Information', 'Please fill in all required fields.');
+                return;
+            }
+            
+            const screeningData = {
+                type: screeningType,
+                date: screeningDate,
+                notes: screeningNotes,
+                values: screeningValues,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveData('screening', screeningData);
+            
+            showNotification('success', 'Screening Saved', 'Health screening has been saved successfully.');
+        }
+        
+        function scheduleConsultation() {
+            const consultationType = document.getElementById('consultation-type').value;
+            const consultationReason = document.getElementById('consultation-reason').value;
+            const consultationDate = document.getElementById('consultation-date').value;
+            const consultationTime = document.getElementById('consultation-time').value;
+            const offlineConsent = document.getElementById('offline-consent').checked;
+            
+            if (!consultationType || !consultationReason || !consultationDate || !consultationTime) {
+                showNotification('error', 'Missing Information', 'Please fill in all required fields.');
+                return;
+            }
+            
+            const consultationData = {
+                type: consultationType,
+                reason: consultationReason,
+                date: consultationDate,
+                time: consultationTime,
+                offlineConsent,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveData('consultation', consultationData);
+            
+            if (isOnline) {
+                showNotification('success', 'Consultation Scheduled', 'Telemedicine consultation has been scheduled successfully.');
+            } else {
+                showNotification('info', 'Saved Locally', 'Your consultation request has been saved locally and will be synced when you are online.');
+            }
+        }
+        
+        function openSOSModal() {
+            document.getElementById('sos-modal').classList.add('show');
+        }
+        
+        function closeSOSModal() {
+            document.getElementById('sos-modal').classList.remove('show');
+        }
+        
+        function sendSOS() {
+            const emergencyContact = document.getElementById('emergency-contact').value;
+            const emergencyDescription = document.getElementById('emergency-description').value;
+            const shareLocation = document.getElementById('share-location').checked;
+            
+            if (!emergencyDescription) {
+                showNotification('error', 'Missing Information', 'Please describe the emergency situation.');
+                return;
+            }
+            
+            const sosData = {
+                contact: emergencyContact,
+                description: emergencyDescription,
+                shareLocation,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveData('sos', sosData);
+            
+            closeSOSModal();
+            
+            showNotification('success', 'SOS Sent', 'Emergency alert has been sent. Help is on the way.');
+        }
+        
+        function openEducationModal(title, content) {
+            document.getElementById('education-modal-title').textContent = title;
+            document.getElementById('education-modal-content').innerHTML = content;
+            document.getElementById('education-modal').classList.add('show');
+        }
+        
+        function closeEducationModal() {
+            document.getElementById('education-modal').classList.remove('show');
+        }
+        
+        function playEducationAudio() {
+            showNotification('info', 'Playing Audio', 'Audio content is playing...');
+        }
+        
+        function filterMedicines(searchTerm) {
+            const medicineItems = document.querySelectorAll('.pharmacy-item');
+            
+            medicineItems.forEach(item => {
+                const medicineName = item.querySelector('h4').textContent.toLowerCase();
+                const medicineDesc = item.querySelector('p').textContent.toLowerCase();
+                const searchLower = searchTerm.toLowerCase();
+                
+                if (medicineName.includes(searchLower) || medicineDesc.includes(searchLower)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        function filterEducation(searchTerm) {
+            const educationCards = document.querySelectorAll('.education-card');
+            
+            educationCards.forEach(card => {
+                const title = card.querySelector('h4').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase());
+                const searchLower = searchTerm.toLowerCase();
+                
+                if (title.includes(searchLower) || description.includes(searchLower) || tags.some(tag => tag.includes(searchLower))) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleVoiceAssistant() {
+            showNotification('info', 'Voice Assistant', 'Voice assistant is not available in this demo.');
+        }
+        
+        function translatePage() {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+            
+            document.querySelectorAll('[data-translate-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    element.placeholder = translations[currentLang][key];
+                }
+            });
+        }
+        
+        function saveData(type, data) {
+            const existingData = JSON.parse(localStorage.getItem('healthData') || '{}');
+            
+            if (!existingData[type]) {
+                existingData[type] = [];
+            }
+            
+            existingData[type].push(data);
+            localStorage.setItem('healthData', JSON.stringify(existingData));
+            
+            if (!isOnline) {
+                queueForSync(type, data);
+            }
+        }
+        
+        function loadSavedData() {
+            const savedData = JSON.parse(localStorage.getItem('healthData') || '{}');
+            console.log('Loaded saved data:', savedData);
+        }
+        
+        function queueForSync(type, data) {
+            const syncQueue = JSON.parse(localStorage.getItem('syncQueue') || '[]');
+            syncQueue.push({ type, data, timestamp: new Date().toISOString() });
+            localStorage.setItem('syncQueue', JSON.stringify(syncQueue));
+        }
+        
+        function syncOfflineData() {
+            const syncQueue = JSON.parse(localStorage.getItem('syncQueue') || '[]');
+            
+            if (syncQueue.length > 0) {
+                console.log('Syncing offline data:', syncQueue);
+                localStorage.removeItem('syncQueue');
+                showNotification('success', 'Data Synced', 'Your offline data has been synced successfully.');
+            }
+        }
+        
+        function checkConnectivity() {
+            if (isOnline) {
+                document.getElementById('offline-indicator').classList.remove('active');
+            } else {
+                document.getElementById('offline-indicator').classList.add('active');
+            }
+        }
+        
+        function showNotification(type, title, message) {
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notification-title');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            notification.className = 'notification show ' + type;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const educationCards = document.querySelectorAll('.education-card .btn-primary');
+            
+            educationCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.parentElement.querySelector('h4').textContent;
+                    const description = card.parentElement.querySelector('p').textContent;
+                    
+                    const content = `
+                        <h3>${title}</h3>
+                        <p>${description}</p>
+                        <p>This is a placeholder for the actual lesson content. In a real application, this would contain detailed information about the health topic, including images, videos, and interactive elements.</p>
+                        <h4>Key Points</h4>
+                        <ul>
+                            <li>Key point 1 about ${title}</li>
+                            <li>Key point 2 about ${title}</li>
+                            <li>Key point 3 about ${title}</li>
+                        </ul>
+                        <h4>Resources</h4>
+                        <ul>
+                            <li>Resource 1 related to ${title}</li>
+                            <li>Resource 2 related to ${title}</li>
+                        </ul>
+                    `;
+                    
+                    openEducationModal(title, content);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User Dashboard - Smart Village Ecosystem">
+    <meta name="theme-color" content="#4CAF50">
+    <title>User Dashboard - Smart Village Ecosystem</title>
+    
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" as="script">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" as="script">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo::before {
+            content: '🌾';
+            -webkit-text-fill-color: initial;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .lang-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-dropdown {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            appearance: none;
+            outline: none;
+        }
+
+        .lang-dropdown:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .btn-icon:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-icon.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .user-badge {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        main {
+            margin-top: 80px;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            padding: 3rem 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .dashboard-header h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .dashboard-header p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--gray-text);
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-profile {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex-grow: 1;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .profile-role {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .metrics-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .metric-card:nth-child(1) { animation-delay: 0.3s; }
+        .metric-card:nth-child(2) { animation-delay: 0.4s; }
+        .metric-card:nth-child(3) { animation-delay: 0.5s; }
+        .metric-card:nth-child(4) { animation-delay: 0.6s; }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .metric-card:hover::before {
+            left: 100%;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .metric-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .metric-label {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.7s; }
+        .service-card:nth-child(2) { animation-delay: 0.8s; }
+        .service-card:nth-child(3) { animation-delay: 0.9s; }
+        .service-card:nth-child(4) { animation-delay: 1.0s; }
+        .service-card:nth-child(5) { animation-delay: 1.1s; }
+        .service-card:nth-child(6) { animation-delay: 1.2s; }
+        .service-card:nth-child(7) { animation-delay: 1.3s; }
+        .service-card:nth-child(8) { animation-delay: 1.4s; }
+        .service-card:nth-child(9) { animation-delay: 1.5s; }
+        .service-card:nth-child(10) { animation-delay: 1.6s; }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .service-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .service-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .activity-section {
+            margin-top: 4rem;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .activity-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .activity-card:nth-child(1) { animation-delay: 1.3s; }
+        .activity-card:nth-child(2) { animation-delay: 1.4s; }
+        .activity-card:nth-child(3) { animation-delay: 1.5s; }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .activity-icon {
+            font-size: 2rem;
+        }
+
+        .activity-title {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .activity-desc {
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+
+        .activity-time {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            min-height: 350px;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        .floating-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(46, 204, 113, 0.6);
+        }
+        
+        .control-btn.active {
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .camera-window {
+            position: fixed;
+            bottom: 120px;
+            right: 2rem;
+            width: 320px;
+            height: 240px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            z-index: 998;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .camera-window.active {
+            display: block;
+        }
+        
+        .camera-window video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        
+        .camera-window canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .gesture-guide {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gesture-guide.active {
+            display: block;
+        }
+        
+        .gesture-guide h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .gesture-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .gesture-emoji {
+            font-size: 3rem;
+        }
+        
+        .gesture-desc h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gesture-desc p {
+            color: var(--gray-text);
+        }
+        
+        .close-guide {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            width: 100%;
+            transition: var(--transition);
+        }
+        
+        .close-guide:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .voice-status {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 999;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .voice-status.active {
+            display: flex;
+        }
+        
+        .voice-wave {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: voiceWave 1s infinite;
+        }
+        
+        @keyframes voiceWave {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+        
+        .offline-indicator {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .offline-indicator.active {
+            display: block;
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 998;
+        }
+        
+        .scroll-top.active {
+            display: flex;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-close {
+            float: right;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-message {
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                display: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+
+            .user-info {
+                margin-left: 0;
+                margin-top: 1rem;
+                flex-direction: column;
+            }
+
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+
+            .user-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .profile-actions {
+                width: 100%;
+            }
+
+            .camera-window {
+                width: 240px;
+                height: 180px;
+                bottom: 100px;
+                right: 1rem;
+            }
+            
+            .floating-controls {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .control-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .gesture-guide {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>    
+    <div class="offline-indicator" id="offline-indicator">
+        ⚠️ <span data-translate="offline">You are currently offline. Some features may be limited.</span>
+    </div>
+    
+    <div class="voice-status" id="voice-status">
+        <div class="voice-wave"></div>
+        <span id="voice-status-text" data-translate="listening">Listening...</span>
+    </div>
+    
+    <div class="gesture-guide" id="gesture-guide">
+        <h2 data-translate="gestureTitle">🤚 Hand Gesture Controls</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="gestureDesc">
+            Use these hand gestures to navigate through the Smart Village Ecosystem portal.
+        </p>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">☝️</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture1Title">One Finger Up</h3>
+                <p data-translate="gesture1Desc">Navigate to Home section</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">✌️</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture2Title">Two Fingers Up</h3>
+                <p data-translate="gesture2Desc">Navigate to Modules section</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">🤟</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture3Title">Three Fingers Up</h3>
+                <p data-translate="gesture3Desc">Navigate to News section</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">🖐️</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture4Title">Open Hand</h3>
+                <p data-translate="gesture4Desc">Scroll down the page</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">✊</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture5Title">Closed Fist</h3>
+                <p data-translate="gesture5Desc">Scroll up the page</p>
+            </div>
+        </div>
+        
+        <button class="close-guide" onclick="closeGestureGuide()" data-translate="closeBtn">Got it!</button>
+    </div>
+    
+    <div class="camera-window" id="camera-window">
+        <video id="gesture-video" autoplay playsinline></video>
+        <canvas id="gesture-canvas"></canvas>
+    </div>
+    
+    <header>
+        <nav>
+            <div class="logo" onclick="location.href='index.html'">Smart Village</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="energy.html">Energy</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="government.html">Government</a></li>
+                <li><a href="healthcare.html">Healthcare</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="user-info">
+                    <span class="user-badge" id="userBadge">User</span>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </ul>
+            
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <select class="lang-dropdown" id="lang-select">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="btn-icon" id="voice-btn" title="Voice Assistant" aria-label="Voice Assistant">🎤</button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <div class="dashboard-header">
+            <h1>👤 User Dashboard</h1>
+            <p>Welcome to your personalized Smart Village portal</p>
+        </div>
+
+        <div class="user-profile">
+            <div class="profile-avatar" id="profileAvatar">U</div>
+            <div class="profile-info">
+                <h2 class="profile-name" id="profileName">User Name</h2>
+                <p class="profile-role" id="profileRole">Village Resident</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="energySaved">0</div>
+                        <div class="stat-label">kWh Energy Saved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="cropsGrown">0</div>
+                        <div class="stat-label">Crops Harvested</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="coursesCompleted">0</div>
+                        <div class="stat-label">Courses Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-primary" onclick="showNotification('Profile', 'Profile editing feature coming soon!')">Edit Profile</button>
+                <button class="btn btn-secondary" onclick="showNotification('Settings', 'Settings panel coming soon!')">Settings</button>
+            </div>
+        </div>
+
+        <div class="metrics-section">
+            <h2 class="section-title">📊 Your Impact Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-value" id="energyProduction">0</div>
+                    <div class="metric-label">Energy Production (This Week)</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🌾</div>
+                    <div class="metric-value" id="cropHealth">0</div>
+                    <div class="metric-label">Crop Health Index</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 82%"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-value" id="engagement">0</div>
+                    <div class="metric-label">Community Engagement</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">♻️</div>
+                    <div class="metric-value" id="recycling">0</div>
+                    <div class="metric-label">Waste Recycling Rate</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 71%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3 class="chart-title">📈 Monthly Energy Production</h3>
+            <canvas id="energyChart"></canvas>
+        </div>
+
+        <div class="services-section">
+            <h2 class="section-title">🛠️ Available Services</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="location.href='agriculture.html'">
+                    <div class="service-icon">🌾</div>
+                    <h3>Smart Agriculture</h3>
+                    <p>Access AI-powered crop recommendations, soil monitoring, and irrigation schedules</p>
+                    <a href="agriculture.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='energy.html'">
+                    <div class="service-icon">⚡</div>
+                    <h3>Energy Dashboard</h3>
+                    <p>Monitor your household energy consumption and renewable energy production</p>
+                    <a href="energy.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='education.html'">
+                    <div class="service-icon">📚</div>
+                    <h3>E-Learning</h3>
+                    <p>Enroll in courses, access educational content, and track your learning progress</p>
+                    <a href="education.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='marketplace.html'">
+                    <div class="service-icon">🛒</div>
+                    <h3>Marketplace</h3>
+                    <p>Buy and sell agricultural products directly without middlemen</p>
+                    <a href="marketplace.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='jobs.html'">
+                    <div class="service-icon">💼</div>
+                    <h3>Job Portal</h3>
+                    <p>Find employment opportunities and freelancing gigs in your area</p>
+                    <a href="jobs.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='government.html'">
+                    <div class="service-icon">🏛️</div>
+                    <h3>E-Governance</h3>
+                    <p>Access government services, file complaints, and track applications</p>
+                    <a href="government.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='healthcare.html'">
+                    <div class="service-icon">🏥</div>
+                    <h3>Healthcare</h3>
+                    <p>Access health services, schedule appointments, and track medical records</p>
+                    <a href="healthcare.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='waste.html'">
+                    <div class="service-icon">♻️</div>
+                    <h3>Waste Management</h3>
+                    <p>Track waste collection schedules, recycling programs, and composting initiatives</p>
+                    <a href="waste.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='jobs.html'">
+                    <div class="service-icon">👷</div>
+                    <h3>Employment Hub</h3>
+                    <p>Connect with local employers, find skill-based jobs, and access training resources</p>
+                    <a href="jobs.html" class="service-btn">Access</a>
+                </div>
+
+                <div class="service-card" onclick="location.href='leaderboard.html'">
+                    <div class="service-icon">🏆</div>
+                    <h3>Leaderboard</h3>
+                    <p>View top contributors, track village achievements, and participate in challenges</p>
+                    <a href="leaderboard.html" class="service-btn">Access</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-section">
+            <h2 class="section-title">📊 Recent Activity</h2>
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <span class="activity-icon">🌾</span>
+                        <span class="activity-title">Irrigation Scheduled</span>
+                    </div>
+                    <p class="activity-desc">Your automated irrigation system has been scheduled for today at 2:00 PM based on soil moisture levels.</p>
+                    <p class="activity-time">2 hours ago</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <span class="activity-icon">⚡</span>
+                        <span class="activity-title">Energy Milestone</span>
+                    </div>
+                    <p class="activity-desc">Congratulations! You've generated 500 kWh of solar energy this month, earning rewards.</p>
+                    <p class="activity-time">1 day ago</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <span class="activity-icon">📚</span>
+                        <span class="activity-title">Course Completed</span>
+                    </div>
+                    <p class="activity-desc">You've successfully completed the "Digital Marketing Basics" course. Certificate available for download.</p>
+                    <p class="activity-time">3 days ago</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-controls">
+        <button class="control-btn" id="gesture-control-btn" title="Toggle Gesture Control" aria-label="Toggle Gesture Control">🤚</button>
+        <button class="control-btn" id="voice-control-btn" title="Voice Commands" aria-label="Voice Commands">🎤</button>
+    </div>
+    
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">⬆️</button>
+
+    <div class="notification" id="notification">
+        <span class="notification-close" onclick="closeNotification()">×</span>
+        <div class="notification-title" id="notificationTitle">Notification</div>
+        <div class="notification-message" id="notificationMessage">Message</div>
+    </div>
+    
+    <script>
+const translations={
+en:{
+logo:"Smart Village",heroTitle:"Smart Village Ecosystem",heroTagline:"Empowering Villages with AI, IoT & Culture",joinBtn:"Join Community",exploreBtn:"Explore Modules",navHome:"Home",navAbout:"About",navModules:"Modules",navDashboard:"Dashboard",navNews:"News",navContact:"Contact",navHealth:"Healthcare",aboutTitle:"Transforming Rural Life",aboutSubtitle:"Our integrated platform brings cutting-edge technology to empower rural communities with sustainable solutions for energy, agriculture, education, and governance.",feature1Title:"💰 Economic Growth",feature1Desc:"Create new income streams through smart agriculture, renewable energy trading, and digital marketplace access. Empower local entrepreneurs with technology-driven opportunities.",feature2Title:"🤝 Social Development",feature2Desc:"Bridge the urban-rural divide with quality education, telemedicine, skill development programs, and community engagement platforms that preserve cultural heritage.",feature3Title:"🌿 Environmental Sustainability",feature3Desc:"Promote renewable energy adoption, efficient waste management, water conservation, and sustainable farming practices for a greener future.",modulesTitle:"Explore Our Modules",modulesSubtitle:"Access comprehensive solutions designed specifically for rural empowerment",energyTitle:"Smart Energy",energyDesc:"Monitor renewable energy production, track consumption, and participate in peer-to-peer energy trading.",agricultureTitle:"Smart Agriculture",agricultureDesc:"AI-powered crop recommendations, soil health monitoring, weather forecasts, and IoT-based irrigation control.",educationTitle:"E-Learning",educationDesc:"Access quality education, skill development courses, and digital literacy programs in local languages.",marketplaceTitle:"Village Marketplace",marketplaceDesc:"Connect farmers directly with buyers, eliminating middlemen and ensuring fair prices for produce.",wasteTitle:"Waste Management",wasteDesc:"Smart waste collection, recycling tracking, and composting programs for a cleaner environment.",jobsTitle:"Employment Hub",jobsDesc:"Discover job opportunities, skill-based matching, and freelancing options for rural youth.",governanceTitle:"E-Governance",governanceDesc:"Access government services, file complaints, track resolutions, and participate in village decisions.",healthTitle:"Healthcare",healthDesc:"Access health services, schedule appointments, track medical records, and get telemedicine consultations.",leaderboardTitle:"Leaderboard",leaderboardDesc:"Recognize top contributors, track village progress, and celebrate community achievements.",dashboardTitle:"Village Metrics at a Glance",dashboardSubtitle:"Real-time insights into your village's performance and sustainability",chartEnergy:"⚡ Energy Production (This Week)",chartCrop:"🌾 Crop Health Index",chartEngagement:"👥 Community Engagement",chartWaste:"♻️ Waste Recycling Rate",newsTitle:"Latest Updates",newsSubtitle:"Stay informed about village events, government schemes, and community news",news1Title:"New Solar Panel Installation Completed",news1Desc:"Village successfully installed 50 new solar panels, increasing renewable energy capacity by 40%. Excess energy can now be traded with neighboring villages.",news2Title:"AI Crop Advisory Improves Yield by 30%",news2Desc:"Farmers using our AI-powered crop recommendations reported a 30% increase in yield this harvest season. Join the program today!",news3Title:"Free Digital Literacy Workshop",news3Desc:"Join our upcoming digital literacy workshop for seniors and learn to use smartphones, access government services online, and more.",ctaTitle:"Ready to Transform Your Village?",ctaDesc:"Join thousands of villages already benefiting from our smart ecosystem",getStartedBtn:"Get Started",learnMoreBtn:"Learn More",footerTitle:"Smart Village Ecosystem",footerDesc:"Empowering rural communities through technology, sustainability, and cultural preservation.",footerLinksTitle:"Quick Links",footerLink1:"About Us",footerLink2:"Our Modules",footerLink3:"Dashboard",footerLink4:"News",footerContactTitle:"Contact Us",footerEmail:"📧 Email: vampadu@smartvillage.in",footerPhone:"📞 Phone: +91-89194-44628",footerAddress:"📍 Address: Rural Innovation Hub, India",footerResourcesTitle:"Resources",footerResource1:"Help Center",footerResource2:"Training Videos",footerResource3:"Blog",footerResource4:"Developer API",copyright:"© 2025 Smart Village Ecosystem. All Rights Reserved| P VAMSI KRISHNA | Developed with ❤️ for Rural India",listening:"Listening...",offline:"You are currently offline. Some features may be limited.",gestureTitle:"🤚 Hand Gesture Controls",gestureDesc:"Use these hand gestures to navigate through the Smart Village Ecosystem portal.",gesture1Title:"One Finger Up",gesture1Desc:"Navigate to Home section",gesture2Title:"Two Fingers Up",gesture2Desc:"Navigate to Modules section",gesture3Title:"Three Fingers Up",gesture3Desc:"Navigate to News section",gesture4Title:"Open Hand",gesture4Desc:"Scroll down the page",gesture5Title:"Closed Fist",gesture5Desc:"Scroll up the page",voiceCommandsTitle:"🎤 Voice Commands",voiceCmd1:'Say "home" or "go to home"',voiceCmd2:'Say "about" or "go to about"',voiceCmd3:'Say "modules" or "show modules"',voiceCmd4:'Say "dashboard" or "show dashboard"',voiceCmd5:'Say "news" or "show news"',voiceCmd6:'Say "contact" or "go to contact"',voiceCmd7:'Say "scroll down"',voiceCmd8:'Say "scroll up"',closeBtn:"Got it!",energyAlert:"Energy Module - Coming Soon!",agricultureAlert:"Agriculture Module - Coming Soon!",educationAlert:"Education Module - Coming Soon!",marketplaceAlert:"Marketplace - Coming Soon!",wasteAlert:"Waste Management - Coming Soon!",jobsAlert:"Employment Hub - Coming Soon!",governanceAlert:"Governance Portal - Coming Soon!",healthAlert:"Healthcare Module - Coming Soon!",leaderboardAlert:"Leaderboard - Coming Soon!"
+},
+te:{
+logo:"స్మార్ట్ విలేజ్",heroTitle:"స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ",heroTagline:"AI, IoT & సంస్కృతితో గ్రామాలను శక్తివంతం చేయడం",joinBtn:"కమ్యూనిటీలో చేరండి",exploreBtn:"మాడ్యూల్స్ అన్వేషించండి",navHome:"హోమ్",navAbout:"గురించి",navModules:"మాడ్యూల్స్",navDashboard:"డాష్‌బోర్డ్",navNews:"వార్తలు",navContact:"సంప్రదించండి",navHealth:"ఆరోగ్య సంరక్షణ",aboutTitle:"గ్రామీణ జీవితాన్ని మార్చడం",aboutSubtitle:"మా సమీకృత వేదిక గ్రామీణ సమాజాలకు శక్తి, వ్యవసాయం, విద్య మరియు పాలనకు సంబంధించిన స్థిరమైన పరిష్కారాలతో అధునాతన సాంకేతికతను అందిస్తుంది.",feature1Title:"💰 ఆర్థిక వృద్ధి",feature1Desc:"స్మార్ట్ వ్యవసాయం, పునరుత్పాదక శక్తి వాణిజ్యం మరియు డిజిటల్ మార్కెట్‌ప్లేస్ యాక్సెస్ ద్వారా కొత్త ఆదాయ మార్గాలను సృష్టించండి.",feature2Title:"🤝 సామాజిక అభివృద్ధి",feature2Desc:"నాణ్యమైన విద్య, టెలిమెడిసిన్, నైపుణ్య అభివృద్ధి కార్యక్రమాలు మరియు సాంస్కృతిక వారసత్వాన్ని సంరక్షించే సంఘ నిమగ్నత వేదికలతో పట్టణ-గ్రామీణ విభజనను తగ్గించండి.",feature3Title:"🌿 పర్యావరణ స్థిరత్వం",feature3Desc:"హరిత భవిష్యత్తు కోసం పునరుత్పాదక శక్తి స్వీకరణ, సమర్థవంతమైన వ్యర్థ నిర్వహణ, నీటి పరిరక్షణ మరియు స్థిరమైన వ్యవసాయ పద్ధతులను ప్రోత్సహించండి.",modulesTitle:"మా మాడ్యూల్స్‌ను అన్వేషించండి",modulesSubtitle:"గ్రామీణ సాధికారత కోసం ప్రత్యేకంగా రూపొందించిన సమగ్ర పరిష్కారాలను యాక్సెస్ చేయండి",energyTitle:"స్మార్ట్ ఎనర్జీ",energyDesc:"పునరుత్పాదక శక్తి ఉత్పత్తిని పర్యవేక్షించండి, వినియోగాన్ని ట్రాక్ చేయండి మరియు పీర్-టు-పీర్ శక్తి వాణిజ్యంలో పాల్గొనండి.",agricultureTitle:"స్మార్ట్ వ్యవసాయం",agricultureDesc:"AI-శక్తితో కూడిన పంట సిఫార్సులు, నేల ఆరోగ్య పర్యవేక్షణ, వాతావరణ సూచనలు మరియు IoT ఆధారిత నీటిపారుదల నియంత్రణ.",educationTitle:"ఇ-లెర్నింగ్",educationDesc:"స్థానిక భాషలలో నాణ్యమైన విద్య, నైపుణ్య అభివృద్ధి కోర్సులు మరియు డిజిటల్ అక్షరాస్యత కార్యక్రమాలను యాక్సెస్ చేయండి.",marketplaceTitle:"గ్రామ మార్కెట్‌ప్లేస్",marketplaceDesc:"రైతులను నేరుగా కొనుగోలుదారులతో కనెక్ట్ చేయండి, ఇట్మిడియట్లను తొలగించండి మరియు ఉత్పత్తులకు న్యాయమైన ధరలను నిర్ధారించండి.",wasteTitle:"వ్యర్థ నిర్వహణ",wasteDesc:"శుభ్రమైన పర్యావరణం కోసం స్మార్ట్ వ్యర్థ సేకరణ, రీసైక్లింగ్ ట్రాకింగ్ మరియు కంపోస్టింగ్ కార్యక్రమాలు.",jobsTitle:"ఉపాధి కేంద్రం",jobsDesc:"గ్రామీణ యువతకు ఉద్యోగ అవకాశాలు, నైపుణ్యం ఆధారిత మ్యాచింగ్ మరియు ఫ్రీలాన్సింగ్ ఎంపికలను కనుగొనండి.",governanceTitle:"ఇ-గవర్నెన్స్",governanceDesc:"ప్రభుత్వ సేవలను యాక్సెస్ చేయండి, ఫిర్యాదులు దాఖలు చేయండి, పరిష్కారాలను ట్రాక్ చేయండి మరియు గ్రామ నిర్ణయాలలో పాల్గొనండి.",healthTitle:"ఆరోగ్య సంరక్షణ",healthDesc:"ఆరోగ్య సేవలను యాక్సెస్ చేయండి, అపాయింట్‌మెంట్లను షెడ్యూల్ చేయండి, వైద్య రికార్డులను ట్రాక్ చేయండి మరియు టెలిమెడిసిన్ సలహాలను పొందండి.",leaderboardTitle:"లీడర్‌బోర్డ్",leaderboardDesc:"అగ్ర సహకారులను గుర్తించండి, గ్రామ పురోగతిని ట్రాక్ చేయండి మరియు సంఘ విజయాలను జరుపుకోండి.",dashboardTitle:"ఒక్క చూపులో గ్రామ మెట్రిక్‌లు",dashboardSubtitle:"మీ గ్రామ పనితీరు మరియు స్థిరత్వంపై నిజ-సమయం అంతర్దృష్టులు",chartEnergy:"⚡ శక్తి ఉత్పత్తి (ఈ వారం)",chartCrop:"🌾 పంట ఆరోగ్య సూచిక",chartEngagement:"👥 సంఘ నిమగ్నత",chartWaste:"♻️ వ్యర్థ రీసైక్లింగ్ రేటు",newsTitle:"తాజా నవీకరణలు",newsSubtitle:"గ్రామ కార్యక్రమాలు, ప్రభుత్వ పథకాలు మరియు సంఘ వార్తల గురించి తెలుసుకోండి",news1Title:"కొత్త సౌర ప్యానెల్ స్థాపన పూర్తయింది",news1Desc:"గ్రామం విజయవంతంగా 50 కొత్త సౌర ప్యానెల్‌లను స్థాపించి, పునరుత్పాదక శక్తి సామర్థ్యాన్ని 40% పెంచింది.",news2Title:"AI పంట సలహా దిగుబడిను 30% మెరుగుపరిచింది",news2Desc:"మా AI-శక్తితో కూడిన పంట సిఫార్సులను ఉపయోగించే రైతులు ఈ పంట సీజన్‌లో దిగుబడిలో 30% పెరుగుదలను నివేదించారు.",news3Title:"ఉచిత డిజిటల్ అక్షరాస్యత వర్క్‌షాప్",news3Desc:"సీనియర్‌ల కోసం మా రాబోయే డిజిటల్ అక్షరాస్యత వర్క్‌షాప్‌లో చేరండి మరియు స్మార్ట్‌ఫోన్‌లను ఉపయోగించడం నేర్చుకోండి.",ctaTitle:"మీ గ్రామాన్ని మార్చడానికి సిద్ధంగా ఉన్నారా?",ctaDesc:"మా స్మార్ట్ పర్యావరణ వ్యవస్థ నుండి ఇప్పటికే లాభపడుతున్న వేలాది గ్రామాలలో చేరండి",getStartedBtn:"ప్రారంభించండి",learnMoreBtn:"మరింత తెలుసుకోండి",footerTitle:"స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ",footerDesc:"సాంకేతికత, స్థిరత్వం మరియు సాంస్కృతిక పరిరక్షణ ద్వారా గ్రామీణ సమాజాలకు శక్తినివ్వడం.",footerLinksTitle:"త్వరిత లింక్‌లు",footerLink1:"మా గురించి",footerLink2:"మా మాడ్యూల్స్",footerLink3:"డాష్‌బోర్డ్",footerLink4:"వార్తలు",footerContactTitle:"మమ్మల్ని సంప్రదించండి",footerEmail:"📧 ఇమెయిల్: info@smartvillage.in",footerPhone:"📞 ఫోన్: +91-XXXX-XXXXXX",footerAddress:"📍 చిరునామా: రూరల్ ఇన్నోవేషన్ హబ్, ఇండియా",footerResourcesTitle:"వనరులు",footerResource1:"సహాయ కేంద్రం",footerResource2:"శిక్షణ వీడియోలు",footerResource3:"బ్లాగ్",footerResource4:"డెవలపర్ API",copyright:"© 2025 స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ. అన్ని హక్కులూ భద్రపరచబడ్డాయి.",listening:"వింటోంది...",offline:"మీరు ప్రస్తుతం ఆఫ్‌లైన్‌లో ఉన్నారు. కొన్ని ఫీచర్లు పరిమితం కావచ్చు.",gestureTitle:"🤚 చేతి సంజ్ఞ నియంత్రణలు",gestureDesc:"స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ పోర్టల్ ద్వారా నావిగేట్ చేయడానికి ఈ చేతి సంజ్ఞలను ఉపయోగించండి.",gesture1Title:"ఒక వేలు పైకి",gesture1Desc:"హోమ్ విభాగానికి నావిగేట్ చేయండి",gesture2Title:"రెండు వేళ్లు పైకి",gesture2Desc:"మాడ్యూల్స్ విభాగానికి నావిగేట్ చేయండి",gesture3Title:"మూడు వేళ్లు పైకి",gesture3Desc:"వార్తల విభాగానికి నావిగేట్ చేయండి",gesture4Title:"తెరిచిన చేయి",gesture4Desc:"పేజీని క్రిందికి స్క్రోల్ చేయండి",gesture5Title:"మూసిన పిడికిలి",gesture5Desc:"పేజీని పైకి స్క్రోల్ చేయండి",voiceCommandsTitle:"🎤 వాయిస్ కమాండ్‌లు",voiceCmd1:'"హోమ్" లేదా "హోమ్‌కు వెళ్లండి" అని చెప్పండి',voiceCmd2:'"గురించి" లేదా "గురించి వెళ్లండి" అని చెప్పండి',voiceCmd3:'"మాడ్యూల్స్" లేదా "మాడ్యూల్స్ చూపించు" అని చెప్పండి',voiceCmd4:'"డాష్‌బోర్డ్" లేదా "డాష్‌బోర్డ్ చూపించు" అని చెప్పండి',voiceCmd5:'"వార్తలు" లేదా "వార్తలు చూపించు" అని చెప్పండి',voiceCmd6:'"సంప్రదించండి" లేదా "సంప్రదించడానికి వెళ్లండి" అని చెప్పండి',voiceCmd7:'"క్రిందికి స్క్రోల్ చేయండి" అని చెప్పండి',voiceCmd8:'"పైకి స్క్రోల్ చేయండి" అని చెప్పండి',closeBtn:"అర్థమైంది!",energyAlert:"ఎనర్జీ మాడ్యూల్ - త్వరలో వస్తుంది!",agricultureAlert:"వ్యవసాయ మాడ్యూల్ - త్వరలో వస్తుంది!",educationAlert:"విద్యా మాడ్యూల్ - త్వరలో వస్తుంది!",marketplaceAlert:"మార్కెట్‌ప్లేస్ - త్వరలో వస్తుంది!",wasteAlert:"వ్యర్థ నిర్వహణ - త్వరలో వస్తుంది!",jobsAlert:"ఉపాధి కేంద్రం - త్వరలో వస్తుంది!",governanceAlert:"గవర్నెన్స్ పోర్టల్ - త్వరలో వస్తుంది!",healthAlert:"ఆరోగ్య సంరక్షణ - త్వరలో వస్తుంది!",leaderboardAlert:"లీడర్‌బోర్డ్ - త్వరలో వస్తుంది!"
+},
+ta:{
+logo:"ஸ்மார்ட் வில்லேஜ்",heroTitle:"ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு",heroTagline:"AI, IoT & கலாச்சாரத்துடன் கிராமங்களை வலுப்படுத்தல்",joinBtn:"சமூகத்தில் சேரவும்",exploreBtn:"தொகுதிகளை ஆராயுங்கள்",navHome:"முகப்பு",navAbout:"பற்றி",navModules:"தொகுதிகள்",navDashboard:"டாஷ்போர்டு",navNews:"செய்திகள்",navContact:"தொடர்புகொள்ள",navHealth:"சுகாதாரம்",aboutTitle:"கிராமப்புற வாழ்க்கையை மாற்றுதல்",aboutSubtitle:"எங்கள் ஒருங்கிணைந்த தளம் கிராமப்புற சமூகங்களுக்கு ஆற்றல், விவசாயம், கல்வி மற்றும் ஆளுமைக்கான நிலையான தீர்வுகளுடன் அதிநவீன தொழில்நுட்பத்தை கொண்டு வருகிறது.",feature1Title:"💰 பொருளாதார வளர்ச்சி",feature1Desc:"ஸ்மார்ட் விவசாயம், புதுப்பிக்கத்தக்க ஆற்றல் வர்த்தகம் மற்றும் டிஜிட்டல் சந்தை அணுகல் மூலம் புதிய ஓட்டங்களை உருவாக்கவும்.",feature2Title:"🤝 சமூக மேம்பாடு",feature2Desc:"தரமான கல்வி, தொலைமருத்துவம், திறன் மேம்பாட்டு திட்டங்கள் மற்றும் கலாச்சார பாரம்பரியத்தை பாதுகாக்கும் சமூக ஈடுபாடு தளங்களுடன் நகர்ப்புற-கிராமப்புற பிரிவை குறைக்கவும்.",feature3Title:"🌿 சுற்றுச்சூழல் நிலைத்தன்மை",feature3Desc:"பசுமையான எதிர்காலத்திற்காக புதுப்பிக்கத்தக்க ஆற்றல் தத்தெடுப்பு, திறமையான கழிவு மேலாண்மை, நீர் பாதுகாப்பு மற்றும் நிலையான விவசாய நடைமுறைகளை ஊக்குவிக்கவும்.",modulesTitle:"எங்கள் தொகுதிகளை ஆராயுங்கள்",modulesSubtitle:"கிராமப்புற வலுப்படுத்தலுக்காக குறிப்பாக வடிவமைக்கப்பட்ட விரிவான தீர்வுகளை அணுகவும்",energyTitle:"ஸ்மார்ட் எனர்ஜி",energyDesc:"புதுப்பிக்கத்தக்க ஆற்றல் உற்பத்தியை கண்காணிக்கவும், நுகர்வை கண்காணிக்கவும் மற்றும் பியர்-டு-பியர் ஆற்றல் வர்த்தகத்தில் பங்கேற்கவும்.",agricultureTitle:"ஸ்மார்ட் விவசாயம்",agricultureDesc:"AI-இயங்கும் பயிர் பரிந்துரைகள், மண் ஆரோக்கிய கண்காணிப்பு, வானிலை முன்னறிவிப்புகள் மற்றும் IoT அடிப்படையிலான நீர்ப்பாசன கட்டுப்பாடு.",educationTitle:"இ-லெர்னிங்",educationDesc:"உள்ளூர் மொழிகளில் தரமான கல்வி, திறன் மேம்பாட்டு பாடநெறிகள் மற்றும் டிஜிட்டல் எழுத்தறிவு திட்டங்களை அணுகவும்.",marketplaceTitle:"கிராம சந்தை",marketplaceDesc:"விவசாயிகளை நேரடியாக வாங்குபவர்களுடன் இணைக்கவும், இடைத்தரகர்களை அகற்றவும் மற்றும் விளைபொருட்களுக்கு நியாயமான விலைகளை உறுதிப்படுத்தவும்.",wasteTitle:"கழிவு மேலாண்மை",wasteDesc:"தூய்மையான சூழலுக்காக ஸ்மார்ட் கழிவு சேகரிப்பு, மறுசுழற்சி கண்காணிப்பு மற்றும் உரமாக்கல் திட்டங்கள்.",jobsTitle:"வேலைவாய்ப்பு மையம்",jobsDesc:"கிராமப்புற இளைஞர்களுக்கான வேலை வாய்ப்புகள், திறன் அடிப்படையிலான பொருத்தம் மற்றும் ஃப்ரீலான்சிங் விருப்பங்களை கண்டறியவும்.",governanceTitle:"இ-ஆளுமை",governanceDesc:"அரசாங்கு சேவைகளை அணுகவும், புகார்களை பதிவு செய்யவும், தீர்வுகளை கண்காணிக்கவும் மற்றும் கிராம முடிவுகளில் பங்கேற்கவும்.",healthTitle:"சுகாதாரம்",healthDesc:"சுகாதார சேவைகளை அணுகவும், அப்பாயிண்ட்மென்ட்களை ஷெடூல் செய்யவும், மருத்துவ ரிகார்டுகளை கண்காணிக்கவும் மற்றும் டெலிமெடிசின் ஆலோசனைகளை பெறுமாற்றும்.",leaderboardTitle:"லீடர்போர்டு",leaderboardDesc:"சிறந்த பங்களிப்பாளர்களை அங்கீகரிக்கவும், கிராம முன்னேற்றத்தை கண்காணிக்கவும் மற்றும் சமூக சாதனைகளை கொண்டாடுவும்.",dashboardTitle:"ஒரு பார்வையில் கிராம அளவீடுகள்",dashboardSubtitle:"உங்கள் கிராமத்தின் செயல்திறன் மற்றும் நிலைத்தன்மை பற்றிய நிகழ்நேர நுண்ணறிவுகள்",chartEnergy:"⚡ ஆற்றல் உற்பத்தி (இந்த வாரம்)",chartCrop:"🌾 பயிர் ஆரோக்கிய குறியீடு",chartEngagement:"👥 சமூக ஈடுபாடு",chartWaste:"♻️ கழிவு மறுசுழற்சி விகிதம்",newsTitle:"சமீபத்திய புதுப்பிப்புகள்",newsSubtitle:"கிராம நிகழ்வுகள், அரசாங்க திட்டங்கள் மற்றும் சமூக செய்திகள் பற்றி தெரிந்துகொள்ளுங்கள்",news1Title:"புதிய சோலார் பேனல் நிறுவல் முடிந்தது",news1Desc:"கிராமம் வெற்றிகரமாக 50 புதிய சோலார் பேனல்களை நிறுவி, புதுப்பிக்கத்தக்க ஆற்றல் திறனை 40% அதிகரித்துள்ளது.",news2Title:"AI பயிர் ஆலோசனை விளைச்சலை 30% மேம்படுத்துகிறது",news2Desc:"எங்கள் AI-இயங்கும் பயிர் பரிந்துரைகளைப் பயன்படுத்தும் விவசாயிகள் இந்த அறுவடை காலத்தில் விளைச்சலில் 30% அதிகரிப்பை தெரிவித்தனர்.",news3Title:"இலவச டிஜிட்டல் எழுத்தறிவு பட்டறை",news3Desc:"மூத்தவர்களுக்கான எங்கள் வரவிருக்கும் டிஜிட்டல் எழுத்தறிவு பட்டறையில் சேர்ந்து, ஸ்மார்ட்போன்களைப் பயன்படுத்துவது கற்றுக்கொள்ளுங்கள்.",ctaTitle:"உங்கள் கிராமத்தை மாற்ற தயாரா?",ctaDesc:"எங்கள் ஸ்மார்ட் சுற்றுச்சூழல் அமைப்பிலிருந்து ஏற்கனவே பயனடையும் ஆயிரக்கணக்கான கிராமங்களில் சேருங்கள்",getStartedBtn:"தொடங்கு",learnMoreBtn:"மேலும் அறிய",footerTitle:"ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு",footerDesc:"தொழில்நுட்பம், நிலைத்தன்மை மற்றும் கலாச்சார பாதுகாப்பு மூலம் கிராமப்புற சமூகங்களை வலுப்படுத்தல்.",footerLinksTitle:"விரைவு இணைப்புகள்",footerLink1:"எங்களை பற்றி",footerLink2:"எங்கள் தொகுதிகள்",footerLink3:"டாஷ்போர்டு",footerLink4:"செய்திகள்",footerContactTitle:"எங்களை தொடர்பு கொள்ளுங்கள்",footerEmail:"📧 மின்னஞ்சல்: info@smartvillage.in",footerPhone:"📞 தொலைபேசி: +91-XXXX-XXXXXX",footerAddress:"📍 முகவரி: கிராமப்புற புதுமை மையம், இந்தியா",footerResourcesTitle:"வளங்கள்",footerResource1:"உதவி மையம்",footerResource2:"பயிற்சி வீடியோக்கள்",footerResource3:"வலைப்பதிவு",footerResource4:"டெவலபர் API",copyright:"© 2025 ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",listening:"கேட்டிறது...",offline:"நீங்கள் தற்போது ஆஃப்லைனில் உள்ளீர்கள். சில அம்சங்கள் வரம்பிற்குட்பட்டதாக இருக்கலாம்.",gestureTitle:"🤚 கை சைகை கட்டுப்பாடுகள்",gestureDesc:"ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு போர்டல் வழியாக வழிசெலுத்த இந்த கை சைகைகளைப் பயன்படுத்தவும்.",gesture1Title:"ஒரு விரல் மேலே",gesture1Desc:"முகப்பு பிரிவுக்கு வழிசெலுத்து",gesture2Title:"இரண்டு விரல்கள் மேலே",gesture2Desc:"தொகுதிகள் பிரிவுக்கு வழிசெலுத்து",gesture3Title:"மூன்று விரல்கள் மேலே",gesture3Desc:"செய்திகள் பிரிவுக்கு வழிசெலுத்து",gesture4Title:"திறந்த கை",gesture4Desc:"பக்கத்தை கீழே ஸ்க்ரோல் செய்யவும்",gesture5Title:"மூடிய முஷ்டி",gesture5Desc:"பக்கத்தை மேலே ஸ்க்ரோல் செய்யவும்",voiceCommandsTitle:"🎤 குரல் கட்டளைகள்",voiceCmd1:'"முகப்பு" அல்லது "முகப்புக்கு செல்" என்று சொல்லுங்கள்',voiceCmd2:'"பற்றி" அல்லது "பற்றி செல்" என்று சொல்லுங்கள்',voiceCmd3:'"தொகுதிகள்" அல்லது "தொகுதிகளைக் காட்டு" என்று சொல்லுங்கள்',voiceCmd4:'"டாஷ்போர்டு" அல்லது "டாஷ்போர்டைக் காட்டு" என்று சொல்லுங்கள்',voiceCmd5:'"செய்திகள்" அல்லது "செய்திகளைக் காட்டு" என்று சொல்லுங்கள்',voiceCmd6:'"தொடர்பு" அல்லது "தொடர்புக்கு செல்" என்று சொல்லுங்கள்',voiceCmd7:'"கீழே ஸ்க்ரோல் செய்" என்று சொல்லுங்கள்',voiceCmd8:'"மேலே ஸ்க்ரோல் செய்" என்று சொல்லுங்கள்',closeBtn:"புரிந்தது!",energyAlert:"ஆற்றல் தொகுதி - விரைவில் வருகிறது!",agricultureAlert:"விவசாய தொகுதி - விரைவில் வருகிறது!",educationAlert:"கல்வி தொகுதி - விரைவில் வருகிறது!",marketplaceAlert:"சந்தை - விரைவில் வருகிறது!",wasteAlert:"கழிவு மேலாண்மை - விரைவில் வருகிறது!",jobsAlert:"வேலைவாய்ப்பு மையம் - விரைவில் வருகிறது!",governanceAlert:"ஆளுமை போர்டல் - விரைவில் வருகிறது!",healthAlert:"சுகாதாரம் தொகுதி - விரைவில் வருகிறது!",leaderboardAlert:"லீடர்போர்டு - விரைவில் வருகிறது!"
+},
+hi:{
+logo:"स्मार्ट विलेज",heroTitle:"स्मार्ट विलेज इकोसिस्टम",heroTagline:"AI, IoT और संस्कृति के साथ गांवों को सशक्त बनाना",joinBtn:"समुदाय में शामिल हों",exploreBtn:"मॉड्यूल एक्सप्लोर करें",navHome:"होम",navAbout:"के बारे में",navModules:"मॉड्यूल",navDashboard:"डैशबोर्ड",navNews:"समाचार",navContact:"संपर्क",navHealth:"स्वास्थ्य",aboutTitle:"ग्रामीण जीवन को बदलना",aboutSubtitle:"हमारा एकीकृत प्लेटफ़ॉर्म ग्रामीण समुदायों को ऊर्जा, कृषि, शिक्षा और शासन के लिए टिकाऊ समाधानों के साथ अत्याधुनिक प्रौद्योगिकी लाता है।",feature1Title:"💰 आर्थिक विकास",feature1Desc:"स्मार्ट कृषि, नवीकरणीय ऊर्जा व्यापार और डिजिटल बाज़ार पहुंच के माध्यम से नई आय धाराएं बनाएं।",feature2Title:"🤝 सामाजिक विकास",feature2Desc:"गुणवत्तापूर्ण शिक्षा, टेलीमेडिसिन, कौशल विकास कार्यक्रमों और सांस्कृतिक विरासत को संरक्षित करने वाले सामुदायिक जुड़ाव प्लेटफार्मों के साथ शहरी-ग्रामीण विभाजन को पाटें।",feature3Title:"🌿 पर्यावरणीय स्थिरता",feature3Desc:"हरित भविष्य के लिए नवीकरणीय ऊर्जा अपनाने, कुशल अपशिष्ट प्रबंधन, जल संरक्षण और टिकाऊ कृषि पद्धतियों को बढ़ावा दें।",modulesTitle:"हमारे मॉड्यूल एक्सप्लोर करें",modulesSubtitle:"ग्रामीण सशक्तिकरण के लिए विशेष रूप से डिज़ाइन किए गए व्यापक समाधानों तक पहुंचें",energyTitle:"स्मार्ट एनर्जी",energyDesc:"नवीकरणीय ऊर्जा उत्पादन की निगरानी करें, खपत को ट्रैक करें और पीयर-टू-पीयर ऊर्जा व्यापार में भाग लें।",agricultureTitle:"स्मार्ट एग्रीकल्चर",agricultureDesc:"AI-संचालित फसल सिफारिशें, मिट्टी स्वास्थ्य निगरानी, मौसम पूर्वानुमान और IoT-आधारित सिंचाई नियंत्रण।",educationTitle:"ई-लर्निंग",educationDesc:"स्थानीय भाषाओं में गुणवत्तापूर्ण शिक्षा, कौशल विकास पाठ्यक्रम और डिजिटल साक्षरता कार्यक्रमों तक पहुंचें।",marketplaceTitle:"गांव का बाज़ार",marketplaceDesc:"किसानों को सीधे खरीदारों से जोड़ें, बिचौलियों को खत्म करें और उपज के लिए उचित मूल्य सुनिश्चित करें।",wasteTitle:"अपशिष्ट प्रबंधन",wasteDesc:"स्वच्छ वातावरण के लिए स्मार्ट कचरा संग्रह, में रिसाइक्लिंग ट्रैकिंग और कंपोस्टिंग कार्यक्रम।",jobsTitle:"रोजगार केंद्र",jobsDesc:"ग्रामीण युवाओं के लिए नौकरी के अवसर, कौशल-आधारित मिलान और फ्रीलांसिंग विकल्पों की खोज करें।",governanceTitle:"ई-गवर्नेंस",governanceDesc:"अरकारी सेवाओं तक पहुंचें, शिकायतें दर्ज करें, समाधान ट्रैक करें और गांव के फैसलों में भाग लें।",healthTitle:"स्वास्थ्य",healthDesc:"स्वास्थ्य सेवाओं तक पहुंचें, अपॉइंटमेंट शेड्यूल करें, मेडिकल रिकॉर्ड ट्रैक करें और टेलीमेडिसिन परामर्श प्राप्त करें।",leaderboardTitle:"लीडरबोर्ड",leaderboardDesc:"शीर्ष योगदानकर्ताओं को पहचानें, गांव की प्रगति को ट्रैक करें और सामुदायिक उपलब्धियों का जश्न मनाएं।",dashboardTitle:"एक नज़र में गांव के मेट्रिक्स",dashboardSubtitle:"आपके गांव के प्रदर्शन और स्थिरता में वास्तविक समय की अंतर्दृष्टि",chartEnergy:"⚡ ऊर्जा उत्पादन (इस सप्ताह)",chartCrop:"🌾 फसल स्वास्थ्य सूचकांक",chartEngagement:"👥 सामुदायिक जुड़ाव",chartWaste:"♻️ अपशिष्ट पुनर्चक्रण दर",newsTitle:"नवीनतम अपडेट",newsSubtitle:"गांव की घटनाओं, अरकारी योजनाओं और सामुदायिक समाचारों के बारे में जानें",news1Title:"नया सोलर पैनल इंस्टॉलेशन पूरा हुआ",news1Desc:"गांव ने सफलतापूर्वक 50 नए सोलर पैनल स्थापित किए, नवीकरणीय ऊर्जा क्षमता में 40% की वृद्धि की।",news2Title:"AI फसल सलाह से उपज में 30% सुधार",news2Desc:"हमारी AI-संचालित फसल सिफारिशों का उपयोग करने वाले किसानों ने इस फसल सीजन में उपज में 30% की वृद्धि की सूचना दी।",news3Title:"मुफ्त डिजिटल साक्षरता कार्यशाला",news3Desc:"वरिष्ठों के लिए हमारी आगामी डिजिटल साक्षरता कार्यशाला में शामिल हों और स्मार्टफोन का उपयोग करना सीखें।",ctaTitle:"अपने गांव को बदलने के लिए तैयार हैं?",ctaDesc:"हमारे स्मार्ट इकोसिस्टम से पहले से लाभान्वित हजारों गांवों में शामिल हों",getStartedBtn:"शुरू करें",learnMoreBtn:"और जानें",footerTitle:"स्मार्ट विलेज इकोसिस्टम",footerDesc:"प्रौद्योगिकी, स्थिरता और सांस्कृतिक संरक्षण के माध्यम से ग्रामीण समुदायों को सशक्त बनाना।",footerLinksTitle:"त्वरित लिंक",footerLink1:"हमारे बारे में",footerLink2:"हमारे मॉड्यूल",footerLink3:"डैशबोर्ड",footerLink4:"समाचार",footerContactTitle:"हमसे संपर्क करें",footerEmail:"📧 ईमेल: info@smartvillage.in",footerPhone:"📞 फोन: +91-XXXX-XXXXXX",footerAddress:"📍 पता: ग्रामीण नवाचार केंद्र, भारत",footerResourcesTitle:"संसाधन",footerResource1:"सहायता केंद्र",footerResource2:"प्रशिक्षण वीडियो",footerResource3:"ब्लॉग",footerResource4:"डेवलपर API",copyright:"© 2025 स्मार्ट विलेज इकोसिस्टम। सर्वाधिकार सुरक्षित।",listening:"सुन रहा है...",offline:"आप वर्तमान में ऑफ़लाइन हैं। कुछ सुविधाएं सीमित हो सकती हैं।",gestureTitle:"🤚 हाथ के इशारे नियंत्रण",gestureDesc:"स्मार्ट विलेज इकोसिस्टम पोर्टल के माध्यम से नेविगेट करने के लिए इन हाथ के इशारों का उपयोग करें।",gesture1Title:"एक उंगली ऊपर",gesture1Desc:"होम अनुभाग पर जाएं",gesture2Title:"दो उंगलियां ऊपर",gesture2Desc:"मॉड्यूल अनुभाग पर जाएं",gesture3Title:"तीन उंगलियां ऊपर",gesture3Desc:"समाचार अनुभाग पर जाएं",gesture4Title:"खुला हाथ",gesture4Desc:"पृष्ठ को नीचे स्क्रॉल करें",gesture5Title:"बंद मुट्ठी",gesture5Desc:"पृष्ठ को ऊपर स्क्रॉल करें",voiceCommandsTitle:"🎤 वॉयस कमांड",voiceCmd1:'"होम" या "होम पर जाएं" कहें',voiceCmd2:'"के बारे में" या "के बारे में जाएं" कहें',voiceCmd3:'"मॉड्यूल" या "मॉड्यूल दिखाएं" कहें',voiceCmd4:'"डैशबोर्ड" या "डैशबोर्ड दिखाएं" कहें',voiceCmd5:'"समाचार" या "समाचार दिखाएं" कहें',voiceCmd6:'"संपर्क" या "संपर्क पर जाएं" कहें',voiceCmd7:'"नीचे स्क्रॉल करें" कहें',voiceCmd8:'"ऊपर स्क्रॉल करें" कहें',closeBtn:"समझ गया!",energyAlert:"ऊर्जा मॉड्यूल - जल्द आ रहा है!",agricultureAlert:"कृषि मॉड्यूल - जल्द आ रहा है!",educationAlert:"शिक्षा मॉड्यूल - जल्द आ रहा है!",marketplaceAlert:"बाज़ार - जल्द आ रहा है!",wasteAlert:"अपशिष्ट प्रबंधन - जल्द आ रहा है!",jobsAlert:"रोजगार केंद्र - जल्द आ रहा है!",governanceAlert:"गवर्नेंस पोर्टल - जल्द आ रहा है!",healthAlert:"स्वास्थ्य मॉड्यूल - जल्द आ रहा है!",leaderboardAlert:"लीडरबोर्ड - जल्द आ रहा है!"
+}
+};
+
+let currentLang='en';
+let featureUsage={voice:0,gesture:0,languageChanges:0};
+
+function translatePage(lang){
+currentLang=lang;
+const elements=document.querySelectorAll('[data-translate]');
+elements.forEach(el=>{
+const key=el.getAttribute('data-translate');
+if(translations[lang]&&translations[lang][key]){
+el.textContent=translations[lang][key];
+}});
+saveUserPreferences();
+}
+
+function saveUserPreferences(){
+const preferences={
+language:currentLang,
+gestureEnabled:isGestureActive,
+voiceEnabled:isListening
+};
+localStorage.setItem('smartVillagePrefs',JSON.stringify(preferences));
+}
+
+function loadUserPreferences(){
+const saved=localStorage.getItem('smartVillagePrefs');
+if(saved){
+const prefs=JSON.parse(saved);
+translatePage(prefs.language);
+if(prefs.gestureEnabled&&!isGestureActive){
+toggleGestureControl();
+}
+if(prefs.voiceEnabled&&!isListening){
+startRecognition(false);
+}
+}
+}
+
+const langSelect=document.getElementById('lang-select');
+langSelect.addEventListener('change',e=>{
+featureUsage.languageChanges++;
+translatePage(e.target.value);
+});
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+const logoutBtn = document.getElementById('logoutBtn');
+const userBadge = document.getElementById('userBadge');
+const profileAvatar = document.getElementById('profileAvatar');
+const profileName = document.getElementById('profileName');
+const profileRole = document.getElementById('profileRole');
+
+function checkAuthStatus() {
+    const userStr = localStorage.getItem('smartVillageUser');
+    if (!userStr) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    try {
+        const user = JSON.parse(userStr);
+        if (user.role !== 'user') {
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        userBadge.textContent = user.username.charAt(0).toUpperCase() + user.username.slice(1);
+        profileAvatar.textContent = user.username.charAt(0).toUpperCase();
+        profileName.textContent = user.username.charAt(0).toUpperCase() + user.username.slice(1);
+        
+        if (user.userData) {
+            document.getElementById('energySaved').textContent = user.userData.energySaved || 0;
+            document.getElementById('cropsGrown').textContent = user.userData.cropsGrown || 0;
+            document.getElementById('coursesCompleted').textContent = user.userData.coursesCompleted || 0;
+        }
+    } catch (e) {
+        window.location.href = 'login.html';
+    }
+}
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('smartVillageUser');
+    window.location.href = 'login.html';
+});
+
+function animateCounter(element, target, suffix = '') {
+    let current = 0;
+    const increment = target / 50;
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target + suffix;
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + suffix;
+        }
+    }, 30);
+}
+
+const metricsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateCounter(document.getElementById('energyProduction'), 1250, ' kWh');
+            animateCounter(document.getElementById('cropHealth'), 82, '/100');
+            animateCounter(document.getElementById('engagement'), 68, '%');
+            animateCounter(document.getElementById('recycling'), 71, '%');
+            metricsObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+const metricsSection = document.querySelector('.metrics-section');
+if (metricsSection) {
+    metricsObserver.observe(metricsSection);
+}
+
+const energyCtx = document.getElementById('energyChart');
+if (energyCtx) {
+    new Chart(energyCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Solar Energy (kWh)',
+                data: [120, 150, 180, 160, 190, 210, 200, 220, 240, 230, 250, 260],
+                borderColor: '#f39c12',
+                backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                tension: 0.4,
+                fill: true
+            }, {
+                label: 'Wind Energy (kWh)',
+                data: [80, 95, 85, 100, 90, 110, 95, 105, 115, 100, 120, 130],
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#fff'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    ticks: {
+                        color: '#94a3b8'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#94a3b8'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                }
+            }
+        }
+    });
+}
+
+function showNotification(title, message) {
+    const notification = document.getElementById('notification');
+    const notificationTitle = document.getElementById('notificationTitle');
+    const notificationMessage = document.getElementById('notificationMessage');
+    
+    notificationTitle.textContent = title;
+    notificationMessage.textContent = message;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        closeNotification();
+    }, 5000);
+}
+
+function closeNotification() {
+    const notification = document.getElementById('notification');
+    notification.classList.remove('show');
+}
+
+const voiceBtn = document.getElementById('voice-btn');
+const voiceControlBtn = document.getElementById('voice-control-btn');
+const voiceStatus = document.getElementById('voice-status');
+const voiceStatusText = document.getElementById('voice-status-text');
+let recognition = null, isListening = false, micStream = null, restartTries = 0;
+const MAX_RESTART = 3;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const langMap = {en:'en-US', te:'te-IN', ta:'ta-IN', hi:'hi-IN'};
+
+function uiOn() {
+    voiceStatus.classList.add('active');
+    voiceBtn.classList.add('active');
+    voiceControlBtn.classList.add('active');
+    isListening = true;
+    saveUserPreferences();
+}
+
+function uiOff() {
+    voiceStatus.classList.remove('active');
+    voiceBtn.classList.remove('active');
+    voiceControlBtn.classList.remove('active');
+    isListening = false;
+    saveUserPreferences();
+}
+
+function secureOk() {
+    if (window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        return true;
+    }
+    showNotification('Security Warning', 'Voice requires HTTPS or localhost');
+    return false;
+}
+
+async function warmMic() {
+    try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            return true;
+        }
+        if (micStream) {
+            return true;
+        }
+        micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                noiseSuppression: true,
+                echoCancellation: true,
+                autoGainControl: true,
+                channelCount: 1
+            }
+        });
+        return true;
+    } catch (e) {
+        showNotification('Microphone Error', 'Microphone permission is required');
+        return false;
+    }
+}
+
+function bindRecognition(rec) {
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 3;
+    rec.lang = langMap[currentLang] || 'en-US';
+    rec.onaudiostart = () => {
+        voiceStatusText.textContent = translations[currentLang]?.listening || 'Listening...';
+    };
+    rec.onsoundstart = () => {
+        voiceStatusText.textContent = translations[currentLang]?.listening || 'Listening...';
+    };
+    rec.onspeechstart = () => {
+        voiceStatusText.textContent = translations[currentLang]?.listening || 'Listening...';
+    };
+    rec.onspeechend = () => {
+        voiceStatusText.textContent = '...';
+    };
+    rec.onresult = (e) => {
+        const r = e.results[e.results.length - 1];
+        if (!r) return;
+        const transcript = sanitizeVoiceCommand((r[0]?.transcript || '').toLowerCase().trim());
+        voiceStatusText.textContent = `"${transcript}"`;
+        setTimeout(() => {
+            processVoiceCommand(transcript);
+            stopRecognition();
+        }, 500);
+    };
+    rec.onerror = (e) => {
+        const err = e?.error || '';
+        if (err === 'no-speech' || err === 'audio-capture' || err === 'network') {
+            if (isListening && restartTries < MAX_RESTART) {
+                restartTries++;
+                setTimeout(() => {
+                    startRecognition(true);
+                }, 400);
+            } else {
+                uiOff();
+            }
+        } else if (err === 'not-allowed' || err === 'permission-denied') {
+            uiOff();
+            showNotification('Permission Denied', 'Microphone access denied in browser settings');
+        } else {
+            if (isListening && restartTries < MAX_RESTART) {
+                restartTries++;
+                setTimeout(() => {
+                    startRecognition(true);
+                }, 400);
+            } else {
+                uiOff();
+            }
+        }
+    };
+    rec.onend = () => {
+        if (isListening && restartTries < MAX_RESTART) {
+            restartTries++;
+            setTimeout(() => {
+                startRecognition(true);
+            }, 300);
+        } else {
+            uiOff();
+        }
+    };
+}
+
+function createRecognition() {
+    if (!SR) {
+        showNotification('Not Supported', 'Voice recognition not supported in this browser');
+        return null;
+    }
+    const rec = new SR();
+    bindRecognition(rec);
+    return rec;
+}
+
+async function startRecognition(isRestart = false) {
+    if (!secureOk()) return;
+    const ok = await warmMic();
+    if (!ok) return;
+    if (!recognition) {
+        recognition = createRecognition();
+        if (!recognition) return;
+    }
+    restartTries = isRestart ? restartTries : 0;
+    try {
+        uiOn();
+        recognition.lang = langMap[currentLang] || 'en-US';
+        recognition.start();
+        featureUsage.voice++;
+    } catch (e) {
+        try {
+            recognition.stop();
+            setTimeout(() => {
+                try {
+                    recognition.start();
+                    uiOn();
+                } catch (_) {
+                    uiOff();
+                }
+            }, 120);
+        } catch (_) {
+            uiOff();
+        }
+    }
+}
+
+function stopRecognition() {
+    try {
+        if (recognition) {
+            recognition.stop();
+        }
+    } catch (_) {}
+    uiOff();
+    restartTries = 0;
+    if (micStream) {
+        try {
+            micStream.getTracks().forEach(t => t.stop());
+        } catch (_) {}
+        micStream = null;
+    }
+}
+
+voiceBtn.addEventListener('click', () => {
+    isListening ? stopRecognition() : startRecognition(false);
+});
+
+voiceControlBtn.addEventListener('click', () => {
+    isListening ? stopRecognition() : startRecognition(false);
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isListening) {
+        stopRecognition();
+    }
+});
+
+langSelect.addEventListener('change', e => {
+    if (recognition) {
+        try {
+            recognition.stop();
+        } catch (_) {}
+        uiOff();
+    }
+});
+
+function sanitizeVoiceCommand(command) {
+    return command.replace(/[<>]/g, '').substring(0, 200);
+}
+
+function processVoiceCommand(command) {
+    command = command.toLowerCase().trim();
+    const homeKeywords = ['home', 'होम', 'హోమ్', 'முகப்பு'];
+    const aboutKeywords = ['about', 'के बारे में', 'గురించి', 'பற்றி'];
+    const modulesKeywords = ['module', 'mॉड्यूल', 'మాడ్యూల్', 'தொகுதி'];
+    const newsKeywords = ['news', 'समाचार', 'వార్తలు', 'செய்திகள்'];
+    const contactKeywords = ['contact', 'संपर्क', 'సంప్రదించ', 'தொடர்பு'];
+    const dashboardKeywords = ['dashboard', 'डैशबोर्ड', 'డాష్‌బోర్డ్', 'டாஷ்போர்டு'];
+    const scrollDownKeywords = ['scroll down', 'नीचे स्क्रॉल', 'క్రిందికి స్క్రోల్', 'கீழே ஸ்க்ரோல்'];
+    const scrollUpKeywords = ['scroll up', 'ऊपर स्क्रॉल', 'పైకి స్క్రోల్', 'மேலே ஸ்க்ரோல்'];
+    const energyKeywords = ['energy', 'ऊर्जा', 'శక్తి', 'ஆற்றல்'];
+    const agricultureKeywords = ['agriculture', 'farming', 'कृषि', 'వ్యవసాయ', 'விவசாய'];
+    const educationKeywords = ['education', 'learning', 'शिक्षा', 'విద్య', 'கல்வி'];
+    const marketplaceKeywords = ['marketplace', 'market', 'बाज़ार', 'మార్కెట్', 'சந்தை'];
+    const healthKeywords = ['health', 'healthcare', 'स्वास्थ्य', 'ఆరోగ్యం', 'சுகாதாரம்'];
+    const wasteKeywords = ['waste', 'garbage', 'recycling', 'कचरा', 'వ్యర్థం', 'கழிவு'];
+    const employmentKeywords = ['employment', 'job', 'work', 'रोजगार', 'ఉద్యోగం', 'வேலை'];
+    const leaderboardKeywords = ['leaderboard', 'ranking', 'score', 'लीडरबोर्ड', 'ర్యాంకింగ్', 'தரவரிசை'];
+
+    if (homeKeywords.some(keyword => command.includes(keyword))) {
+        window.location.href = 'index.html';
+    } else if (aboutKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'About section coming soon!');
+    } else if (modulesKeywords.some(keyword => command.includes(keyword))) {
+        document.querySelector('.services-section').scrollIntoView({ behavior: 'smooth' });
+    } else if (newsKeywords.some(keyword => command.includes(keyword))) {
+        document.querySelector('.activity-section').scrollIntoView({ behavior: 'smooth' });
+    } else if (contactKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Contact section coming soon!');
+    } else if (dashboardKeywords.some(keyword => command.includes(keyword))) {
+        document.querySelector('.metrics-section').scrollIntoView({ behavior: 'smooth' });
+    } else if (scrollDownKeywords.some(keyword => command.includes(keyword))) {
+        window.scrollBy({ top: 500, behavior: 'smooth' });
+    } else if (scrollUpKeywords.some(keyword => command.includes(keyword))) {
+        window.scrollBy({ top: -500, behavior: 'smooth' });
+    } else if (energyKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening energy module...');
+    } else if (agricultureKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening agriculture module...');
+    } else if (educationKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening education module...');
+    } else if (marketplaceKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening marketplace...');
+    } else if (healthKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening healthcare module...');
+    } else if (wasteKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening waste management module...');
+    } else if (employmentKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening employment hub...');
+    } else if (leaderboardKeywords.some(keyword => command.includes(keyword))) {
+        showNotification('Navigation', 'Opening leaderboard...');
+    } else {
+        showNotification('Command Not Recognized', 'Please try again with a valid command');
+    }
+}
+
+function speak(text) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const langMapSpeak = {en:'en-US', te:'te-IN', ta:'ta-IN', hi:'hi-IN'};
+        utterance.lang = langMapSpeak[currentLang] || 'en-US';
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        window.speechSynthesis.speak(utterance);
+    }
+}
+
+
+const gestureBtn = document.getElementById('gesture-control-btn');
+const cameraWindow = document.getElementById('camera-window');
+const gestureVideo = document.getElementById('gesture-video');
+const gestureCanvas = document.getElementById('gesture-canvas');
+const gestureGuide = document.getElementById('gesture-guide');
+let isGestureActive = false;
+let hands = null;
+let camera = null;
+let gestureDebounce = false;
+let hasSeenGuide = localStorage.getItem('hasSeenGestureGuide');
+let cameraTimeout = null;
+
+gestureBtn.addEventListener('click', () => {
+    if (!hasSeenGuide) {
+        gestureGuide.classList.add('active');
+        localStorage.setItem('hasSeenGestureGuide', 'true');
+        return;
+    }
+    toggleGestureControl();
+});
+
+function closeGestureGuide() {
+    gestureGuide.classList.remove('active');
+    hasSeenGuide = true;
+    toggleGestureControl();
+}
+
+function toggleGestureControl() {
+    if (isGestureActive) {
+        stopGestureRecognition();
+    } else {
+        startGestureRecognition();
+    }
+}
+
+function startGestureRecognition() {
+    if (typeof Hands === 'undefined') {
+        showNotification('Library Error', 'Gesture recognition library not loaded. Please check your internet connection.');
+        return;
+    }
+    cameraWindow.classList.add('active');
+    gestureBtn.classList.add('active');
+    isGestureActive = true;
+    saveUserPreferences();
+    featureUsage.gesture++;
+
+    hands = new Hands({
+        locateFile: (file) => {
+            return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+        }
+    });
+    hands.setOptions({
+        maxNumHands: 1,
+        modelComplexity: 1,
+        minDetectionConfidence: 0.5,
+        minTrackingConfidence: 0.5
+    });
+    hands.onResults(onGestureResults);
+
+    camera = new Camera(gestureVideo, {
+        onFrame: async () => {
+            await hands.send({ image: gestureVideo });
+        },
+        width: 320,
+        height: 240
+    });
+
+    cameraTimeout = setTimeout(() => {
+        if (!camera) {
+            showNotification('Camera Error', 'Camera access timed out. Please check permissions.');
+        }
+    }, 10000);
+
+    camera.start();
+}
+
+function stopGestureRecognition() {
+    cameraWindow.classList.remove('active');
+    gestureBtn.classList.remove('active');
+    isGestureActive = false;
+    saveUserPreferences();
+    if (camera) {
+        camera.stop();
+    }
+    if (cameraTimeout) {
+        clearTimeout(cameraTimeout);
+    }
+    if (gestureVideo.srcObject) {
+        gestureVideo.srcObject.getTracks().forEach(track => track.stop());
+    }
+}
+
+function onGestureResults(results) {
+    const canvasCtx = gestureCanvas.getContext('2d');
+    gestureCanvas.width = gestureVideo.videoWidth;
+    gestureCanvas.height = gestureVideo.videoHeight;
+    canvasCtx.save();
+    canvasCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
+    if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+        const landmarks = results.multiHandLandmarks[0];
+        drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, { color: '#00FF00', lineWidth: 2 });
+        drawLandmarks(canvasCtx, landmarks, { color: '#FF0000', lineWidth: 1 });
+        if (!gestureDebounce) {
+            const gesture = detectGesture(landmarks);
+            if (gesture) {
+                executeGesture(gesture);
+                gestureDebounce = true;
+                setTimeout(() => {
+                    gestureDebounce = false;
+                }, 1500);
+            }
+        }
+    }
+    canvasCtx.restore();
+}
+
+function detectGesture(landmarks) {
+    const fingersUp = countFingersUp(landmarks);
+    if (fingersUp === 1) return 'one-finger';
+    else if (fingersUp === 2) return 'two-fingers';
+    else if (fingersUp === 3) return 'three-fingers';
+    else if (fingersUp === 5) return 'open-hand';
+    else if (fingersUp === 0) return 'closed-fist';
+    return null;
+}
+
+function countFingersUp(landmarks) {
+    let count = 0;
+    if (landmarks[4].x < landmarks[3].x) count++;
+    if (landmarks[8].y < landmarks[6].y) count++;
+    if (landmarks[12].y < landmarks[10].y) count++;
+    if (landmarks[16].y < landmarks[14].y) count++;
+    if (landmarks[20].y < landmarks[18].y) count++;
+    return count;
+}
+
+function executeGesture(gesture) {
+    console.log('Gesture detected:', gesture);
+    switch (gesture) {
+        case 'one-finger':
+            window.location.href = 'index.html';
+            break;
+        case 'two-fingers':
+            document.querySelector('.services-section').scrollIntoView({ behavior: 'smooth' });
+            break;
+        case 'three-fingers':
+            document.querySelector('.activity-section').scrollIntoView({ behavior: 'smooth' });
+            break;
+        case 'open-hand':
+            window.scrollBy({ top: 500, behavior: 'smooth' });
+            break;
+        case 'closed-fist':
+            window.scrollBy({ top: -500, behavior: 'smooth' });
+            break;
+    }
+}
+
+
+const scrollTopBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('active');
+    } else {
+        scrollTopBtn.classList.remove('active');
+    }
+});
+
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+const offlineIndicator = document.getElementById('offline-indicator');
+window.addEventListener('online', () => {
+    offlineIndicator.classList.remove('active');
+});
+
+window.addEventListener('offline', () => {
+    offlineIndicator.classList.add('active');
+});
+
+if (!navigator.onLine) {
+    offlineIndicator.classList.add('active');
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadUserPreferences();
+    checkAuthStatus();
+    
+
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.service-card, .activity-card, .metric-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+});
+
+console.log('Smart Village Dashboard loaded successfully!');
+    </script>
+</body>
+</html>

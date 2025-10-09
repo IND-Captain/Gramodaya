@@ -1,0 +1,3278 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Village Ecosystem - Empowering Villages with AI, IoT & Culture">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Smart Village Ecosystem - Home</title>
+    
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" as="script">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" as="script">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo::before {
+            content: '🌾';
+            -webkit-text-fill-color: initial;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .lang-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-dropdown {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            appearance: none;
+            outline: none;
+        }
+
+        .lang-dropdown:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .btn-icon:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-icon.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        
+        .hero-tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--gray-text);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            min-height: 44px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.3);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+        
+        .card p {
+            color: var(--gray-text);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .intro-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2);
+        }
+        
+        .feature-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .feature-box p {
+            color: var(--gray-text);
+            line-height: 1.8;
+        }
+        
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary-color);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--light-text);
+        }
+        
+        .news-card p {
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            min-height: 350px;
+        }
+        
+        .chart-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            text-align: center;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(52, 152, 219, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            margin-bottom: 2rem;
+        }
+        
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 0 1.5rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-text);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-text);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light-text);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .floating-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(46, 204, 113, 0.6);
+        }
+        
+        .control-btn.active {
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .camera-window {
+            position: fixed;
+            bottom: 120px;
+            right: 2rem;
+            width: 320px;
+            height: 240px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            z-index: 998;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .camera-window.active {
+            display: block;
+        }
+        
+        .camera-window video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        
+        .camera-window canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .gesture-guide {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gesture-guide.active {
+            display: block;
+        }
+        
+        .gesture-guide h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .gesture-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .gesture-emoji {
+            font-size: 3rem;
+        }
+        
+        .gesture-desc h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gesture-desc p {
+            color: var(--gray-text);
+        }
+        
+        .close-guide {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            width: 100%;
+            transition: var(--transition);
+        }
+        
+        .close-guide:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .voice-status {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 999;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .voice-status.active {
+            display: flex;
+        }
+        
+        .voice-wave {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: voiceWave 1s infinite;
+        }
+        
+        @keyframes voiceWave {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+        
+        .offline-indicator {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .offline-indicator.active {
+            display: block;
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 998;
+        }
+        
+        .scroll-top.active {
+            display: flex;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .voice-commands-list {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .voice-commands-list h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .voice-commands-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .voice-commands-list li {
+            padding: 0.5rem 0;
+            color: var(--gray-text);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .voice-commands-list li:last-child {
+            border-bottom: none;
+        }
+
+        .voice-commands-list li::before {
+            content: '🎤';
+            margin-right: 0.5rem;
+        }
+        
+        .voice-feedback {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            z-index: 10000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeInOut 3s ease;
+        }
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.animated-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+}
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            10%, 90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        
+        .fallback-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--accent-color);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            z-index: 10000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .auth-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: white;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                display: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+            
+            .hero {
+                min-height: 70vh;
+                padding: 3rem 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .camera-window {
+                width: 240px;
+                height: 180px;
+                bottom: 100px;
+                right: 1rem;
+            }
+            
+            .floating-controls {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .control-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .gesture-guide {
+                padding: 2rem 1.5rem;
+            }
+            
+            .card {
+                cursor: default;
+            }
+
+            .auth-buttons {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .news-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>    
+    
+    <div class="offline-indicator" id="offline-indicator">
+        ⚠️ <span data-translate="offline">You are currently offline. Some features may be limited.</span>
+    </div>
+    
+    <div class="voice-status" id="voice-status">
+        <div class="voice-wave"></div>
+        <span id="voice-status-text" data-translate="listening">Listening...</span>
+    </div>
+    
+    <div class="gesture-guide" id="gesture-guide">
+        <h2 data-translate="gestureTitle">🤚 Hand Gesture Controls</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="gestureDesc">
+            Use these hand gestures to navigate through the Smart Village Ecosystem portal.
+        </p>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">☝️</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture1Title">One Finger Up</h3>
+                <p data-translate="gesture1Desc">Navigate to Home section</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">✌️</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture2Title">Two Fingers Up</h3>
+                <p data-translate="gesture2Desc">Navigate to Modules section</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">🤟</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture3Title">Three Fingers Up</h3>
+                <p data-translate="gesture3Desc">Navigate to News section</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">🖐️</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture4Title">Open Hand</h3>
+                <p data-translate="gesture4Desc">Scroll down the page</p>
+            </div>
+        </div>
+        
+        <div class="gesture-item">
+            <div class="gesture-emoji">✊</div>
+            <div class="gesture-desc">
+                <h3 data-translate="gesture5Title">Closed Fist</h3>
+                <p data-translate="gesture5Desc">Scroll up the page</p>
+            </div>
+        </div>
+
+        <div class="voice-commands-list">
+            <h4 data-translate="voiceCommandsTitle">🎤 Voice Commands</h4>
+            <ul>
+                <li data-translate="voiceCmd1">Say "home" or "go to home"</li>
+                <li data-translate="voiceCmd2">Say "about" or "go to about"</li>
+                <li data-translate="voiceCmd3">Say "modules" or "show modules"</li>
+                <li data-translate="voiceCmd4">Say "dashboard" or "show dashboard"</li>
+                <li data-translate="voiceCmd5">Say "news" or "show news"</li>
+                <li data-translate="voiceCmd6">Say "contact" or "go to contact"</li>
+                <li data-translate="voiceCmd7">Say "scroll down"</li>
+                <li data-translate="voiceCmd8">Say "scroll up"</li>
+            </ul>
+        </div>
+        
+        <button class="close-guide" onclick="closeGestureGuide()" data-translate="closeBtn">Got it!</button>
+    </div>
+    
+    <div class="camera-window" id="camera-window">
+        <video id="gesture-video" autoplay playsinline></video>
+        <canvas id="gesture-canvas"></canvas>
+    </div>
+    
+    <header>
+        <nav aria-label="Main Navigation">
+            <div class="logo" data-translate="logo">Smart Village</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active" data-translate="navHome">Home</a></li>
+                <li><a href="#about" data-translate="navAbout">About</a></li>
+                <li><a href="#modules" data-translate="navModules">Modules</a></li>
+                <li><a href="#dashboard" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="#news" data-translate="navNews">News</a></li>
+                <li><a href="#contact" data-translate="navContact">Contact</a></li>
+                <div class="auth-buttons">
+                    <a href="login.html" class="auth-btn login-btn" id="loginBtn" style="display: none;">Login</a>
+                    <button class="auth-btn logout-btn" id="logoutBtn" style="display: none;">Logout</button>
+                </div>
+            </ul>
+            
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <select class="lang-dropdown" id="lang-select">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="btn-icon" id="voice-btn" title="Voice Assistant" aria-label="Voice Assistant">🎤</button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <main id="main-content">
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 data-translate="heroTitle">Smart Village Ecosystem</h1>
+                <p class="hero-tagline" data-translate="heroTagline">Empowering Villages with AI, IoT & Culture</p>
+                <div class="hero-buttons">
+                    <a href="#modules" class="btn btn-primary" data-translate="joinBtn">Join Community</a>
+                    <a href="#modules" class="btn btn-secondary" data-translate="exploreBtn">Explore Modules</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title" data-translate="aboutTitle">Transforming Rural Life</h2>
+                <p class="section-subtitle" data-translate="aboutSubtitle">
+                    Our integrated platform brings cutting-edge technology to empower rural communities with sustainable solutions for energy, agriculture, education, and governance.
+                </p>
+                
+                <div class="intro-content">
+                    <div class="feature-box">
+                        <h3 data-translate="feature1Title">💰 Economic Growth</h3>
+                        <p data-translate="feature1Desc">
+                            Create new income streams through smart agriculture, renewable energy trading, and digital marketplace access. Empower local entrepreneurs with technology-driven opportunities.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <h3 data-translate="feature2Title">🤝 Social Development</h3>
+                        <p data-translate="feature2Desc">
+                            Bridge the urban-rural divide with quality education, telemedicine, skill development programs, and community engagement platforms that preserve cultural heritage.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <h3 data-translate="feature3Title">🌿 Environmental Sustainability</h3>
+                        <p data-translate="feature3Desc">
+                            Promote renewable energy adoption, efficient waste management, water conservation, and sustainable farming practices for a greener future.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="modules">
+            <div class="container">
+                <h2 class="section-title" data-translate="modulesTitle">Explore Our Modules</h2>
+                <p class="section-subtitle" data-translate="modulesSubtitle">
+                    Access comprehensive solutions designed specifically for rural empowerment
+                </p>
+                
+                <div class="cards-grid">
+                    <div class="card" onclick="window.location.href='energy.html'">
+                        <span class="card-icon">⚡</span>
+                        <h3 data-translate="energyTitle">Smart Energy</h3>
+                        <p data-translate="energyDesc">Monitor renewable energy production, track consumption, and participate in peer-to-peer energy trading.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='agriculture.html'">
+                        <span class="card-icon">🌱</span>
+                        <h3 data-translate="agricultureTitle">Smart Agriculture</h3>
+                        <p data-translate="agricultureDesc">AI-powered crop recommendations, soil health monitoring, weather forecasts, and IoT-based irrigation control.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='education.html'">
+                        <span class="card-icon">📚</span>
+                        <h3 data-translate="educationTitle">E-Learning</h3>
+                        <p data-translate="educationDesc">Access quality education, skill development courses, and digital literacy programs in local languages.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='marketplace.html'">
+                        <span class="card-icon">🛍️</span>
+                        <h3 data-translate="marketplaceTitle">Village Marketplace</h3>
+                        <p data-translate="marketplaceDesc">Connect farmers directly with buyers, eliminating middlemen and ensuring fair prices for produce.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='waste.html'">
+                        <span class="card-icon">♻️</span>
+                        <h3 data-translate="wasteTitle">Waste Management</h3>
+                        <p data-translate="wasteDesc">Smart waste collection, recycling tracking, and composting programs for a cleaner environment.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='jobs.html'">
+                        <span class="card-icon">👷</span>
+                        <h3 data-translate="jobsTitle">Employment Hub</h3>
+                        <p data-translate="jobsDesc">Discover job opportunities, skill-based matching, and freelancing options for rural youth.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='government.html'">
+                        <span class="card-icon">🏛️</span>
+                        <h3 data-translate="governanceTitle">E-Governance</h3>
+                        <p data-translate="governanceDesc">Access government services, file complaints, track resolutions, and participate in village decisions.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='healthcare.html'">
+                        <span class="card-icon">🏥</span>
+                        <h3 data-translate="healthcareTitle">Healthcare Services</h3>
+                        <p data-translate="healthcareDesc">Telemedicine consultations, health monitoring, vaccination tracking, and emergency medical assistance.</p>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='leaderboard.html'">
+                        <span class="card-icon">🏅</span>
+                        <h3 data-translate="leaderboardTitle">Leaderboard</h3>
+                        <p data-translate="leaderboardDesc">Recognize top contributors, track village progress, and celebrate community achievements.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="dashboard">
+            <div class="container">
+                <h2 class="section-title" data-translate="dashboardTitle">Village Metrics at a Glance</h2>
+                <p class="section-subtitle" data-translate="dashboardSubtitle">
+                    Real-time insights into your village's performance and sustainability
+                </p>
+                
+                <div class="dashboard-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title" data-translate="chartEnergy">⚡ Energy Production (This Week)</h3>
+                        <canvas id="energyChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 class="chart-title" data-translate="chartCrop">🌾 Crop Health Index</h3>
+                        <canvas id="cropChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 class="chart-title" data-translate="chartEngagement">👥 Community Engagement</h3>
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 class="chart-title" data-translate="chartWaste">♻️ Waste Recycling Rate</h3>
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="news">
+            <div class="container">
+                <h2 class="section-title" data-translate="newsTitle">Latest Updates</h2>
+                <p class="section-subtitle" data-translate="newsSubtitle">
+                    Stay informed about village events, government schemes, and community news
+                </p>
+                
+                <div class="news-container">
+                    <div class="news-card">
+                        <div class="news-image">📰</div>
+                        <div class="news-content">
+                            <p class="news-date">October 1, 2025</p>
+                            <h3 data-translate="news1Title">New Solar Panel Installation Completed</h3>
+                            <p data-translate="news1Desc">Village successfully installed 50 new solar panels, increasing renewable energy capacity by 40%. Excess energy can now be traded with neighboring villages.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card">
+                        <div class="news-image">🌾</div>
+                        <div class="news-content">
+                            <p class="news-date">September 28, 2025</p>
+                            <h3 data-translate="news2Title">AI Crop Advisory Improves Yield by 30%</h3>
+                            <p data-translate="news2Desc">Farmers using our AI-powered crop recommendations reported a 30% increase in yield this harvest season. Join the program today!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card">
+                        <div class="news-image">🎓</div>
+                        <div class="news-content">
+                            <p class="news-date">September 25, 2025</p>
+                            <h3 data-translate="news3Title">Free Digital Literacy Workshop</h3>
+                            <p data-translate="news3Desc">Join our upcoming digital literacy workshop for seniors and learn to use smartphones, access government services online, and more.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <div class="container">
+                <div class="cta-section">
+                    <h2 data-translate="ctaTitle">Ready to Transform Your Village?</h2>
+                    <p data-translate="ctaDesc">Join thousands of villages already benefiting from our smart ecosystem</p>
+                    <div class="hero-buttons">
+                        <a href="contact.html" class="btn btn-primary" data-translate="getStartedBtn">Get Started</a>
+                        <a href="about.html" class="btn btn-secondary" data-translate="learnMoreBtn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footerTitle">Smart Village Ecosystem</h3>
+                    <p data-translate="footerDesc">Empowering rural communities through technology, sustainability, and cultural preservation.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="footerLinksTitle">Quick Links</h3>
+                    <a href="#about" data-translate="footerLink1">About Us</a>
+                    <a href="#modules" data-translate="footerLink2">Our Modules</a>
+                    <a href="#dashboard" data-translate="footerLink3">Dashboard</a>
+                    <a href="#news" data-translate="footerLink4">News</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="footerContactTitle">Contact Us</h3>
+                    <p data-translate="footerEmail">📧 Email: VAMPADU@smartvillage.in</p>
+                    <p data-translate="footerPhone">📞 Phone: +91-89194-44628</p>
+                    <p data-translate="footerAddress">📍 Address: Rural Innovation Hub, India</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="footerResourcesTitle">Resources</h3>
+                    <a href="#help" data-translate="footerResource1">Help Center</a>
+                    <a href="#training" data-translate="footerResource2">Training Videos</a>
+                    <a href="#blog" data-translate="footerResource3">Blog</a>
+                    <a href="#api" data-translate="footerResource4">Developer API</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="copyright">© 2025 Smart Village Ecosystem. All Rights Reserved.| P VAMSI KRISHNA | Developed with ❤️ for Rural India</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="floating-controls">
+        <button class="control-btn" id="gesture-control-btn" title="Toggle Gesture Control" aria-label="Toggle Gesture Control">🤚</button>
+        <button class="control-btn" id="voice-control-btn" title="Voice Commands" aria-label="Voice Commands">🎤</button>
+    </div>
+    
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">⬆️</button>
+    
+    <script>
+const translations={
+en:{
+logo:"Smart Village",heroTitle:"Smart Village Ecosystem",heroTagline:"Empowering Villages with AI, IoT & Culture",joinBtn:"Join Community",exploreBtn:"Explore Modules",navHome:"Home",navAbout:"About",navModules:"Modules",navDashboard:"Dashboard",navNews:"News",navContact:"Contact",aboutTitle:"Transforming Rural Life",aboutSubtitle:"Our integrated platform brings cutting-edge technology to empower rural communities with sustainable solutions for energy, agriculture, education, and governance.",feature1Title:"💰 Economic Growth",feature1Desc:"Create new income streams through smart agriculture, renewable energy trading, and digital marketplace access. Empower local entrepreneurs with technology-driven opportunities.",feature2Title:"🤝 Social Development",feature2Desc:"Bridge the urban-rural divide with quality education, telemedicine, skill development programs, and community engagement platforms that preserve cultural heritage.",feature3Title:"🌿 Environmental Sustainability",feature3Desc:"Promote renewable energy adoption, efficient waste management, water conservation, and sustainable farming practices for a greener future.",modulesTitle:"Explore Our Modules",modulesSubtitle:"Access comprehensive solutions designed specifically for rural empowerment",energyTitle:"Smart Energy",energyDesc:"Monitor renewable energy production, track consumption, and participate in peer-to-peer energy trading.",agricultureTitle:"Smart Agriculture",agricultureDesc:"AI-powered crop recommendations, soil health monitoring, weather forecasts, and IoT-based irrigation control.",educationTitle:"E-Learning",educationDesc:"Access quality education, skill development courses, and digital literacy programs in local languages.",marketplaceTitle:"Village Marketplace",marketplaceDesc:"Connect farmers directly with buyers, eliminating middlemen and ensuring fair prices for produce.",wasteTitle:"Waste Management",wasteDesc:"Smart waste collection, recycling tracking, and composting programs for a cleaner environment.",jobsTitle:"Employment Hub",jobsDesc:"Discover job opportunities, skill-based matching, and freelancing options for rural youth.",governanceTitle:"E-Governance",governanceDesc:"Access government services, file complaints, track resolutions, and participate in village decisions.",healthcareTitle:"Healthcare Services",healthcareDesc:"Telemedicine consultations, health monitoring, vaccination tracking, and emergency medical assistance.",leaderboardTitle:"Leaderboard",leaderboardDesc:"Recognize top contributors, track village progress, and celebrate community achievements.",dashboardTitle:"Village Metrics at a Glance",dashboardSubtitle:"Real-time insights into your village's performance and sustainability",chartEnergy:"⚡ Energy Production (This Week)",chartCrop:"🌾 Crop Health Index",chartEngagement:"👥 Community Engagement",chartWaste:"♻️ Waste Recycling Rate",newsTitle:"Latest Updates",newsSubtitle:"Stay informed about village events, government schemes, and community news",news1Title:"New Solar Panel Installation Completed",news1Desc:"Village successfully installed 50 new solar panels, increasing renewable energy capacity by 40%. Excess energy can now be traded with neighboring villages.",news2Title:"AI Crop Advisory Improves Yield by 30%",news2Desc:"Farmers using our AI-powered crop recommendations reported a 30% increase in yield this harvest season. Join the program today!",news3Title:"Free Digital Literacy Workshop",news3Desc:"Join our upcoming digital literacy workshop for seniors and learn to use smartphones, access government services online, and more.",ctaTitle:"Ready to Transform Your Village?",ctaDesc:"Join thousands of villages already benefiting from our smart ecosystem",getStartedBtn:"Get Started",learnMoreBtn:"Learn More",footerTitle:"Smart Village Ecosystem",footerDesc:"Empowering rural communities through technology, sustainability, and cultural preservation.",footerLinksTitle:"Quick Links",footerLink1:"About Us",footerLink2:"Our Modules",footerLink3:"Dashboard",footerLink4:"News",footerContactTitle:"Contact Us",footerEmail:"📧 Email: vampadu@smartvillage.in",footerPhone:"📞 Phone: +91-89194-44628",footerAddress:"📍 Address: Rural Innovation Hub, India",footerResourcesTitle:"Resources",footerResource1:"Help Center",footerResource2:"Training Videos",footerResource3:"Blog",footerResource4:"Developer API",copyright:"© 2025 Smart Village Ecosystem. All Rights Reserved| P VAMSI KRISHNA | Developed with ❤️ for Rural India",listening:"Listening...",offline:"You are currently offline. Some features may be limited.",gestureTitle:"🤚 Hand Gesture Controls",gestureDesc:"Use these hand gestures to navigate through the Smart Village Ecosystem portal.",gesture1Title:"One Finger Up",gesture1Desc:"Navigate to Home section",gesture2Title:"Two Fingers Up",gesture2Desc:"Navigate to Modules section",gesture3Title:"Three Fingers Up",gesture3Desc:"Navigate to News section",gesture4Title:"Open Hand",gesture4Desc:"Scroll down the page",gesture5Title:"Closed Fist",gesture5Desc:"Scroll up the page",voiceCommandsTitle:"🎤 Voice Commands",voiceCmd1:'Say "home" or "go to home"',voiceCmd2:'Say "about" or "go to about"',voiceCmd3:'Say "modules" or "show modules"',voiceCmd4:'Say "dashboard" or "show dashboard"',voiceCmd5:'Say "news" or "show news"',voiceCmd6:'Say "contact" or "go to contact"',voiceCmd7:'Say "scroll down"',voiceCmd8:'Say "scroll up"',closeBtn:"Got it!",energyAlert:"Energy Module - Coming Soon!",agricultureAlert:"Agriculture Module - Coming Soon!",educationAlert:"Education Module - Coming Soon!",marketplaceAlert:"Marketplace - Coming Soon!",wasteAlert:"Waste Management - Coming Soon!",jobsAlert:"Employment Hub - Coming Soon!",governanceAlert:"Governance Portal - Coming Soon!",healthcareAlert:"Healthcare Services - Coming Soon!",leaderboardAlert:"Leaderboard - Coming Soon!"
+},
+te:{
+logo:"స్మార్ట్ విలేజ్",heroTitle:"స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ",heroTagline:"AI, IoT & సంస్కృతితో గ్రామాలను శక్తివంతం చేయడం",joinBtn:"కమ్యూనిటీలో చేరండి",exploreBtn:"మాడ్యూల్స్ అన్వేషించండి",navHome:"హోమ్",navAbout:"గురించి",navModules:"మాడ్యూల్స్",navDashboard:"డాష్‌బోర్డ్",navNews:"వార్తలు",navContact:"సంప్రదించండి",aboutTitle:"గ్రామీణ జీవితాన్ని మార్చడం",aboutSubtitle:"మా సమీకృత వేదిక గ్రామీణ సమాజాలకు శక్తి, వ్యవసాయం, విద్య మరియు పాలనకు సంబంధించిన స్థిరమైన పరిష్కారాలతో అధునాతన సాంకేతికతను అందిస్తుంది.",feature1Title:"💰 ఆర్థిక వృద్ధి",feature1Desc:"స్మార్ట్ వ్యవసాయం, పునరుత్పాదక శక్తి వాణిజ్యం మరియు డిజిటల్ మార్కెట్‌ప్లేస్ యాక్సెస్ ద్వారా కొత్త ఆదాయ మార్గాలను సృష్టించండి.",feature2Title:"🤝 సామాజిక అభివృద్ధి",feature2Desc:"నాణ్యమైన విద్య, టెలిమెడిసిన్, నైపుణ్య అభివృద్ధి కార్యక్రమాలు మరియు సాంస్కృతిక వారసత్వాన్ని సంరక్షించే సంఘ నిమగ్నత వేదికలతో పట్టణ-గ్రామీణ విభజనను తగ్గించండి.",feature3Title:"🌿 పర్యావరణ స్థిరత్వం",feature3Desc:"హరిత భవిష్యత్తు కోసం పునరుత్పాదక శక్తి స్వీకరణ, సమర్థవంతమైన వ్యర్థ నిర్వహణ, నీటి పరిరక్షణ మరియు స్థిరమైన వ్యవసాయ పద్ధతులను ప్రోత్సహించండి.",modulesTitle:"మా మాడ్యూల్స్‌ను అన్వేషించండి",modulesSubtitle:"గ్రామీణ సాధికారత కోసం ప్రత్యేకంగా రూపొందించిన సమగ్ర పరిష్కారాలను యాక్సెస్ చేయండి",energyTitle:"స్మార్ట్ ఎనర్జీ",energyDesc:"పునరుత్పాదక శక్తి ఉత్పత్తిని పర్యవేక్షించండి, వినియోగాన్ని ట్రాక్ చేయండి మరియు పీర్-టు-పీర్ శక్తి వాణిజ్యంలో పాల్గొనండి.",agricultureTitle:"స్మార్ట్ వ్యవసాయం",agricultureDesc:"AI-శక్తితో కూడిన పంట సిఫార్సులు, నేల ఆరోగ్య పర్యవేక్షణ, వాతావరణ సూచనలు మరియు IoT ఆధారిత నీటిపారుదల నియంత్రణ.",educationTitle:"ఇ-లెర్నింగ్",educationDesc:"స్థానిక భాషలలో నాణ్యమైన విద్య, నైపుణ్య అభివృద్ధి కోర్సులు మరియు డిజిటల్ అక్షరాస్యత కార్యక్రమాలను యాక్సెస్ చేయండి.",marketplaceTitle:"గ్రామ మార్కెట్‌ప్లేస్",marketplaceDesc:"రైతులను నేరుగా కొనుగోలుదారులతో కనెక్ట్ చేయండి, ఇట్మిడియట్లను తొలగించండి మరియు ఉత్పత్తులకు న్యాయమైన ధరలను నిర్ధారించండి.",wasteTitle:"వ్యర్థ నిర్వహణ",wasteDesc:"శుభ్రమైన పర్యావరణం కోసం స్మార్ట్ వ్యర్థ సేకరణ, రీసైక్లింగ్ ట్రాకింగ్ మరియు కంపోస్టింగ్ కార్యక్రమాలు.",jobsTitle:"ఉపాధి కేంద్రం",jobsDesc:"గ్రామీణ యువతకు ఉద్యోగ అవకాశాలు, నైపుణ్యం ఆధారిత మ్యాచింగ్ మరియు ఫ్రీలాన్సింగ్ ఎంపికలను కనుగొనండి.",governanceTitle:"ఇ-గవర్నెన్స్",governanceDesc:"ప్రభుత్వ సేవలను యాక్సెస్ చేయండి, ఫిర్యాదులు దాఖలు చేయండి, పరిష్కారాలను ట్రాక్ చేయండి మరియు గ్రామ నిర్ణయాలలో పాల్గొనండి.",healthcareTitle:"ఆరోగ్య సేవలు",healthcareDesc:"టెలీమెడిసిన్ సలహాలు, ఆరోగ్య పర్యవేక్షణ, టీకాల ట్రాకింగ్ మరియు అత్యవసర వైద్య సహాయం.",leaderboardTitle:"లీడర్‌బోర్డ్",leaderboardDesc:"అగ్ర సహకారులను గుర్తించండి, గ్రామ పురోగతిని ట్రాక్ చేయండి మరియు సంఘ విజయాలను జరుపుకోండి.",dashboardTitle:"ఒక్క చూపులో గ్రామ మెట్రిక్‌లు",dashboardSubtitle:"మీ గ్రామ పనితీరు మరియు స్థిరత్వంపై నిజ-సమయ అంతర్దృష్టులు",chartEnergy:"⚡ శక్తి ఉత్పత్తి (ఈ వారం)",chartCrop:"🌾 పంట ఆరోగ్య సూచిక",chartEngagement:"👥 సంఘ నిమగ్నత",chartWaste:"♻️ వ్యర్థ రీసైక్లింగ్ రేటు",newsTitle:"తాజా నవీకరణలు",newsSubtitle:"గ్రామ కార్యక్రమాలు, ప్రభుత్వ పథకాలు మరియు సంఘ వార్తల గురించి తెలుసుకోండి",news1Title:"కొత్త సౌర ప్యానెల్ స్థాపన పూర్తయింది",news1Desc:"గ్రామం విజయవంతంగా 50 కొత్త సౌర ప్యానెల్‌లను స్థాపించింది, పునరుత్పాదక శక్తి సామర్థ్యాన్ని 40% పెంచింది.",news2Title:"AI పంట సలహా దిగుబడిను 30% మెరుగుపరిచింది",news2Desc:"మా AI-శక్తితో కూడిన పంట సిఫార్సులను ఉపయోగించే రైతులు ఈ పంట సీజన్‌లో దిగుబడిలో 30% పెరుగుదలను నివేదించారు.",news3Title:"ఉచిత డిజిటల్ అక్షరాస్యత వర్క్‌షాప్",news3Desc:"సీనియర్‌ల కోసం మా రాబోయే డిజిటల్ అక్షరాస్యత వర్క్‌షాప్‌లో చేరండి మరియు స్మార్ట్‌ఫోన్‌లను ఉపయోగించడం నేర్చుకోండి.",ctaTitle:"మీ గ్రామాన్ని మార్చడానికి సిద్ధంగా ఉన్నారా?",ctaDesc:"మా స్మార్ట్ పర్యావరణ వ్యవస్థ నుండి ఇప్పటికే లాభపడుతున్న వేలాది గ్రామాలలో చేరండి",getStartedBtn:"ప్రారంభించండి",learnMoreBtn:"మరింత తెలుసుకోండి",footerTitle:"స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ",footerDesc:"సాంకేతికత, స్థిరత్వం మరియు సాంస్కృతిక పరిరక్షణ ద్వారా గ్రామీణ సమాజాలకు శక్తినివ్వడం.",footerLinksTitle:"త్వరిత లింక్‌లు",footerLink1:"మా గురించి",footerLink2:"మా మాడ్యూల్స్",footerLink3:"డాష్‌బోర్డ్",footerLink4:"వార్తలు",footerContactTitle:"మమ్మల్ని సంప్రదించండి",footerEmail:"📧 ఇమెయిల్: info@smartvillage.in",footerPhone:"📞 ఫోన్: +91-XXXX-XXXXXX",footerAddress:"📍 చిరునామా: రూరల్ ఇన్నోవేషన్ హబ్, ఇండియా",footerResourcesTitle:"వనరులు",footerResource1:"సహాయ కేంద్రం",footerResource2:"శిక్షణ వీడియోలు",footerResource3:"బ్లాగ్",footerResource4:"డెవలపర్ API",copyright:"© 2025 స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ. అన్ని హక్కులూ భద్రపరచబడ్డాయి.",listening:"వింటోంది...",offline:"మీరు ప్రస్తుతం ఆఫ్‌లైన్‌లో ఉన్నారు. కొన్ని ఫీచర్లు పరిమితం కావచ్చు.",gestureTitle:"🤚 చేతి సంజ్ఞ నియంత్రణలు",gestureDesc:"స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ పోర్టల్ ద్వారా నావిగేట్ చేయడానికి ఈ చేతి సంజ్ఞలను ఉపయోగించండి.",gesture1Title:"ఒక వేలు పైకి",gesture1Desc:"హోమ్ విభాగానికి నావిగేట్ చేయండి",gesture2Title:"రెండు వేళ్లు పైకి",gesture2Desc:"మాడ్యూల్స్ విభాగానికి నావిగేట్ చేయండి",gesture3Title:"మూడు వేళ్లు పైకి",gesture3Desc:"వార్తల విభాగానికి నావిగేట్ చేయండి",gesture4Title:"తెరిచిన చేయి",gesture4Desc:"పేజీని క్రిందికి స్క్రోల్ చేయండి",gesture5Title:"మూసిన పిడికిలి",gesture5Desc:"పేజీని పైకి స్క్రోల్ చేయండి",voiceCommandsTitle:"🎤 వాయిస్ కమాండ్‌లు",voiceCmd1:'"హోమ్" లేదా "హోమ్‌కు వెళ్లండి" అని చెప్పండి',voiceCmd2:'"గురించి" లేదా "గురించి వెళ్లండి" అని చెప్పండి',voiceCmd3:'"మాడ్యూల్స్" లేదా "మాడ్యూల్స్ చూపించు" అని చెప్పండి',voiceCmd4:'"డాష్‌బోర్డ్" లేదా "డాష్‌బోర్డ్ చూపించు" అని చెప్పండి',voiceCmd5:'"వార్తలు" లేదా "వార్తలు చూపించు" అని చెప్పండి',voiceCmd6:'"సంప్రదించండి" లేదా "సంప్రదించడానికి వెళ్లండి" అని చెప్పండి',voiceCmd7:'"క్రిందికి స్క్రోల్ చేయండి" అని చెప్పండి',voiceCmd8:'"పైకి స్క్రోల్ చేయండి" అని చెప్పండి',closeBtn:"అర్థమైంది!",energyAlert:"ఎనర్జీ మాడ్యూల్ - త్వరలో వస్తుంది!",agricultureAlert:"వ్యవసాయ మాడ్యూల్ - త్వరలో వస్తుంది!",educationAlert:"విద్యా మాడ్యూల్ - త్వరలో వస్తుంది!",marketplaceAlert:"మార్కెట్‌ప్లేస్ - త్వరలో వస్తుంది!",wasteAlert:"వ్యర్థ నిర్వహణ - త్వరలో వస్తుంది!",jobsAlert:"ఉపాధి కేంద్రం - త్వరలో వస్తుంది!",governanceAlert:"గవర్నెన్స్ పోర్టల్ - త్వరలో వస్తుంది!",healthcareAlert:"ఆరోగ్య సేవలు - త్వరలో వస్తుంది!",leaderboardAlert:"లీడర్‌బోర్డ్ - త్వరలో వస్తుంది!"
+},
+ta:{
+logo:"ஸ்மார்ட் வில்லேஜ்",heroTitle:"ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு",heroTagline:"AI, IoT & கலாச்சாரத்துடன் கிராமங்களை வலுப்படுத்துதல்",joinBtn:"சமூகத்தில் சேரவும்",exploreBtn:"தொகுதிகளை ஆராயுங்கள்",navHome:"முகப்பு",navAbout:"பற்றி",navModules:"தொகுதிகள்",navDashboard:"டாஷ்போர்டு",navNews:"செய்திகள்",navContact:"தொடர்புகொள்ள",aboutTitle:"கிராமப்புற வாழ்க்கையை மாற்றுதல்",aboutSubtitle:"எங்கள் ஒருங்கிணைந்த தளம் கிராமப்புற சமூகங்களுக்கு ஆற்றல், விவசாயம், கல்வி மற்றும் ஆளுமைக்கான நிலையான தீர்வுகளுடன் அதிநவீன தொழில்நுட்பத்தை கொண்டு வருகிறது.",feature1Title:"💰 பொருளாதார வளர்ச்சி",feature1Desc:"ஸ்மார்ட் விவசாயம், புதுப்பிக்கத்தக்க ஆற்றல் வர்த்தகம் மற்றும் டிஜிட்டல் சந்தை அணுகல் மூலம் புதிய வருமான ஓட்டங்களை உருவாக்கவும்.",feature2Title:"🤝 சமூக மேம்பாடு",feature2Desc:"தரமான கல்வி, தொலைமருத்துவம், திறன் மேம்பாட்டு திட்டங்கள் மற்றும் கலாச்சார பாரம்பரியத்தை பாதுகாக்கும் சமூக ஈடுபாடு தளங்களுடன் நகர்ப்புற-கிராமப்புற பிரிவை குறைக்கவும்.",feature3Title:"🌿 சுற்றுச்சூழல் நிலைத்தன்மை",feature3Desc:"பசுமையான எதிர்காலத்திற்காக புதுப்பிக்கத்தக்க ஆற்றல் தத்தெடுப்பு, திறமையான கழிவு மேலாண்மை, நீர் பாதுகாப்பு மற்றும் நிலையான விவசாய நடைமுறைகளை ஊக்குவிக்கவும்.",modulesTitle:"எங்கள் தொகுதிகளை ஆராயுங்கள்",modulesSubtitle:"கிராமப்புற வலுப்படுத்தலுக்காக குறிப்பாக வடிவமைக்கப்பட்ட விரிவான தீர்வுகளை அணுகவும்",energyTitle:"ஸ்மார்ட் எனர்ஜி",energyDesc:"புதுப்பிக்கத்தக்க ஆற்றல் உற்பத்தியை கண்காணிக்கவும், நுகர்வை கண்காணிக்கவும் மற்றும் பியர்-டு-பியர் ஆற்றல் வர்த்தகத்தில் பங்கேற்கவும்.",agricultureTitle:"ஸ்மார்ட் விவசாயம்",agricultureDesc:"AI-இயங்கும் பயிர் பரிந்துரைகள், மண் ஆரோக்கிய கண்காணிப்பு, வானிலை முன்னறிவிப்புகள் மற்றும் IoT அடிப்படையிலான நீர்ப்பாசன கட்டுப்பாடு.",educationTitle:"இ-லெர்னிங்",educationDesc:"உள்ளூர் மொழிகளில் தரமான கல்வி, திறன் மேம்பாட்டு பாடநெறிகள் மற்றும் டிஜிட்டல் எழுத்தறிவு திட்டங்களை அணுகவும்.",marketplaceTitle:"கிராம சந்தை",marketplaceDesc:"விவசாயிகளை நேரடியாக வாங்குபவர்களுடன் இணைக்கவும், இடைத்தரகர்களை அகற்றவும் மற்றும் விளைபொருட்களுக்கு நியாயமான விலைகளை உறுதிப்படுத்தவும்.",wasteTitle:"கழிவு மேலாண்மை",wasteDesc:"தூய்மையான சூழலுக்காக ஸ்மார்ட் கழிவு சேகரிப்பு, மறுசுழற்சி கண்காணிப்பு மற்றும் உரமாக்கல் திட்டங்கள்.",jobsTitle:"வேலைவாய்ப்பு மையம்",jobsDesc:"கிராமப்புற இளைஞர்களுக்கான வேலை வாய்ப்புகள், திறன் அடிப்படையிலான பொருத்தம் மற்றும் ஃப்ரீலான்சிங் விருப்பங்களை கண்டறியவும்.",governanceTitle:"இ-ஆளுமை",governanceDesc:"அரசாங்க சேவைகளை அணுகவும், புகார்களை பதிவு செய்யவும், தீர்வுகளை கண்காணிக்கவும் மற்றும் கிராம முடிவுகளில் பங்கேற்கவும்.",healthcareTitle:"சுகாதார சேவைகள்",healthcareDesc:"தொலைமருத்துவ ஆலோசனைகள், ஆரோக்கிய கண்காணிப்பு, தடுப்பூசி கண்காணிப்பு மற்றும் அவசர மருத்துவ உதவி.",leaderboardTitle:"லீடர்போர்டு",leaderboardDesc:"சிறந்த பங்களிப்பாளர்களை அங்கீகரிக்கவும், கிராம முன்னேற்றத்தை கண்காணிக்கவும் மற்றும் சமூக சாதனைகளை கொண்டாடவும்.",dashboardTitle:"ஒரு பார்வையில் கிராம அளவீடுகள்",dashboardSubtitle:"உங்கள் கிராமத்தின் செயல்திறன் மற்றும் நிலைத்தன்மை பற்றிய நிகழ்நேர நுண்ணறிவுகள்",chartEnergy:"⚡ ஆற்றல் உற்பத்தி (இந்த வாரம்)",chartCrop:"🌾 பயிர் ஆரோக்கிய குறியீடு",chartEngagement:"👥 சமூக ஈடுபாடு",chartWaste:"♻️ கழிவு மறுசுழற்சி விகிதம்",newsTitle:"சமீபத்திய புதுப்பிப்புகள்",newsSubtitle:"கிராம நிகழ்வுகள், அரசாங்க திட்டங்கள் மற்றும் சமூக செய்திகள் பற்றி தெரிந்துகொள்ளுங்கள்",news1Title:"புதிய சோலார் பேனல் நிறுவல் முடிந்தது",news1Desc:"கிராமம் வெற்றிகரமாக 50 புதிய சோலார் பேனல்களை நிறுவி, புதுப்பிக்கத்தக்க ஆற்றல் திறனை 40% அதிகரித்துள்ளது.",news2Title:"AI பயிர் ஆலோசனை விளைச்சலை 30% மேம்படுத்துகிறது",news2Desc:"எங்கள் AI-இயங்கும் பயிர் பரிந்துரைகளைப் பயன்படுத்தும் விவசாயிகள் இந்த அறுவடை காலத்தில் விளைச்சலில் 30% அதிகரிப்பை தெரிவித்தனர்.",news3Title:"இலவச டிஜிட்டல் எழுத்தறிவு பட்டறை",news3Desc:"மூத்தவர்களுக்கான எங்கள் வரவிருக்கும் டிஜிட்டல் எழுத்தறிவு பட்டறையில் சேர்ந்து, ஸ்மார்ட்போன்களைப் பயன்படுத்துவது கற்றுக்கொள்ளுங்கள்.",ctaTitle:"உங்கள் கிராமத்தை மாற்ற தயாரா?",ctaDesc:"எங்கள் ஸ்மார்ட் சுற்றுச்சூழல் அமைப்பிலிருந்து ஏற்கனவே பயனடையும் ஆயிரக்கணக்கான கிராமங்களில் சேருங்கள்",getStartedBtn:"தொடங்கு",learnMoreBtn:"மேலும் அறிய",footerTitle:"ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு",footerDesc:"தொழில்நுட்பம், நிலைத்தன்மை மற்றும் கலாச்சார பாதுகாப்பு மூலம் கிராமப்புற சமூகங்களை வலுப்படுத்துதல்.",footerLinksTitle:"விரைவு இணைப்புகள்",footerLink1:"எங்களை பற்றி",footerLink2:"எங்கள் தொகுதிகள்",footerLink3:"டாஷ்போர்டு",footerLink4:"செய்திகள்",footerContactTitle:"எங்களை தொடர்பு கொள்ளுங்கள்",footerEmail:"📧 மின்னஞ்சல்: info@smartvillage.in",footerPhone:"📞 தொலைபேசி: +91-XXXX-XXXXXX",footerAddress:"📍 முகவரி: கிராமப்புற புதுமை மையம், இந்தியா",footerResourcesTitle:"வளங்கள்",footerResource1:"உதவி மையம்",footerResource2:"பயிற்சி வீடியோக்கள்",footerResource3:"வலைப்பதிவு",footerResource4:"டெவலப்பர் API",copyright:"© 2025 ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",listening:"கேட்கிறது...",offline:"நீங்கள் தற்போது ஆஃப்லைனில் உள்ளீர்கள். சில அம்சங்கள் வரம்பிற்குட்பட்டதாக இருக்கலாம்.",gestureTitle:"🤚 கை சைகை கட்டுப்பாடுகள்",gestureDesc:"ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல் அமைப்பு போர்டல் வழியாக வழிசெலுத்த இந்த கை சைகைகளைப் பயன்படுத்தவும்.",gesture1Title:"ஒரு விரல் மேலே",gesture1Desc:"முகப்பு பிரிவுக்கு வழிசெலுத்து",gesture2Title:"இரண்டு விரல்கள் மேலே",gesture2Desc:"தொகுதிகள் பிரிவுக்கு வழிசெலுத்து",gesture3Title:"மூன்று விரல்கள் மேலே",gesture3Desc:"செய்திகள் பிரிவுக்கு வழிசெலுத்து",gesture4Title:"திறந்த கை",gesture4Desc:"பக்கத்தை கீழே ஸ்க்ரோல் செய்யவும்",gesture5Title:"மூடிய முஷ்டி",gesture5Desc:"பக்கத்தை மேலே ஸ்க்ரோல் செய்யவும்",voiceCommandsTitle:"🎤 குரல் கட்டளைகள்",voiceCmd1:'"முகப்பு" அல்லது "முகப்புக்கு செல்" என்று சொல்லுங்கள்',voiceCmd2:'"பற்றி" அல்லது "பற்றி செல்" என்று சொல்லுங்கள்',voiceCmd3:'"தொகுதிகள்" அல்லது "தொகுதிகளைக் காட்டு" என்று சொல்லுங்கள்',voiceCmd4:'"டாஷ்போர்டு" அல்லது "டாஷ்போர்டைக் காட்டு" என்று சொல்லுங்கள்',voiceCmd5:'"செய்திகள்" அல்லது "செய்திகளைக் காட்டு" என்று சொல்லுங்கள்',voiceCmd6:'"தொடர்பு" அல்லது "தொடர்புக்கு செல்" என்று சொல்லுங்கள்',voiceCmd7:'"கீழே ஸ்க்ரோல் செய்" என்று சொல்லுங்கள்',voiceCmd8:'"மேலே ஸ்க்ரோல் செய்" என்று சொல்லுங்கள்',closeBtn:"புரிந்தது!",energyAlert:"ஆற்றல் தொகுதி - விரைவில் வருகிறது!",agricultureAlert:"விவசாய தொகுதி - விரைவில் வருகிறது!",educationAlert:"கல்வி தொகுதி - விரைவில் வருகிறது!",marketplaceAlert:"சந்தை - விரைவில் வருகிறது!",wasteAlert:"கழிவு மேலாண்மை - விரைவில் வருகிறது!",jobsAlert:"வேலைவாய்ப்பு மையம் - விரைவில் வருகிறது!",governanceAlert:"ஆளுமை போர்டல் - விரைவில் வருகிறது!",healthcareAlert:"சுகாதார சேவைகள் - விரைவில் வருகிறது!",leaderboardAlert:"லீடர்போர்டு - விரைவில் வருகிறது!"
+},
+hi:{
+logo:"स्मार्ट विलेज",heroTitle:"स्मार्ट विलेज इकोसिस्टम",heroTagline:"AI, IoT और संस्कृति के साथ गांवों को सशक्त बनाना",joinBtn:"समुदाय में शामिल हों",exploreBtn:"मॉड्यूल एक्सप्लोर करें",navHome:"होम",navAbout:"के बारे में",navModules:"मॉड्यूल",navDashboard:"डैशबोर्ड",navNews:"समाचार",navContact:"संपर्क",aboutTitle:"ग्रामीण जीवन को बदलना",aboutSubtitle:"हमारा एकीकृत प्लेटफ़ॉर्म ग्रामीण समुदायों को ऊर्जा, कृषि, शिक्षा और शासन के लिए टिकाऊ समाधानों के साथ अत्याधुनिक प्रौद्योगिकी लाता है।",feature1Title:"💰 आर्थिक विकास",feature1Desc:"स्मार्ट कृषि, नवीकरणीय ऊर्जा व्यापार और डिजिटल बाज़ार पहुंच के माध्यम से नई आय धाराएं बनाएं।",feature2Title:"🤝 सामाजिक विकास",feature2Desc:"गुणवत्तापूर्ण शिक्षा, टेलीमेडिसिन, कौशल विकास कार्यक्रमों और सांस्कृतिक विरासत को संरक्षित करने वाले सामुदायिक जुड़ाव प्लेटफार्मों के साथ शहरी-ग्रामीण विभाजन को पाटें।",feature3Title:"🌿 पर्यावरणीय स्थिरता",feature3Desc:"हरित भविष्य के लिए नवीकरणीय ऊर्जा अपनाने, कुशल अपशिष्ट प्रबंधन, जल संरक्षण और टिकाऊ कृषि पद्धतियों को बढ़ावा दें।",modulesTitle:"हमारे मॉड्यूल एक्सप्लोर करें",modulesSubtitle:"ग्रामीण सशक्तिकरण के लिए विशेष रूप से डिज़ाइन किए गए व्यापक समाधानों तक पहुंचें",energyTitle:"स्मार्ट एनर्जी",energyDesc:"नवीकरणीय ऊर्जा उत्पादन की निगरानी करें, खपत को ट्रैक करें और पीयर-टू-पीयर ऊर्जा व्यापार में भाग लें।",agricultureTitle:"स्मार्ट एग्रीकल्चर",agricultureDesc:"AI-संचालित फसल सिफारिशें, मिट्टी स्वास्थ्य निगरानी, मौसम पूर्वानुमान और IoT-आधारित सिंचाई नियंत्रण।",educationTitle:"ई-लर्निंग",educationDesc:"स्थानीय भाषाओं में गुणवत्तापूर्ण शिक्षा, कौशल विकास पाठ्यक्रम और डिजिटल साक्षरता कार्यक्रमों तक पहुंचें।",marketplaceTitle:"गांव का बाज़ार",marketplaceDesc:"किसानों को सीधे खरीदारों से जोड़ें, बिचौलियों को खत्म करें और उपज के लिए उचित मूल्य सुनिश्चित करें।",wasteTitle:"अपशिष्ट प्रबंधन",wasteDesc:"स्वच्छ वातावरण के लिए स्मार्ट कचरा संग्रह, पुनर्चक्रण ट्रैकिंग और कंपोस्टिंग कार्यक्रम।",jobsTitle:"रोजगार केंद्र",jobsDesc:"ग्रामीण युवाओं के लिए नौकरी के अवसर, कौशल-आधारित मिलान और फ्रीलांसिंग विकल्पों की खोज करें।",governanceTitle:"ई-गवर्नेंस",governanceDesc:"सरकारी सेवाओं तक पहुंचें, शिकायतें दर्ज करें, समाधान ट्रैक करें और गांव के फैसलों में भाग लें।",healthcareTitle:"स्वास्थ्य सेवाएं",healthcareDesc:"टेलीमेडिसिन परामर्श, स्वास्थ्य निगरानी, टीकाकरण ट्रैकिंग और आपातकालीन चिकित्सा सहायता।",leaderboardTitle:"लीडरबोर्ड",leaderboardDesc:"शीर्ष योगदानकर्ताओं को पहचानें, गांव की प्रगति को ट्रैक करें और सामुदायिक उपलब्धियों का जश्न मनाएं।",dashboardTitle:"एक नज़र में गांव के मेट्रिक्स",dashboardSubtitle:"आपके गांव के प्रदर्शन और स्थिरता में वास्तविक समय की अंतर्दृष्टि",chartEnergy:"⚡ ऊर्जा उत्पादन (इस सप्ताह)",chartCrop:"🌾 फसल स्वास्थ्य सूचकांक",chartEngagement:"👥 सामुदायिक जुड़ाव",chartWaste:"♻️ अपशिष्ट पुनर्चक्रण दर",newsTitle:"नवीनतम अपडेट",newsSubtitle:"गांव की घटनाओं, सरकारी योजनाओं और सामुदायिक समाचारों के बारे में जानें",news1Title:"नया सोलर पैनल इंस्टॉलेशन पूरा हुआ",news1Desc:"गांव ने सफलतापूर्वक 50 नए सोलर पैनल स्थापित किए, नवीकरणीय ऊर्जा क्षमता में 40% की वृद्धि की।",news2Title:"AI फसल सलाह से उपज में 30% सुधार",news2Desc:"हमारी AI-संचालित फसल सिफारिशों का उपयोग करने वाले किसानों ने इस फसल सीजन में उपज में 30% की वृद्धि की सूचना दी।",news3Title:"मुफ्त डिजिटल साक्षरता कार्यशाला",news3Desc:"वरिष्ठों के लिए हमारी आगामी डिजिटल साक्षरता कार्यशाला में शामिल हों और स्मार्टफोन का उपयोग करना सीखें।",ctaTitle:"अपने गांव को बदलने के लिए तैयार हैं?",ctaDesc:"हमारे स्मार्ट इकोसिस्टम से पहले से लाभान्वित हजारों गांवों में शामिल हों",getStartedBtn:"शुरू करें",learnMoreBtn:"और जानें",footerTitle:"स्मार्ट विलेज इकोसिस्टम",footerDesc:"प्रौद्योगिकी, स्थिरता और सांस्कृतिक संरक्षण के माध्यम से ग्रामीण समुदायों को सशक्त बनाना।",footerLinksTitle:"त्वरित लिंक",footerLink1:"हमारे बारे में",footerLink2:"हमारे मॉड्यूल",footerLink3:"डैशबोर्ड",footerLink4:"समाचार",footerContactTitle:"हमसे संपर्क करें",footerEmail:"📧 ईमेल: info@smartvillage.in",footerPhone:"📞 फोन: +91-XXXX-XXXXXX",footerAddress:"📍 पता: ग्रामीण नवाचार केंद्र, भारत",footerResourcesTitle:"संसाधन",footerResource1:"सहायता केंद्र",footerResource2:"प्रशिक्षण वीडियो",footerResource3:"ब्लॉग",footerResource4:"डेवलपर API",copyright:"© 2025 स्मार्ट विलेज इकोसिस्टम। सर्वाधिकार सुरक्षित।",listening:"सुन रहा है...",offline:"आप वर्तमान में ऑफ़लाइन हैं। कुछ सुविधाएं सीमित हो सकती हैं।",gestureTitle:"🤚 हाथ के इशारे नियंत्रण",gestureDesc:"स्मार्ट विलेज इकोसिस्टम पोर्टल के माध्यम से नेविगेट करने के लिए इन हाथ के इशारों का उपयोग करें।",gesture1Title:"एक उंगली ऊपर",gesture1Desc:"होम अनुभाग पर जाएं",gesture2Title:"दो उंगलियां ऊपर",gesture2Desc:"मॉड्यूल अनुभाग पर जाएं",gesture3Title:"तीन उंगलियां ऊपर",gesture3Desc:"समाचार अनुभाग पर जाएं",gesture4Title:"खुला हाथ",gesture4Desc:"पृष्ठ को नीचे स्क्रॉल करें",gesture5Title:"बंद मुट्ठी",gesture5Desc:"पृष्ठ को ऊपर स्क्रॉल करें",voiceCommandsTitle:"🎤 वॉयस कमांड",voiceCmd1:'"होम" या "होम पर जाएं" कहें',voiceCmd2:'"के बारे में" या "के बारे में जाएं" कहें',voiceCmd3:'"मॉड्यूल" या "मॉड्यूल दिखाएं" कहें',voiceCmd4:'"डैशबोर्ड" या "डैशबोर्ड दिखाएं" कहें',voiceCmd5:'"समाचार" या "समाचार दिखाएं" कहें',voiceCmd6:'"संपर्क" या "संपर्क पर जाएं" कहें',voiceCmd7:'"नीचे स्क्रॉल करें" कहें',voiceCmd8:'"ऊपर स्क्रॉल करें" कहें',closeBtn:"समझ गया!",energyAlert:"ऊर्जा मॉड्यूल - जल्द आ रहा है!",agricultureAlert:"कृषि मॉड्यूल - जल्द आ रहा है!",educationAlert:"शिक्षा मॉड्यूल - जल्द आ रहा है!",marketplaceAlert:"बाज़ार - जल्द आ रहा है!",wasteAlert:"अपशिष्ट प्रबंधन - जल्द आ रहा है!",jobsAlert:"रोजगार केंद्र - जल्द आ रहा है!",governanceAlert:"गवर्नेंस पोर्टल - जल्द आ रहा है!",healthcareAlert:"स्वास्थ्य सेवाएं - जल्द आ रही हैं!",leaderboardAlert:"लीडरबोर्ड - जल्द आ रहा है!"
+}};
+
+let currentLang='en';
+let featureUsage={voice:0,gesture:0,languageChanges:0};
+
+function translatePage(lang){
+currentLang=lang;
+const elements=document.querySelectorAll('[data-translate]');
+elements.forEach(el=>{
+const key=el.getAttribute('data-translate');
+if(translations[lang]&&translations[lang][key]){
+el.textContent=translations[lang][key];
+}});
+saveUserPreferences();
+}
+
+function saveUserPreferences(){
+const preferences={
+language:currentLang,
+gestureEnabled:isGestureActive,
+voiceEnabled:isListening
+};
+localStorage.setItem('smartVillagePrefs',JSON.stringify(preferences));
+}
+
+function loadUserPreferences(){
+const saved=localStorage.getItem('smartVillagePrefs');
+if(saved){
+const prefs=JSON.parse(saved);
+translatePage(prefs.language);
+if(prefs.gestureEnabled&&!isGestureActive){
+toggleGestureControl();
+}
+if(prefs.voiceEnabled&&!isListening){
+startRecognition(false);
+}
+}
+}
+
+const langSelect=document.getElementById('lang-select');
+langSelect.addEventListener('change',e=>{
+featureUsage.languageChanges++;
+translatePage(e.target.value);
+});
+
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('nav-links');
+hamburger.addEventListener('click',()=>{
+hamburger.classList.toggle('active');
+navLinks.classList.toggle('active');
+hamburger.setAttribute('aria-expanded',hamburger.classList.contains('active'));
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+link.addEventListener('click',()=>{
+hamburger.classList.remove('active');
+navLinks.classList.remove('active');
+hamburger.setAttribute('aria-expanded','false');
+});
+});
+
+const sections=document.querySelectorAll('section[id]');
+const navLinkElements=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+let current='';
+sections.forEach(section=>{
+const sectionTop=section.offsetTop;
+const sectionHeight=section.clientHeight;
+if(pageYOffset>=sectionTop-100){
+current=section.getAttribute('id');
+}
+});
+navLinkElements.forEach(link=>{
+link.classList.remove('active');
+if(link.getAttribute('href').includes(current)){
+link.classList.add('active');
+}
+});
+const scrollTopBtn=document.getElementById('scroll-top');
+if(window.pageYOffset>300){
+scrollTopBtn.classList.add('active');
+}else{
+scrollTopBtn.classList.remove('active');
+}
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+anchor.addEventListener('click',function(e){
+const href=this.getAttribute('href');
+if(href!=='#'&&href!==''){
+e.preventDefault();
+const target=document.querySelector(href);
+if(target){
+target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+}
+});
+});
+
+document.getElementById('scroll-top').addEventListener('click',()=>{
+window.scrollTo({top:0,behavior:'smooth'});
+});
+
+const voiceBtn=document.getElementById('voice-btn');
+const voiceControlBtn=document.getElementById('voice-control-btn');
+const voiceStatus=document.getElementById('voice-status');
+const voiceStatusText=document.getElementById('voice-status-text');
+let recognition=null,isListening=false,micStream=null,restartTries=0;
+const MAX_RESTART=3;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const langMap={en:'en-US',te:'te-IN',ta:'ta-IN',hi:'hi-IN'};
+
+function uiOn(){
+voiceStatus.classList.add('active');
+voiceBtn.classList.add('active');
+voiceControlBtn.classList.add('active');
+isListening=true;
+saveUserPreferences();
+}
+
+function uiOff(){
+voiceStatus.classList.remove('active');
+voiceBtn.classList.remove('active');
+voiceControlBtn.classList.remove('active');
+isListening=false;
+saveUserPreferences();
+}
+
+function secureOk(){
+if(window.isSecureContext||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+return true;
+}
+showFallbackMessage('Voice requires HTTPS or localhost');
+return false;
+}
+
+async function warmMic(){
+try{
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+return true;
+}
+if(micStream){
+return true;
+}
+micStream=await navigator.mediaDevices.getUserMedia({
+audio:{
+noiseSuppression:true,
+echoCancellation:true,
+autoGainControl:true,
+channelCount:1
+}
+});
+return true;
+}catch(e){
+showFallbackMessage('Microphone permission is required');
+return false;
+}
+}
+
+function bindRecognition(rec){
+rec.continuous=true;
+rec.interimResults=true;
+rec.maxAlternatives=3;
+rec.lang=langMap[currentLang]||'en-US';
+rec.onaudiostart=()=>{
+voiceStatusText.textContent=translations[currentLang]?.listening||'Listening...';
+};
+rec.onsoundstart=()=>{
+voiceStatusText.textContent=translations[currentLang]?.listening||'Listening...';
+};
+rec.onspeechstart=()=>{
+voiceStatusText.textContent=translations[currentLang]?.listening||'Listening...';
+};
+rec.onspeechend=()=>{
+voiceStatusText.textContent='...';
+};
+rec.onresult=(e)=>{
+const r=e.results[e.results.length-1];
+if(!r)return;
+const transcript=sanitizeVoiceCommand((r[0]?.transcript||'').toLowerCase().trim());
+voiceStatusText.textContent=`"${transcript}"`;
+setTimeout(()=>{
+processVoiceCommand(transcript);
+stopRecognition();
+},500);
+};
+rec.onerror=(e)=>{
+const err=e?.error||'';
+if(err==='no-speech'||err==='audio-capture'||err==='network'){
+if(isListening&&restartTries<MAX_RESTART){
+restartTries++;
+setTimeout(()=>{
+startRecognition(true);
+},400);
+}else{
+uiOff();
+}
+}else if(err==='not-allowed'||err==='permission-denied'){
+uiOff();
+showFallbackMessage('Microphone access denied in browser settings');
+}else{
+if(isListening&&restartTries<MAX_RESTART){
+restartTries++;
+setTimeout(()=>{
+startRecognition(true);
+},400);
+}else{
+uiOff();
+}
+}
+};
+rec.onend=()=>{
+if(isListening&&restartTries<MAX_RESTART){
+restartTries++;
+setTimeout(()=>{
+startRecognition(true);
+},300);
+}else{
+uiOff();
+}
+};
+}
+
+function createRecognition(){
+if(!SR){
+showFallbackMessage('Voice recognition not supported in this browser');
+return null;
+}
+const rec=new SR();
+bindRecognition(rec);
+return rec;
+}
+
+async function startRecognition(isRestart=false){
+if(!secureOk())return;
+const ok=await warmMic();
+if(!ok)return;
+if(!recognition){
+recognition=createRecognition();
+if(!recognition)return;
+}
+restartTries=isRestart?restartTries:0;
+try{
+uiOn();
+recognition.lang=langMap[currentLang]||'en-US';
+recognition.start();
+featureUsage.voice++;
+}catch(e){
+try{
+recognition.stop();
+setTimeout(()=>{
+try{
+recognition.start();
+uiOn();
+}catch(_){
+uiOff();
+}
+},120);
+}catch(_){
+uiOff();
+}
+}
+}
+
+function stopRecognition(){
+try{
+if(recognition){
+recognition.stop();
+}
+}catch(_){}
+uiOff();
+restartTries=0;
+if(micStream){
+try{
+micStream.getTracks().forEach(t=>t.stop());
+}catch(_){}
+micStream=null;
+}
+}
+
+voiceBtn.addEventListener('click',()=>{
+isListening?stopRecognition():startRecognition(false);
+});
+
+voiceControlBtn.addEventListener('click',()=>{
+isListening?stopRecognition():startRecognition(false);
+});
+
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden&&isListening){
+stopRecognition();
+}
+});
+
+langSelect.addEventListener('change',e=>{
+if(recognition){
+try{
+recognition.stop();
+}catch(_){}
+uiOff();
+}
+});
+
+function sanitizeVoiceCommand(command){
+return command.replace(/[<>]/g,'').substring(0,200);
+}
+
+function processVoiceCommand(command){
+const feedback=document.createElement('div');
+feedback.className='voice-feedback';
+feedback.textContent=`Command: "${command}"`;
+document.body.appendChild(feedback);
+setTimeout(()=>feedback.remove(),3000);
+
+command=command.toLowerCase().trim();
+const homeKeywords=['home','होम','హోమ్','முகப்பு'];
+const aboutKeywords=['about','के बारे में','గురించి','பற்றி'];
+const modulesKeywords=['module','mॉड्यूल','మాడ్యూల్','தொகுதி'];
+const newsKeywords=['news','समाचार','వార్తలు','செய்திகள்'];
+const contactKeywords=['contact','संपर्क','సంప్రదించ','தொடர்பு'];
+const dashboardKeywords=['dashboard','डैशबोर्ड','డాష్‌బోర్డ్','டாஷ்போர்டு'];
+const scrollDownKeywords=['scroll down','नीचे स्क्रॉल','క్రిందికి స్క్రోల్','கீழே ஸ்க்ரோல்'];
+const scrollUpKeywords=['scroll up','ऊपर स्क्रॉल','పైకి స్క్రోల్','மேலே ஸ்க்ரோல்'];
+const energyKeywords=['energy','ऊर्जा','శక్తి','ஆற்றல்'];
+const agricultureKeywords=['agriculture','farming','कृषि','వ్యవసాయ','விவசாய'];
+const educationKeywords=['education','learning','शिक्षा','విద్య','கல்வி'];
+const marketplaceKeywords=['marketplace','market','बाज़ार','మార్కెట్','சந்தை'];
+const healthcareKeywords=['healthcare','health','medical','चिकित्सा','వైద్య','மருத்துவ'];
+
+if(homeKeywords.some(keyword=>command.includes(keyword))){
+document.getElementById('home').scrollIntoView({behavior:'smooth'});
+speak('Navigating to home');
+}else if(aboutKeywords.some(keyword=>command.includes(keyword))){
+document.getElementById('about').scrollIntoView({behavior:'smooth'});
+speak('Navigating to about section');
+}else if(modulesKeywords.some(keyword=>command.includes(keyword))){
+document.getElementById('modules').scrollIntoView({behavior:'smooth'});
+speak('Showing all modules');
+}else if(newsKeywords.some(keyword=>command.includes(keyword))){
+document.getElementById('news').scrollIntoView({behavior:'smooth'});
+speak('Showing latest news');
+}else if(contactKeywords.some(keyword=>command.includes(keyword))){
+document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+speak('Navigating to contact section');
+}else if(dashboardKeywords.some(keyword=>command.includes(keyword))){
+document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+speak('Opening dashboard');
+}else if(scrollDownKeywords.some(keyword=>command.includes(keyword))){
+window.scrollBy({top:500,behavior:'smooth'});
+speak('Scrolling down');
+}else if(scrollUpKeywords.some(keyword=>command.includes(keyword))){
+window.scrollBy({top:-500,behavior:'smooth'});
+speak('Scrolling up');
+}else if(energyKeywords.some(keyword=>command.includes(keyword))){
+alert(translations[currentLang].energyAlert);
+speak('Opening energy module');
+}else if(agricultureKeywords.some(keyword=>command.includes(keyword))){
+alert(translations[currentLang].agricultureAlert);
+speak('Opening agriculture module');
+}else if(educationKeywords.some(keyword=>command.includes(keyword))){
+alert(translations[currentLang].educationAlert);
+speak('Opening education module');
+}else if(marketplaceKeywords.some(keyword=>command.includes(keyword))){
+alert(translations[currentLang].marketplaceAlert);
+speak('Opening marketplace');
+}else if(healthcareKeywords.some(keyword=>command.includes(keyword))){
+alert(translations[currentLang].healthcareAlert);
+speak('Opening healthcare services');
+}else{
+speak('Sorry, I did not understand that command. Please try again.');
+}
+}
+
+function speak(text){
+if('speechSynthesis'in window){
+window.speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(text);
+const langMapSpeak={en:'en-US',te:'te-IN',ta:'ta-IN',hi:'hi-IN'};
+utterance.lang=langMapSpeak[currentLang]||'en-US';
+utterance.rate=1;
+utterance.pitch=1;
+utterance.volume=1;
+window.speechSynthesis.speak(utterance);
+}
+}
+
+const gestureBtn=document.getElementById('gesture-control-btn');
+const cameraWindow=document.getElementById('camera-window');
+const gestureVideo=document.getElementById('gesture-video');
+const gestureCanvas=document.getElementById('gesture-canvas');
+const gestureGuide=document.getElementById('gesture-guide');
+let isGestureActive=false;
+let hands=null;
+let camera=null;
+let gestureDebounce=false;
+let hasSeenGuide=localStorage.getItem('hasSeenGestureGuide');
+let cameraTimeout=null;
+
+gestureBtn.addEventListener('click',()=>{
+if(!hasSeenGuide){
+gestureGuide.classList.add('active');
+localStorage.setItem('hasSeenGestureGuide','true');
+return;
+}
+toggleGestureControl();
+});
+
+function closeGestureGuide(){
+gestureGuide.classList.remove('active');
+hasSeenGuide=true;
+toggleGestureControl();
+}
+
+function toggleGestureControl(){
+if(isGestureActive){
+stopGestureRecognition();
+}else{
+startGestureRecognition();
+}
+}
+
+function startGestureRecognition(){
+if(typeof Hands==='undefined'){
+showFallbackMessage('Gesture recognition library not loaded. Please check your internet connection.');
+return;
+}
+cameraWindow.classList.add('active');
+gestureBtn.classList.add('active');
+isGestureActive=true;
+saveUserPreferences();
+featureUsage.gesture++;
+
+hands=new Hands({
+locateFile:(file)=>{
+return`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+}
+});
+hands.setOptions({
+maxNumHands:1,
+modelComplexity:1,
+minDetectionConfidence:0.5,
+minTrackingConfidence:0.5
+});
+hands.onResults=onGestureResults;
+
+camera=new Camera(gestureVideo,{
+onFrame:async()=>{
+await hands.send({image:gestureVideo});
+},
+width:320,
+height:240
+});
+
+cameraTimeout=setTimeout(()=>{
+if(!camera){
+showFallbackMessage('Camera access timed out. Please check permissions.');
+}
+},10000);
+
+camera.start();
+}
+
+function stopGestureRecognition(){
+cameraWindow.classList.remove('active');
+gestureBtn.classList.remove('active');
+isGestureActive=false;
+saveUserPreferences();
+if(camera){
+camera.stop();
+}
+if(cameraTimeout){
+clearTimeout(cameraTimeout);
+}
+if(gestureVideo.srcObject){
+gestureVideo.srcObject.getTracks().forEach(track=>track.stop());
+}
+}
+
+function onGestureResults(results){
+const canvasCtx=gestureCanvas.getContext('2d');
+gestureCanvas.width=gestureVideo.videoWidth;
+gestureCanvas.height=gestureVideo.videoHeight;
+canvasCtx.save();
+canvasCtx.clearRect(0,0,gestureCanvas.width,gestureCanvas.height);
+if(results.multiHandLandmarks&&results.multiHandLandmarks.length>0){
+const landmarks=results.multiHandLandmarks[0];
+drawConnectors(canvasCtx,landmarks,HAND_CONNECTIONS,{color:'#00FF00',lineWidth:2});
+drawLandmarks(canvasCtx,landmarks,{color:'#FF0000',lineWidth:1});
+if(!gestureDebounce){
+const gesture=detectGesture(landmarks);
+if(gesture){
+executeGesture(gesture);
+gestureDebounce=true;
+setTimeout(()=>{
+gestureDebounce=false;
+},1500);
+}
+}
+}
+canvasCtx.restore();
+}
+
+function detectGesture(landmarks){
+const fingersUp=countFingersUp(landmarks);
+if(fingersUp===1)return'one-finger';
+else if(fingersUp===2)return'two-fingers';
+else if(fingersUp===3)return'three-fingers';
+else if(fingersUp===5)return'open-hand';
+else if(fingersUp===0)return'closed-fist';
+return null;
+}
+
+function countFingersUp(landmarks){
+let count=0;
+if(landmarks[4].x<landmarks[3].x)count++;
+if(landmarks[8].y<landmarks[6].y)count++;
+if(landmarks[12].y<landmarks[10].y)count++;
+if(landmarks[16].y<landmarks[14].y)count++;
+if(landmarks[20].y<landmarks[18].y)count++;
+return count;
+}
+
+function executeGesture(gesture){
+console.log('Gesture detected:',gesture);
+switch(gesture){
+case'one-finger':
+document.getElementById('home').scrollIntoView({behavior:'smooth'});
+speak('Home');
+break;
+case'two-fingers':
+document.getElementById('modules').scrollIntoView({behavior:'smooth'});
+speak('Modules');
+break;
+case'three-fingers':
+document.getElementById('news').scrollIntoView({behavior:'smooth'});
+speak('News');
+break;
+case'open-hand':
+window.scrollBy({top:500,behavior:'smooth'});
+break;
+case'closed-fist':
+window.scrollBy({top:-500,behavior:'smooth'});
+break;
+}
+}
+
+function showFallbackMessage(message){
+const fallback=document.createElement('div');
+fallback.className='fallback-message';
+fallback.innerHTML=`
+<p>${message}</p>
+<button onclick="this.parentElement.remove()" style="margin-top:1rem;padding:0.5rem 1rem;background:var(--primary-color);color:white;border:none;border-radius:5px;cursor:pointer;">OK</button>
+`;
+document.body.appendChild(fallback);
+setTimeout(()=>{
+if(fallback.parentElement)fallback.remove();
+},5000);
+}
+
+const energyCtx=document.getElementById('energyChart');
+if(energyCtx){
+new Chart(energyCtx,{
+type:'line',
+data:{
+labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+datasets:[
+{label:'Solar (kWh)',data:[120,150,180,160,190,210,200],borderColor:'#f39c12',backgroundColor:'rgba(243, 156, 18, 0.1)',tension:0.4,fill:true},
+{label:'Wind (kWh)',data:[80,95,85,100,90,110,95],borderColor:'#3498db',backgroundColor:'rgba(52, 152, 219, 0.1)',tension:0.4,fill:true}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:true,
+plugins:{legend:{labels:{color:'#fff'}}},
+scales:{
+y:{ticks:{color:'#94a3b8'},grid:{color:'rgba(255, 255, 255, 0.1)'}},
+x:{ticks:{color:'#94a3b8'},grid:{color:'rgba(255, 255, 255, 0.1)'}}
+}
+}})
+}
+
+const cropCtx=document.getElementById('cropChart');
+if(cropCtx){
+new Chart(cropCtx,{
+type:'bar',
+data:{
+labels:['Rice','Wheat','Cotton','Vegetables','Sugarcane'],
+datasets:[
+{label:'Health Index (%)',data:[92,88,78,95,85],backgroundColor:['rgba(46, 204, 113, 0.7)','rgba(52, 152, 219, 0.7)','rgba(155, 89, 182, 0.7)','rgba(241, 196, 15, 0.7)','rgba(230, 126, 34, 0.7)'],borderColor:['#2ecc71','#3498db','#9b59b6','#f1c40f','#e67e22'],borderWidth:2}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:true,
+plugins:{legend:{display:false}},
+scales:{
+y:{beginAtZero:true,max:100,ticks:{color:'#94a3b8'},grid:{color:'rgba(255, 255, 255, 0.1)'}},
+x:{ticks:{color:'#94a3b8'},grid:{display:false}}
+}
+}})
+}
+
+const engagementCtx=document.getElementById('engagementChart');
+if(engagementCtx){
+new Chart(engagementCtx,{
+type:'doughnut',
+data:{
+labels:['Active Users','Inactive Users','New Members'],
+datasets:[
+{data:[65,20,15],backgroundColor:['rgba(46, 204, 113, 0.8)','rgba(231, 76, 60, 0.8)','rgba(52, 152, 219, 0.8)'],borderColor:['#2ecc71','#e74c3c','#3498db'],borderWidth:2}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:true,
+plugins:{legend:{position:'bottom',labels:{color:'#fff',padding:15}}}
+}})
+}
+
+const wasteCtx=document.getElementById('wasteChart');
+if(wasteCtx){
+new Chart(wasteCtx,{
+type:'polarArea',
+data:{
+labels:['Plastic','Paper','Organic','Metal','Glass'],
+datasets:[
+{data:[45,30,75,20,35],backgroundColor:['rgba(231, 76, 60, 0.6)','rgba(52, 152, 219, 0.6)','rgba(46, 204, 113, 0.6)','rgba(149, 165, 166, 0.6)','rgba(52, 73, 94, 0.6)'],borderColor:['#e74c3c','#3498db','#2ecc71','#95a5a6','#34495e'],borderWidth:2}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:true,
+plugins:{legend:{position:'bottom',labels:{color:'#fff',padding:10}}},
+scales:{
+r:{ticks:{color:'#94a3b8',backdropColor:'transparent'},grid:{color:'rgba(255, 255, 255, 0.1)'}}
+}
+}})
+}
+
+const offlineIndicator=document.getElementById('offline-indicator');
+window.addEventListener('online',()=>{
+offlineIndicator.classList.remove('active');
+});
+
+window.addEventListener('offline',()=>{
+offlineIndicator.classList.add('active');
+});
+
+if(!navigator.onLine){
+offlineIndicator.classList.add('active');
+}
+
+const observerOptions={threshold:0.1,rootMargin:'0px 0px -50px 0px'};
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.style.opacity='1';
+entry.target.style.transform='translateY(0)';
+}
+});
+},observerOptions);
+
+document.addEventListener('DOMContentLoaded',()=>{
+loadUserPreferences();
+document.querySelectorAll('.card, .feature-box, .news-card').forEach(el=>{
+el.style.opacity='0';
+el.style.transform='translateY(30px)';
+el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+observer.observe(el);
+});
+
+window.addEventListener('load',()=>{
+const loadTime=performance.timing.loadEventEnd-performance.timing.navigationStart;
+console.log(`Page loaded in ${loadTime}ms`);
+});
+});
+
+document.addEventListener('keydown',(e)=>{
+if(e.altKey&&e.key==='h'){
+e.preventDefault();
+document.getElementById('home').scrollIntoView({behavior:'smooth'});
+}else if(e.altKey&&e.key==='m'){
+e.preventDefault();
+document.getElementById('modules').scrollIntoView({behavior:'smooth'});
+}else if(e.altKey&&e.key==='n'){
+e.preventDefault();
+document.getElementById('news').scrollIntoView({behavior:'smooth'});
+}else if(e.altKey&&e.key==='v'){
+e.preventDefault();
+isListening?stopRecognition():startRecognition(false);
+}else if(e.altKey&&e.key==='g'){
+e.preventDefault();
+toggleGestureControl();
+}
+});
+
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+
+function checkAuthStatus() {
+    const userStr = localStorage.getItem('smartVillageUser');
+    if (userStr) {
+        try {
+            const user = JSON.parse(userStr);
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+        } catch (e) {
+            loginBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+        }
+    } else {
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+    }
+}
+
+logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('smartVillageUser');
+    window.location.href = 'login.html';
+});
+
+checkAuthStatus();
+
+function animateCounter(element, target, suffix = '') {
+    let current = 0;
+    const increment = target / 50;
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target + suffix;
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + suffix;
+        }
+    }, 30);
+}
+
+const metricsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const metricElements = document.querySelectorAll('.metric-value');
+            if (metricElements.length > 0) {
+                if (metricElements[0]) {
+                    animateCounter(metricElements[0], 1250, ' kWh');
+                }
+                if (metricElements[1]) {
+                    animateCounter(metricElements[1], 82, '/100');
+                }
+                if (metricElements[2]) {
+                    animateCounter(metricElements[2], 68, '%');
+                }
+
+                if (metricElements[3]) {
+                    animateCounter(metricElements[3], 71, '%');
+                }
+            }
+            metricsObserver.unobserve(entry.target);
+        }
+    });
+});
+
+const dashboardSection = document.getElementById('dashboard');
+if (dashboardSection) {
+    metricsObserver.observe(dashboardSection);
+}
+
+console.log('Smart Village Ecosystem loaded successfully!');
+
+    </script>
+    <!-- Advanced Multilingual AI Chatbot Widget - Add this before </body> tag -->
+<style>
+/* Chatbot Styles */
+.chatbot-widget-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.chatbot-toggle-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.chatbot-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+.chatbot-toggle-btn svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+
+.chatbot-window-wrapper {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 400px;
+    height: 600px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+.chatbot-window-wrapper.show {
+    display: flex;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chatbot-header-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chatbot-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chatbot-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chatbot-avatar-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.chatbot-title-text h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.chatbot-title-text p {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.chatbot-close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.chatbot-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.language-selector-wrapper {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.lang-btn {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lang-btn.active {
+    background: white;
+    color: #667eea;
+    border-color: white;
+}
+
+.chatbot-body-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.chatbot-messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-message {
+    display: flex;
+    gap: 8px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-message.bot-msg {
+    align-self: flex-start;
+}
+
+.chat-message.user-msg {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-avatar-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.chat-message.user-msg .message-avatar-icon {
+    background: #28a745;
+}
+
+.message-text-content {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.chat-message.bot-msg .message-text-content {
+    background: white;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.chat-message.user-msg .message-text-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.quick-actions-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.quick-action-button {
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #667eea;
+    font-weight: 500;
+}
+
+.quick-action-button:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.chatbot-input-wrapper {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 8px;
+}
+
+.chatbot-input-field {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+}
+
+.chatbot-input-field:focus {
+    border-color: #667eea;
+}
+
+.chatbot-send-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chatbot-send-btn:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+    .chatbot-window-wrapper {
+        width: calc(100vw - 40px);
+        height: calc(100vh - 120px);
+    }
+}
+</style>
+
+<!-- Chatbot HTML -->
+<div class="chatbot-widget-container">
+    <button class="chatbot-toggle-btn" id="chatbotToggleBtn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l5.71-.97C9 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.38 0-2.67-.32-3.83-.88l-.27-.15-2.83.48.48-2.83-.15-.27C4.32 14.67 4 13.38 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
+            <circle cx="8.5" cy="12" r="1.5"/>
+            <circle cx="15.5" cy="12" r="1.5"/>
+        </svg>
+    </button>
+
+    <div class="chatbot-window-wrapper" id="chatbotWindowWrapper">
+        <div class="chatbot-header-wrapper">
+            <div class="chatbot-header-top">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar-icon">🤖</div>
+                    <div class="chatbot-title-text">
+                        <h3 id="chatbotTitle">Smart Village AI</h3>
+                        <p id="chatbotSubtitle">Your 24/7 Assistant</p>
+                    </div>
+                </div>
+                <button class="chatbot-close-btn" id="chatbotCloseBtn">&times;</button>
+            </div>
+            <div class="language-selector-wrapper">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="hi">हिंदी</button>
+                <button class="lang-btn" data-lang="te">తెలుగు</button>
+                <button class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+        </div>
+
+        <div class="chatbot-body-wrapper">
+            <div class="chatbot-messages-list" id="chatbotMessagesList"></div>
+        </div>
+
+        <div class="chatbot-input-wrapper">
+            <input 
+                type="text" 
+                class="chatbot-input-field" 
+                id="chatbotInputField" 
+                placeholder="Ask me anything..."
+                autocomplete="off"
+            />
+            <button class="chatbot-send-btn" id="chatbotSendBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const translations = {
+        en: {
+            title: "Smart Village AI",
+            subtitle: "Your 24/7 Assistant",
+            placeholder: "Ask me anything...",
+            welcome: "👋 Welcome to Smart Village Ecosystem! I'm your AI-powered assistant with deep knowledge about farming, education, healthcare, and village development. How can I help you today?",
+            quickBtns: ["🌾 AI Farming", "📚 Education", "🏥 Healthcare", "💡 All Features"],
+            responses: {
+                navigate: {
+                    msg: "🗺️ **Navigation Guide:**\\n\\n🏠 **Home** - Dashboard & Overview\\n⚡ **Smart Energy** - Solar, IoT monitoring\\n🌾 **Agriculture** - AI crop management\\n📚 **Education** - E-learning & courses\\n🏥 **Healthcare** - Telemedicine 24/7\\n💼 **Jobs** - Employment hub\\n🏛️ **Government** - E-governance services\\n🛒 **Marketplace** - Buy/sell products\\n♻️ **Waste Management** - Smart recycling\\n🏆 **Leaderboard** - Community rankings\\n🏘️ **Panchayat** - Local governance\\n📞 **Contact** - Support & help\\n\\nClick any menu item to explore!",
+                    btns: ["🌾 AI Farming", "📚 Education", "🏥 Healthcare"]
+                },
+                aifarming: {
+                    msg: "🌾 **AI-Powered Smart Farming:**\\n\\n**🤖 Intelligent Features:**\\n• AI crop disease detection using image recognition\\n• Automated pest identification & treatment recommendations\\n• Soil health analysis with IoT sensors\\n• Weather prediction & climate adaptation\\n• Precision irrigation with water conservation\\n• Drone-based crop monitoring\\n• Yield prediction algorithms\\n• Market price forecasting\\n\\n**📊 Real-time Monitoring:**\\n• Soil moisture, pH, nutrients tracking\\n• Temperature & humidity sensors\\n• Crop growth stage monitoring\\n• Pest & disease early warning system\\n\\n**💡 Smart Recommendations:**\\n• Best crop selection for your soil\\n• Optimal planting & harvesting times\\n• Fertilizer & pesticide optimization\\n• Resource allocation suggestions\\n\\n**📱 Mobile Integration:**\\n• Real-time alerts & notifications\\n• Expert consultation via video call\\n• Marketplace integration for selling\\n• Government scheme information",
+                    btns: ["Crop Disease Detection", "Soil Analysis", "Weather Forecast", "Main Menu"]
+                },
+                cropdisease: {
+                    msg: "🔬 **AI Crop Disease Detection:**\\n\\n**📸 Image Recognition:**\\n• Upload crop photos for instant analysis\\n• 95%+ accuracy in disease identification\\n• Detects 100+ diseases & pest types\\n• Works offline with cached AI models\\n\\n**🩺 Disease Database:**\\n• Fungal infections (rust, blight, mildew)\\n• Bacterial diseases (wilt, spot, rot)\\n• Viral infections (mosaic, yellowing)\\n• Pest damage patterns\\n• Nutrient deficiencies\\n\\n**💊 Treatment Recommendations:**\\n• Organic & chemical solutions\\n• Application timing & dosage\\n• Cost-effective treatment options\\n• Prevention strategies\\n\\n**📈 Historical Tracking:**\\n• Track disease patterns over time\\n• Seasonal outbreak predictions\\n• Field-wise disease history\\n\\nUpload a photo from Agriculture page to get started!",
+                    btns: ["AI Farming", "Soil Analysis", "Main Menu"]
+                },
+                soilanalysis: {
+                    msg: "🧪 **Smart Soil Analysis:**\\n\\n**🔍 IoT Sensor Network:**\\n• Real-time soil moisture monitoring\\n• pH level tracking (acidity/alkalinity)\\n• NPK nutrients measurement\\n• Temperature & conductivity\\n• Salinity & organic matter content\\n\\n**📊 AI-Powered Insights:**\\n• Soil health score (0-100)\\n• Fertilizer recommendations\\n• Irrigation scheduling\\n• Crop suitability analysis\\n• Yield potential estimation\\n\\n**🌱 Improvement Suggestions:**\\n• Organic amendments needed\\n• Microbial inoculation advice\\n• Cover crop recommendations\\n• Soil conservation practices\\n\\n**📱 Mobile Dashboard:**\\n• View all sensors on one screen\\n• Historical data & trends\\n• Comparison with neighboring farms\\n• Export reports for loans/subsidies",
+                    btns: ["AI Farming", "Weather Forecast", "Main Menu"]
+                },
+                weather: {
+                    msg: "🌦️ **AI Weather Forecasting:**\\n\\n**📡 Hyper-local Predictions:**\\n• 7-day detailed weather forecast\\n• Hourly temperature & rainfall\\n• Wind speed & direction\\n• Humidity & cloud cover\\n• UV index & solar radiation\\n\\n**⚠️ Early Warning System:**\\n• Frost & cold wave alerts\\n• Heavy rainfall warnings\\n• Drought conditions monitoring\\n• Heatwave notifications\\n• Storm & cyclone tracking\\n\\n**🌾 Farm-Specific Advice:**\\n• Best days for planting\\n• Spraying weather windows\\n• Harvesting time optimization\\n• Irrigation scheduling\\n• Livestock shelter requirements\\n\\n**📊 Climate Analytics:**\\n• Seasonal pattern analysis\\n• Long-term climate trends\\n• Rainfall probability\\n• Growing degree days calculation",
+                    btns: ["AI Farming", "Irrigation Tips", "Main Menu"]
+                },
+                education: {
+                    msg: "📚 **AI-Powered Education Platform:**\\n\\n**🎓 Personalized Learning:**\\n• Adaptive learning paths based on your pace\\n• AI tutors available 24/7\\n• Real-time doubt solving\\n• Progress tracking & analytics\\n• Personalized study recommendations\\n\\n**📖 Course Categories:**\\n• Digital literacy & computer skills\\n• Agricultural best practices\\n• Financial literacy & banking\\n• Healthcare & hygiene\\n• Entrepreneurship & business skills\\n• Government schemes awareness\\n• Language learning (English, regional)\\n\\n**🎯 Smart Features:**\\n• Voice-based learning in local languages\\n• Interactive videos & animations\\n• Gamified learning experience\\n• Practice tests with instant feedback\\n• Peer learning communities\\n• Certificate programs\\n\\n**👨‍🏫 Live Classes:**\\n• Expert-led webinars\\n• Doubt-clearing sessions\\n• Skill development workshops\\n• Career counseling",
+                    btns: ["Courses Available", "Skill Training", "Certifications", "Main Menu"]
+                },
+                courses: {
+                    msg: "📚 **Available Courses:**\\n\\n**💻 Digital Skills:**\\n• Basic computer operations\\n• Internet & email usage\\n• Digital payments (UPI, banking)\\n• Social media for business\\n• Microsoft Office essentials\\n\\n**🌾 Agricultural Training:**\\n• Modern farming techniques\\n• Organic farming certification\\n• Hydroponics & vertical farming\\n• Food processing & storage\\n• Agricultural machinery operation\\n\\n**💼 Livelihood Skills:**\\n• Tailoring & handicrafts\\n• Beauty & wellness\\n• Food preparation & catering\\n• Mobile & electronics repair\\n• Solar panel installation\\n\\n**📊 Business Skills:**\\n• Entrepreneurship basics\\n• Marketing & sales\\n• Bookkeeping & accounting\\n• E-commerce setup\\n\\nAll courses include certificates!",
+                    btns: ["Enroll Now", "Skill Training", "Main Menu"]
+                },
+                skilltraining: {
+                    msg: "🎯 **Skill Development Programs:**\\n\\n**🏆 Government Certified:**\\n• PMKVY (Pradhan Mantri Kaushal Vikas Yojana)\\n• NSDC (National Skill Development Corporation)\\n• DDU-GKY (Deen Dayal Upadhyaya Grameen)\\n• Industry-recognized certificates\\n\\n**💰 Financial Support:**\\n• Free training for eligible candidates\\n• Stipend during training period\\n• Job placement assistance\\n• Entrepreneurship loans & grants\\n\\n**📍 Training Modes:**\\n• Online self-paced learning\\n• Virtual instructor-led training\\n• Offline center-based programs\\n• Hybrid learning options\\n\\n**🎓 Specializations:**\\n• Agriculture & allied sectors\\n• Healthcare & wellness\\n• Construction & infrastructure\\n• IT & electronics\\n• Retail & hospitality\\n• Automotive & logistics",
+                    btns: ["Enroll Now", "Education", "Main Menu"]
+                },
+                healthcare: {
+                    msg: "🏥 **AI Healthcare Services:**\\n\\n**👨‍⚕️ Telemedicine 24/7:**\\n• Video consultation with doctors\\n• AI symptom checker\\n• Prescription management\\n• Medicine delivery to doorstep\\n• Specialist referrals\\n• Second opinion services\\n\\n**📊 Health Monitoring:**\\n• IoT health devices integration\\n• Blood pressure & sugar tracking\\n• Heart rate & oxygen monitoring\\n• Pregnancy & child health tracking\\n• Vaccination reminders\\n• Medical records storage\\n\\n**🤖 AI Diagnostics:**\\n• Disease risk assessment\\n• Mental health screening\\n• Nutrition & diet planning\\n• Fitness recommendations\\n• Sleep pattern analysis\\n\\n**🚑 Emergency Services:**\\n• Ambulance booking\\n• First-aid guidance\\n• Nearby hospital locator\\n• Blood bank connection\\n• Emergency contact alerts",
+                    btns: ["Book Appointment", "Symptom Checker", "Health Records", "Main Menu"]
+                },
+                energy: {
+                    msg: "⚡ **Smart Energy Management:**\\n\\n**☀️ Solar Power:**\\n• Rooftop solar calculator\\n• Government subsidy information\\n• Installation & maintenance support\\n• Energy production monitoring\\n• Battery storage optimization\\n\\n**💡 IoT Monitoring:**\\n• Real-time energy consumption\\n• Appliance-wise usage tracking\\n• Peak hour identification\\n• Energy saving recommendations\\n• Bill prediction & analysis\\n\\n**🔋 Energy Trading:**\\n• Peer-to-peer energy sharing\\n• Sell excess solar power\\n• Community energy co-operatives\\n• Blockchain-based transactions\\n• Fair pricing mechanisms\\n\\n**🌱 Sustainability:**\\n• Carbon footprint tracking\\n• Green energy certificates\\n• Environmental impact reports\\n• Renewable energy incentives",
+                    btns: ["Calculate Solar", "Energy Trading", "Main Menu"]
+                },
+                jobs: {
+                    msg: "💼 **Employment Hub:**\\n\\n**🔍 AI Job Matching:**\\n• Skill-based job recommendations\\n• Resume builder with AI suggestions\\n• Interview preparation tools\\n• Salary insights & negotiation tips\\n• Career path guidance\\n\\n**📋 Job Categories:**\\n• Government jobs & notifications\\n• Private sector opportunities\\n• Freelancing & gig work\\n• Remote work opportunities\\n• Apprenticeships & internships\\n• Self-employment schemes\\n\\n**🎓 Skill Gap Analysis:**\\n• Identify missing skills for dream jobs\\n• Course recommendations\\n• Certification guidance\\n• Hands-on project experience\\n\\n**🤝 Employer Connect:**\\n• Direct company connections\\n• Job fairs & placement drives\\n• Networking opportunities\\n• Startup job boards",
+                    btns: ["Find Jobs", "Build Resume", "Skill Training", "Main Menu"]
+                },
+                marketplace: {
+                    msg: "🛒 **Village Marketplace:**\\n\\n**🌾 For Farmers:**\\n• Direct farmer-to-buyer platform\\n• AI price recommendations\\n• Quality certification\\n• Bulk order management\\n• Cold storage facilities\\n• Transportation support\\n\\n**🏪 For Buyers:**\\n• Fresh produce directly from farms\\n• Quality assurance & traceability\\n• Competitive pricing\\n• Doorstep delivery\\n• Seasonal product alerts\\n\\n**📊 Smart Features:**\\n• Market price tracking\\n• Demand forecasting\\n• Inventory management\\n• Digital payments (UPI, cards)\\n• Invoice generation\\n• GST compliance\\n\\n**🤝 Community Trading:**\\n• Local handicrafts marketplace\\n• Skill services exchange\\n• Equipment rental platform\\n• Collective bargaining groups",
+                    btns: ["Sell Products", "Buy Products", "AI Farming", "Main Menu"]
+                },
+                government: {
+                    msg: "🏛️ **E-Governance Services:**\\n\\n**📄 Document Services:**\\n• Birth/Death certificates\\n• Caste certificates\\n• Income certificates\\n• Ration card applications\\n• Land records (RoR)\\n• Property tax payment\\n\\n**💰 Scheme Information:**\\n• PM-KISAN eligibility checker\\n• Subsidy calculators\\n• Loan application assistance\\n• Pension schemes\\n• Insurance programs\\n• Educational scholarships\\n\\n**📞 Grievance Portal:**\\n• File complaints online\\n• Track complaint status\\n• Escalation mechanisms\\n• Direct official contact\\n• Transparency dashboard\\n\\n**🗳️ Civic Participation:**\\n• Village development plans\\n• Budget allocation visibility\\n• Public feedback system\\n• E-voting for decisions",
+                    btns: ["Apply Certificate", "Check Schemes", "File Complaint", "Main Menu"]
+                },
+                waste: {
+                    msg: "♻️ **Smart Waste Management:**\\n\\n**🗑️ Collection System:**\\n• AI-optimized collection routes\\n• Smart bin with fill-level sensors\\n• Scheduled pickup notifications\\n• Segregation guidelines\\n• Missed pickup alerts\\n\\n**♻️ Recycling Program:**\\n• Recyclables identification guide\\n• Collection points locator\\n• Rewards for recycling\\n• Plastic credit system\\n• E-waste management\\n\\n**🌱 Composting:**\\n• Organic waste composting guide\\n• Community composting pits\\n• Fertilizer creation from waste\\n• Bio-gas plant information\\n\\n**💰 Waste-to-Wealth:**\\n• Earn money from segregated waste\\n• Handicrafts from waste materials\\n• Plastic to fuel technology\\n• Sustainable packaging solutions",
+                    btns: ["Pickup Schedule", "Recycling Rewards", "Main Menu"]
+                },
+                panchayat: {
+                    msg: "🏘️ **Panchayat Services:**\\n\\n**📢 Announcements:**\\n• Village meeting schedules\\n• Development project updates\\n• Emergency notifications\\n• Cultural event information\\n\\n**💼 Services:**\\n• Birth/death registration\\n• Building permits\\n• Water connection\\n• Street light complaints\\n• Road repair requests\\n\\n**💰 Financial Transparency:**\\n• Budget allocation details\\n• Expenditure tracking\\n• Fund utilization reports\\n• Project cost breakdown\\n\\n**🗳️ Participation:**\\n• Gram Sabha information\\n• Voting on village issues\\n• Suggestion box\\n• Community feedback\\n• Women & youth forums",
+                    btns: ["View Budget", "Register Complaint", "Main Menu"]
+                },
+                leaderboard: {
+                    msg: "🏆 **Community Leaderboard:**\\n\\n**🌟 Recognition System:**\\n• Top contributors ranking\\n• Achievement badges\\n• Monthly awards\\n• Village progress score\\n\\n**📊 Categories:**\\n• Energy conservation champions\\n• Agricultural innovation leaders\\n• Education ambassadors\\n• Healthcare advocates\\n• Waste management warriors\\n• Community service heroes\\n\\n**🎁 Rewards:**\\n• Government recognition\\n• Priority scheme access\\n• Monetary incentives\\n• Free skill training\\n• Startup support\\n\\n**📈 Village Competition:**\\n• Inter-village rankings\\n• State-level competitions\\n• National best village awards\\n• Progress tracking dashboards",
+                    btns: ["View Rankings", "My Contributions", "Main Menu"]
+                },
+                contact: {
+                    msg: "📞 **Contact & Support:**\\n\\n**🆘 Emergency Helplines:**\\n• Medical Emergency: 108\\n• Police: 100\\n• Fire: 101\\n• Women Helpline: 1091\\n• Child Helpline: 1098\\n\\n**💬 Support Channels:**\\n• Email: support@smartvillage.in\\n• Phone: 1800-XXX-XXXX (Toll-free)\\n• WhatsApp: +91-XXXXX-XXXXX\\n• Chat support (this bot!)\\n\\n**📍 Office Locations:**\\n• District office address\\n• Block office timings\\n• Panchayat office contact\\n\\n**🐛 Report Issues:**\\n• Technical problems\\n• Content errors\\n• Feature requests\\n• General feedback",
+                    btns: ["Email Support", "Phone Support", "Main Menu"]
+                },
+                about: {
+                    msg: "ℹ️ **About Smart Village Ecosystem:**\\n\\n**🎯 Mission:**\\nEmpowering rural India with AI, IoT, and sustainable technologies to create self-reliant, prosperous villages.\\n\\n**💡 Vision:**\\nBridge the urban-rural divide through:\\n• 💰 Economic Growth\\n• 🤝 Social Development\\n• 🌿 Environmental Sustainability\\n\\n**🏆 Achievements:**\\n• 1000+ villages connected\\n• 50,000+ farmers benefited\\n• 10,000+ students trained\\n• 5,000+ jobs created\\n\\n**🤝 Partners:**\\n• Government of India\\n• Agricultural universities\\n• Tech companies\\n• NGOs & social enterprises\\n\\n**🌱 Impact:**\\n• 30% increase in crop yields\\n• 40% reduction in water usage\\n• 95% digital literacy achieved",
+                    btns: ["Contact Us", "Main Menu"]
+                },
+                default: {
+                    msg: "I can help you with:\\n\\n🌾 **AI Farming:** Disease detection, soil analysis, weather forecasting\\n📚 **Education:** Courses, skill training, certifications\\n🏥 **Healthcare:** Telemedicine, health monitoring\\n⚡ **Smart Energy:** Solar power, energy trading\\n💼 **Jobs:** Employment opportunities, resume building\\n🛒 **Marketplace:** Buy/sell products\\n🏛️ **Government:** Certificates, schemes, grievances\\n\\nWhat would you like to explore?",
+                    btns: ["🌾 AI Farming", "📚 Education", "🏥 Healthcare", "💡 All Features"]
+                }
+            }
+        },
+        hi: {
+            title: "स्मार्ट विलेज AI",
+            subtitle: "आपका 24/7 सहायक",
+            placeholder: "कुछ भी पूछें...",
+            welcome: "👋 स्मार्ट विलेज इकोसिस्टम में आपका स्वागत है! मैं खेती, शिक्षा, स्वास्थ्य और गांव विकास के बारे में गहरी जानकारी वाला AI सहायक हूं। आज मैं आपकी कैसे मदद कर सकता हूं?",
+            quickBtns: ["🌾 AI खेती", "📚 शिक्षा", "🏥 स्वास्थ्य", "💡 सभी सुविधाएं"],
+            responses: {
+                navigate: {
+                    msg: "🗺️ **नेविगेशन गाइड:**\\n\\n🏠 **होम** - डैशबोर्ड और अवलोकन\\n⚡ **स्मार्ट ऊर्जा** - सोलर, IoT निगरानी\\n🌾 **कृषि** - AI फसल प्रबंधन\\n📚 **शिक्षा** - ई-लर्निंग और कोर्स\\n🏥 **स्वास्थ्य** - टेलीमेडिसिन 24/7\\n💼 **नौकरियां** - रोजगार केंद्र\\n🏛️ **सरकार** - ई-गवर्नेंस सेवाएं\\n🛒 **बाजार** - उत्पाद खरीदें/बेचें\\n♻️ **कचरा प्रबंधन** - स्मार्ट रीसाइक्लिंग\\n🏆 **लीडरबोर्ड** - समुदाय रैंकिंग\\n🏘️ **पंचायत** - स्थानीय शासन\\n📞 **संपर्क** - सहायता\\n\\nकिसी भी मेनू आइटम पर क्लिक करें!",
+                    btns: ["🌾 AI खेती", "📚 शिक्षा", "🏥 स्वास्थ्य"]
+                },
+                aifarming: {
+                    msg: "🌾 **AI-संचालित स्मार्ट खेती:**\\n\\n**🤖 बुद्धिमान सुविधाएं:**\\n• इमेज पहचान द्वारा फसल रोग पहचान\\n• स्वचालित कीट पहचान और उपचार सुझाव\\n• IoT सेंसर के साथ मिट्टी स्वास्थ्य विश्लेषण\\n• मौसम भविष्यवाणी और जलवायु अनुकूलन\\n• पानी बचत के साथ सटीक सिंचाई\\n• ड्रोन-आधारित फसल निगरानी\\n• उपज पूर्वानुमान एल्गोरिदम\\n• बाजार मूल्य पूर्वानुमान\\n\\n**📊 रीयल-टाइम निगरानी:**\\n• मिट्टी नमी, pH, पोषक तत्व ट्रैकिंग\\n• तापमान और आर्द्रता सेंसर\\n• फसल विकास चरण निगरानी\\n• कीट और रोग प्रारंभिक चेतावनी\\n\\n**💡 स्मार्ट सिफारिशें:**\\n• आपकी मिट्टी के लिए सर्वोत्तम फसल चयन\\n• इष्टतम रोपण और कटाई समय\\n• उर्वरक और कीटनाशक अनुकूलन\\n• संसाधन आवंटन सुझाव\\n\\n**📱 मोबाइल एकीकरण:**\\n• रीयल-टाइम अलर्ट और सूचनाएं\\n• वीडियो कॉल द्वारा विशेषज्ञ परामर्श\\n• बिक्री के लिए मार्केटप्लेस एकीकरण\\n• सरकारी योजना जानकारी",
+                    btns: ["फसल रोग पहचान", "मिट्टी विश्लेषण", "मौसम पूर्वानुमान", "मुख्य मेनू"]
+                },
+                cropdisease: {
+                    msg: "🔬 **AI फसल रोग पहचान:**\\n\\n**📸 इमेज पहचान:**\\n• तुरंत विश्लेषण के लिए फसल फोटो अपलोड करें\\n• 95%+ सटीकता में रोग पहचान\\n• 100+ रोग और कीट प्रकारों का पता लगाएं\\n• कैश्ड AI मॉडल के साथ ऑफलाइन काम करता है\\n\\n**🩺 रोग डेटाबेस:**\\n• फंगल संक्रमण (जंग, अंगमारी, फफूंदी)\\n• बैक्टीरियल रोग (मुरझाना, धब्बा, सड़न)\\n• वायरल संक्रमण (मोज़ेक, पीलापन)\\n• कीट क्षति पैटर्न\\n• पोषक तत्वों की कमी\\n\\n**💊 उपचार सिफारिशें:**\\n• जैविक और रासायनिक समाधान\\n• आवेदन समय और खुराक\\n• लागत प्रभावी उपचार विकल्प\\n• रोकथाम रणनीतियां\\n\\n**📈 ऐतिहासिक ट्रैकिंग:**\\n• समय के साथ रोग पैटर्न ट्रैक करें\\n• मौसमी प्रकोप भविष्यवाणी\\n• फील्ड-वार रोग इतिहास\\n\\nशुरू करने के लिए कृषि पेज से फोटो अपलोड करें!",
+                    btns: ["AI खेती", "मिट्टी विश्लेषण", "मुख्य मेनू"]
+                },
+                soilanalysis: {
+                    msg: "🧪 **स्मार्ट मिट्टी विश्लेषण:**\\n\\n**🔍 IoT सेंसर नेटवर्क:**\\n• रीयल-टाइम मिट्टी नमी निगरानी\\n• pH स्तर ट्रैकिंग (अम्लता/क्षारीयता)\\n• NPK पोषक तत्व माप\\n• तापमान और चालकता\\n• लवणता और जैविक पदार्थ सामग्री\\n\\n**📊 AI-संचालित अंतर्दृष्टि:**\\n• मिट्टी स्वास्थ्य स्कोर (0-100)\\n• उर्वरक सिफारिशें\\n• सिंचाई अनुसूची\\n• फसल उपयुक्तता विश्लेषण\\n• उपज क्षमता अनुमान\\n\\n**🌱 सुधार सुझाव:**\\n• आवश्यक जैविक संशोधन\\n• माइक्रोबियल टीकाकरण सलाह\\n• कवर फसल सिफारिशें\\n• मृदा संरक्षण प्रथाएं\\n\\n**📱 मोबाइल डैशबोर्ड:**\\n• एक स्क्रीन पर सभी सेंसर देखें\\n• ऐतिहासिक डेटा और रुझान\\n• पड़ोसी खेतों के साथ तुलना\\n• ऋण/सब्सिडी के लिए रिपोर्ट निर्यात करें",
+                    btns: ["AI खेती", "मौसम पूर्वानुमान", "मुख्य मेनू"]
+                },
+                weather: {
+                    msg: "🌦️ **AI मौसम पूर्वानुमान:**\\n\\n**📡 हाइपर-लोकल भविष्यवाणी:**\\n• 7-दिन विस्तृत मौसम पूर्वानुमान\\n• प्रति घंटा तापमान और वर्षा\\n• हवा की गति और दिशा\\n• आर्द्रता और बादल आवरण\\n• UV इंडेक्स और सौर विकिरण\\n\\n**⚠️ प्रारंभिक चेतावनी प्रणाली:**\\n• पाला और शीत लहर चेतावनी\\n• भारी वर्षा चेतावनी\\n• सूखा स्थिति निगरानी\\n• गर्मी की लहर सूचनाएं\\n• तूफान और चक्रवात ट्रैकिंग\\n\\n**🌾 खेत-विशिष्ट सलाह:**\\n• रोपण के लिए सर्वोत्तम दिन\\n• छिड़काव मौसम विंडो\\n• कटाई समय अनुकूलन\\n• सिंचाई अनुसूची\\n• पशुधन आश्रय आवश्यकताएं\\n\\n**📊 जलवायु विश्लेषण:**\\n• मौसमी पैटर्न विश्लेषण\\n• दीर्घकालिक जलवायु रुझान\\n• वर्षा संभावना\\n• बढ़ती डिग्री दिन गणना",
+                    btns: ["AI खेती", "सिंचाई टिप्स", "मुख्य मेनू"]
+                },
+                education: {
+                    msg: "📚 **AI-संचालित शिक्षा मंच:**\\n\\n**🎓 व्यक्तिगत शिक्षा:**\\n• आपकी गति के आधार पर अनुकूली शिक्षण पथ\\n• 24/7 उपलब्ध AI ट्यूटर\\n• रीयल-टाइम संदेह समाधान\\n• प्रगति ट्रैकिंग और विश्लेषण\\n• व्यक्तिगत अध्ययन सिफारिशें\\n\\n**📖 कोर्स श्रेणियां:**\\n• डिजिटल साक्षरता और कंप्यूटर कौशल\\n• कृषि सर्वोत्तम प्रथाएं\\n• वित्तीय साक्षरता और बैंकिंग\\n• स्वास्थ्य और स्वच्छता\\n• उद्यमिता और व्यवसाय कौशल\\n• सरकारी योजना जागरूकता\\n• भाषा सीखना (अंग्रेजी, क्षेत्रीय)\\n\\n**🎯 स्मार्ट सुविधाएं:**\\n• स्थानीय भाषाओं में वॉयस-आधारित सीखना\\n• इंटरैक्टिव वीडियो और एनिमेशन\\n• गेमिफाइड लर्निंग अनुभव\\n• तत्काल फीडबैक के साथ अभ्यास परीक्षण\\n• सहकर्मी शिक्षण समुदाय\\n• प्रमाणपत्र कार्यक्रम\\n\\n**👨‍🏫 लाइव कक्षाएं:**\\n• विशेषज्ञ-नेतृत्व वेबिनार\\n• संदेह-समाशोधन सत्र\\n• कौशल विकास कार्यशालाएं\\n• करियर परामर्श",
+                    btns: ["उपलब्ध कोर्स", "कौशल प्रशिक्षण", "प्रमाणपत्र", "मुख्य मेनू"]
+                },
+                courses: {
+                    msg: "📚 **उपलब्ध कोर्स:**\\n\\n**💻 डिजिटल कौशल:**\\n• बुनियादी कंप्यूटर संचालन\\n• इंटरनेट और ईमेल उपयोग\\n• डिजिटल भुगतान (UPI, बैंकिंग)\\n• व्यवसाय के लिए सोशल मीडिया\\n• Microsoft Office आवश्यक\\n\\n**🌾 कृषि प्रशिक्षण:**\\n• आधुनिक खेती तकनीक\\n• जैविक खेती प्रमाणन\\n• हाइड्रोपोनिक्स और ऊर्ध्वाधर खेती\\n• खाद्य प्रसंस्करण और भंडारण\\n• कृषि मशीनरी संचालन\\n\\n**💼 आजीविका कौशल:**\\n• दर्जी और हस्तशिल्प\\n• सौंदर्य और कल्याण\\n• भोजन तैयारी और खानपान\\n• मोबाइल और इलेक्ट्रॉनिक्स मरम्मत\\n• सोलर पैनल स्थापना\\n\\n**📊 व्यवसाय कौशल:**\\n• उद्यमिता मूल बातें\\n• विपणन और बिक्री\\n• बहीखाता और लेखा\\n• ई-कॉमर्स सेटअप\\n\\nसभी कोर्स में प्रमाणपत्र शामिल हैं!",
+                    btns: ["अभी नामांकन करें", "कौशल प्रशिक्षण", "मुख्य मेनू"]
+                },
+                skilltraining: {
+                    msg: "🎯 **कौशल विकास कार्यक्रम:**\\n\\n**🏆 सरकारी प्रमाणित:**\\n• PMKVY (प्रधानमंत्री कौशल विकास योजना)\\n• NSDC (राष्ट्रीय कौशल विकास निगम)\\n• DDU-GKY (दीन दयाल उपाध्याय ग्रामीण)\\n• उद्योग-मान्यता प्राप्त प्रमाणपत्र\\n\\n**💰 वित्तीय सहायता:**\\n• योग्य उम्मीदवारों के लिए मुफ्त प्रशिक्षण\\n• प्रशिक्षण अवधि के दौरान वजीफा\\n• नौकरी प्लेसमेंट सहायता\\n• उद्यमिता ऋण और अनुदान\\n\\n**📍 प्रशिक्षण मोड:**\\n• ऑनलाइन स्व-गति सीखना\\n• वर्चुअल प्रशिक्षक-नेतृत्व प्रशिक्षण\\n• ऑफलाइन केंद्र-आधारित कार्यक्रम\\n• हाइब्रिड लर्निंग विकल्प\\n\\n**🎓 विशेषज्ञताएं:**\\n• कृषि और संबद्ध क्षेत्र\\n• स्वास्थ्य देखभाल और कल्याण\\n• निर्माण और बुनियादी ढांचा\\n• IT और इलेक्ट्रॉनिक्स\\n• खुदरा और आतिथ्य\\n• ऑटोमोटिव और लॉजिस्टिक्स",
+                    btns: ["अभी नामांकन करें", "शिक्षा", "मुख्य मेनू"]
+                },
+                healthcare: {
+                    msg: "🏥 **AI स्वास्थ्य सेवाएं:**\\n\\n**👨‍⚕️ टेलीमेडिसिन 24/7:**\\n• डॉक्टरों के साथ वीडियो परामर्श\\n• AI लक्षण जांचकर्ता\\n• प्रिस्क्रिप्शन प्रबंधन\\n• दवा घर तक डिलीवरी\\n• विशेषज्ञ रेफरल\\n• दूसरी राय सेवाएं\\n\\n**📊 स्वास्थ्य निगरानी:**\\n• IoT स्वास्थ्य उपकरण एकीकरण\\n• रक्तचाप और शुगर ट्रैकिंग\\n• हृदय गति और ऑक्सीजन निगरानी\\n• गर्भावस्था और बाल स्वास्थ्य ट्रैकिंग\\n• टीकाकरण अनुस्मारक\\n• चिकित्सा रिकॉर्ड भंडारण\\n\\n**🤖 AI निदान:**\\n• रोग जोखिम मूल्यांकन\\n• मानसिक स्वास्थ्य जांच\\n• पोषण और आहार योजना\\n• फिटनेस सिफारिशें\\n• नींद पैटर्न विश्लेषण\\n\\n**🚑 आपातकालीन सेवाएं:**\\n• एम्बुलेंस बुकिंग\\n• प्राथमिक चिकित्सा मार्गदर्शन\\n• नजदीकी अस्पताल लोकेटर\\n• ब्लड बैंक कनेक्शन\\n• आपातकालीन संपर्क अलर्ट",
+                    btns: ["अपॉइंटमेंट बुक करें", "लक्षण जांचकर्ता", "स्वास्थ्य रिकॉर्ड", "मुख्य मेनू"]
+                },
+                energy: {
+                    msg: "⚡ **स्मार्ट ऊर्जा प्रबंधन:**\\n\\n**☀️ सौर ऊर्जा:**\\n• छत सौर कैलकुलेटर\\n• सरकारी सब्सिडी जानकारी\\n• स्थापना और रखरखाव सहायता\\n• ऊर्जा उत्पादन निगरानी\\n• बैटरी भंडारण अनुकूलन\\n\\n**💡 IoT निगरानी:**\\n• रीयल-टाइम ऊर्जा खपत\\n• उपकरण-वार उपयोग ट्रैकिंग\\n• चरम घंटे की पहचान\\n• ऊर्जा बचत सिफारिशें\\n• बिल भविष्यवाणी और विश्लेषण\\n\\n**🔋 ऊर्जा व्यापार:**\\n• पीयर-टू-पीयर ऊर्जा साझाकरण\\n• अतिरिक्त सौर ऊर्जा बेचें\\n• सामुदायिक ऊर्जा सहकारी समितियां\\n• ब्लॉकचेन-आधारित लेनदेन\\n• उचित मूल्य निर्धारण तंत्र\\n\\n**🌱 स्थिरता:**\\n• कार्बन फुटप्रिंट ट्रैकिंग\\n• हरित ऊर्जा प्रमाणपत्र\\n• पर्यावरणीय प्रभाव रिपोर्ट\\n• नवीकरणीय ऊर्जा प्रोत्साहन",
+                    btns: ["सोलर गणना करें", "ऊर्जा व्यापार", "मुख्य मेनू"]
+                },
+                jobs: {
+                    msg: "💼 **रोजगार केंद्र:**\\n\\n**🔍 AI नौकरी मिलान:**\\n• कौशल-आधारित नौकरी सिफारिशें\\n• AI सुझावों के साथ रिज्यूमे बिल्डर\\n• साक्षात्कार तैयारी उपकरण\\n• वेतन अंतर्दृष्टि और बातचीत टिप्स\\n• करियर पथ मार्गदर्शन\\n\\n**📋 नौकरी श्रेणियां:**\\n• सरकारी नौकरियां और सूचनाएं\\n• निजी क्षेत्र के अवसर\\n• फ्रीलांसिंग और गिग काम\\n• दूरस्थ कार्य अवसर\\n• प्रशिक्षुता और इंटर्नशिप\\n• स्व-रोजगार योजनाएं\\n\\n**🎓 कौशल अंतर विश्लेषण:**\\n• सपनों की नौकरी के लिए लापता कौशल की पहचान\\n• कोर्स सिफारिशें\\n• प्रमाणन मार्गदर्शन\\n• व्यावहारिक परियोजना अनुभव\\n\\n**🤝 नियोक्ता कनेक्ट:**\\n• प्रत्यक्ष कंपनी कनेक्शन\\n• जॉब फेयर और प्लेसमेंट ड्राइव\\n• नेटवर्किंग अवसर\\n• स्टार्टअप जॉब बोर्ड",
+                    btns: ["नौकरी खोजें", "रिज्यूमे बनाएं", "कौशल प्रशिक्षण", "मुख्य मेनू"]
+                },
+                marketplace: {
+                    msg: "🛒 **गांव का बाजार:**\\n\\n**🌾 किसानों के लिए:**\\n• प्रत्यक्ष किसान-से-खरीदार मंच\\n• AI मूल्य सिफारिशें\\n• गुणवत्ता प्रमाणीकरण\\n• थोक आदेश प्रबंधन\\n• कोल्ड स्टोरेज सुविधाएं\\n• परिवहन सहायता\\n\\n**🏪 खरीदारों के लिए:**\\n• खेतों से सीधे ताजा उपज\\n• गुणवत्ता आश्वासन और ट्रेसेबिलिटी\\n• प्रतिस्पर्धी मूल्य निर्धारण\\n• डोरस्टेप डिलीवरी\\n• मौसमी उत्पाद अलर्ट\\n\\n**📊 स्मार्ट सुविधाएं:**\\n• बाजार मूल्य ट्रैकिंग\\n• मांग पूर्वानुमान\\n• इन्वेंटरी प्रबंधन\\n• डिजिटल भुगतान (UPI, कार्ड)\\n• इनवॉइस जनरेशन\\n• GST अनुपालन\\n\\n**🤝 सामुदायिक व्यापार:**\\n• स्थानीय हस्तशिल्प बाजार\\n• कौशल सेवा विनिमय\\n• उपकरण किराया मंच\\n• सामूहिक सौदेबाजी समूह",
+                    btns: ["उत्पाद बेचें", "उत्पाद खरीदें", "AI खेती", "मुख्य मेनू"]
+                },
+                government: {
+                    msg: "🏛️ **ई-गवर्नेंस सेवाएं:**\\n\\n**📄 दस्तावेज़ सेवाएं:**\\n• जन्म/मृत्यु प्रमाणपत्र\\n• जाति प्रमाणपत्र\\n• आय प्रमाणपत्र\\n• राशन कार्ड आवेदन\\n• भूमि रिकॉर्ड (RoR)\\n• संपत्ति कर भुगतान\\n\\n**💰 योजना जानकारी:**\\n• PM-KISAN पात्रता जांचकर्ता\\n• सब्सिडी कैलकुलेटर\\n• ऋण आवेदन सहायता\\n• पेंशन योजनाएं\\n• बीमा कार्यक्रम\\n• शैक्षिक छात्रवृत्ति\\n\\n**📞 शिकायत पोर्टल:**\\n• ऑनलाइन शिकायत दर्ज करें\\n• शिकायत स्थिति ट्रैक करें\\n• वृद्धि तंत्र\\n• प्रत्यक्ष आधिकारिक संपर्क\\n• पारदर्शिता डैशबोर्ड\\n\\n**🗳️ नागरिक भागीदारी:**\\n• गांव विकास योजनाएं\\n• बजट आवंटन दृश्यता\\n• सार्वजनिक फीडबैक सिस्टम\\n• निर्णयों के लिए ई-वोटिंग",
+                    btns: ["प्रमाणपत्र आवेदन करें", "योजना जांचें", "शिकायत दर्ज करें", "मुख्य मेनू"]
+                },
+                waste: {
+                    msg: "♻️ **स्मार्ट कचरा प्रबंधन:**\\n\\n**🗑️ संग्रह प्रणाली:**\\n• AI-अनुकूलित संग्रह मार्ग\\n• भरण-स्तर सेंसर के साथ स्मार्ट बिन\\n• निर्धारित पिकअप सूचनाएं\\n• पृथक्करण दिशानिर्देश\\n• छूटी हुई पिकअप अलर्ट\\n\\n**♻️ रीसाइक्लिंग कार्यक्रम:**\\n• रीसाइकिल योग्य पहचान गाइड\\n• संग्रह बिंदु लोकेटर\\n• रीसाइक्लिंग के लिए पुरस्कार\\n• प्लास्टिक क्रेडिट सिस्टम\\n• ई-कचरा प्रबंधन\\n\\n**🌱 कम्पोस्टिंग:**\\n• जैविक कचरा कम्पोस्टिंग गाइड\\n• सामुदायिक कम्पोस्टिंग गड्ढे\\n• कचरे से उर्वरक निर्माण\\n• बायो-गैस संयंत्र जानकारी\\n\\n**💰 कचरे से धन:**\\n• पृथक कचरे से पैसे कमाएं\\n• कचरा सामग्री से हस्तशिल्प\\n• प्लास्टिक से ईंधन प्रौद्योगिकी\\n• टिकाऊ पैकेजिंग समाधान",
+                    btns: ["पिकअप शेड्यूल", "रीसाइक्लिंग रिवॉर्ड्स", "मुख्य मेनू"]
+                },
+                panchayat: {
+                    msg: "🏘️ **पंचायत सेवाएं:**\\n\\n**📢 घोषणाएं:**\\n• गांव बैठक कार्यक्रम\\n• विकास परियोजना अद्यतन\\n• आपातकालीन सूचनाएं\\n• सांस्कृतिक कार्यक्रम जानकारी\\n\\n**💼 सेवाएं:**\\n• जन्म/मृत्यु पंजीकरण\\n• भवन परमिट\\n• पानी कनेक्शन\\n• स्ट्रीट लाइट शिकायतें\\n• सड़क मरम्मत अनुरोध\\n\\n**💰 वित्तीय पारदर्शिता:**\\n• बजट आवंटन विवरण\\n• व्यय ट्रैकिंग\\n• फंड उपयोग रिपोर्ट\\n• परियोजना लागत ब्रेकडाउन\\n\\n**🗳️ भागीदारी:**\\n• ग्राम सभा जानकारी\\n• गांव के मुद्दों पर वोटिंग\\n• सुझाव बॉक्स\\n• सामुदायिक फीडबैक\\n• महिला और युवा मंच",
+                    btns: ["बजट देखें", "शिकायत पंजीकृत करें", "मुख्य मेनू"]
+                },
+                leaderboard: {
+                    msg: "🏆 **सामुदायिक लीडरबोर्ड:**\\n\\n**🌟 मान्यता प्रणाली:**\\n• शीर्ष योगदानकर्ता रैंकिंग\\n• उपलब्धि बैज\\n• मासिक पुरस्कार\\n• गांव प्रगति स्कोर\\n\\n**📊 श्रेणियां:**\\n• ऊर्जा संरक्षण चैंपियन\\n• कृषि नवाचार नेता\\n• शिक्षा राजदूत\\n• स्वास्थ्य देखभाल अधिवक्ता\\n• कचरा प्रबंधन योद्धा\\n• सामुदायिक सेवा नायक\\n\\n**🎁 पुरस्कार:**\\n• सरकारी मान्यता\\n• प्राथमिकता योजना पहुंच\\n• मौद्रिक प्रोत्साहन\\n• मुफ्त कौशल प्रशिक्षण\\n• स्टार्टअप सहायता\\n\\n**📈 गांव प्रतियोगिता:**\\n• अंतर-गांव रैंकिंग\\n• राज्य स्तरीय प्रतियोगिताएं\\n• राष्ट्रीय सर्वश्रेष्ठ गांव पुरस्कार\\n• प्रगति ट्रैकिंग डैशबोर्ड",
+                    btns: ["रैंकिंग देखें", "मेरे योगदान", "मुख्य मेनू"]
+                },
+                contact: {
+                    msg: "📞 **संपर्क और सहायता:**\\n\\n**🆘 आपातकालीन हेल्पलाइन:**\\n• चिकित्सा आपातकाल: 108\\n• पुलिस: 100\\n• अग्निशमन: 101\\n• महिला हेल्पलाइन: 1091\\n• बाल हेल्पलाइन: 1098\\n\\n**💬 सहायता चैनल:**\\n• ईमेल: support@smartvillage.in\\n• फोन: 1800-XXX-XXXX (टोल-फ्री)\\n• व्हाट्सएप: +91-XXXXX-XXXXX\\n• चैट सहायता (यह बॉट!)\\n\\n**📍 कार्यालय स्थान:**\\n• जिला कार्यालय पता\\n• ब्लॉक कार्यालय समय\\n• पंचायत कार्यालय संपर्क\\n\\n**🐛 समस्याओं की रिपोर्ट करें:**\\n• तकनीकी समस्याएं\\n• सामग्री त्रुटियां\\n• सुविधा अनुरोध\\n• सामान्य फीडबैक",
+                    btns: ["ईमेल सहायता", "फोन सहायता", "मुख्य मेनू"]
+                },
+                about: {
+                    msg: "ℹ️ **स्मार्ट विलेज इकोसिस्टम के बारे में:**\\n\\n**🎯 मिशन:**\\nआत्मनिर्भर, समृद्ध गांव बनाने के लिए AI, IoT और टिकाऊ प्रौद्योगिकियों के साथ ग्रामीण भारत को सशक्त बनाना।\\n\\n**💡 विज़न:**\\nइसके माध्यम से शहरी-ग्रामीण विभाजन को पाटना:\\n• 💰 आर्थिक विकास\\n• 🤝 सामाजिक विकास\\n• 🌿 पर्यावरणीय स्थिरता\\n\\n**🏆 उपलब्धियां:**\\n• 1000+ गांव जुड़े\\n• 50,000+ किसान लाभान्वित\\n• 10,000+ छात्र प्रशिक्षित\\n• 5,000+ नौकरियां सृजित\\n\\n**🤝 भागीदार:**\\n• भारत सरकार\\n• कृषि विश्वविद्यालय\\n• टेक कंपनियां\\n• NGO और सामाजिक उद्यम\\n\\n**🌱 प्रभाव:**\\n• फसल उपज में 30% वृद्धि\\n• पानी के उपयोग में 40% कमी\\n• 95% डिजिटल साक्षरता प्राप्त",
+                    btns: ["हमसे संपर्क करें", "मुख्य मेनू"]
+                },
+                default: {
+                    msg: "मैं आपकी मदद कर सकता हूं:\\n\\n🌾 **AI खेती:** रोग पहचान, मिट्टी विश्लेषण, मौसम पूर्वानुमान\\n📚 **शिक्षा:** कोर्स, कौशल प्रशिक्षण, प्रमाणपत्र\\n🏥 **स्वास्थ्य:** टेलीमेडिसिन, स्वास्थ्य निगरानी\\n⚡ **स्मार्ट ऊर्जा:** सौर ऊर्जा, ऊर्जा व्यापार\\n💼 **नौकरियां:** रोजगार के अवसर, रिज्यूमे बनाना\\n🛒 **बाजार:** उत्पाद खरीदें/बेचें\\n🏛️ **सरकार:** प्रमाणपत्र, योजनाएं, शिकायतें\\n\\nआप क्या खोजना चाहेंगे?",
+                    btns: ["🌾 AI खेती", "📚 शिक्षा", "🏥 स्वास्थ्य", "💡 सभी सुविधाएं"]
+                }
+            }
+        },
+        te: {
+            title: "స్మార్ట్ విలేజ్ AI",
+            subtitle: "మీ 24/7 అసిస్టెంట్",
+            placeholder: "ఏదైనా అడగండి...",
+            welcome: "👋 స్మార్ట్ విలేజ్ ఎకోసిస్టమ్‌కు స్వాగతం! నేను వ్యవసాయం, విద్య, ఆరోగ్యం మరియు గ్రామ అభివృద్ధి గురించి లోతైన జ్ఞానంతో AI-శక్తితో కూడిన అసిస్టెంట్. ఈరోజు నేను మీకు ఎలా సహాయం చేయగలను?",
+            quickBtns: ["🌾 AI వ్యవసాయం", "📚 విద్య", "🏥 ఆరోగ్యం", "💡 అన్ని ఫీచర్లు"],
+            responses: {
+                navigate: {
+                    msg: "🗺️ **నావిగేషన్ గైడ్:**\\n\\n🏠 **హోమ్** - డాష్‌బోర్డ్ & అవలోకనం\\n⚡ **స్మార్ట్ ఎనర్జీ** - సోలార్, IoT పర్యవేక్షణ\\n🌾 **వ్యవసాయం** - AI పంట నిర్వహణ\\n📚 **విద్య** - ఇ-లెర్నింగ్ & కోర్సులు\\n🏥 **ఆరోగ్యం** - టెలిమెడిసిన్ 24/7\\n💼 **ఉద్యోగాలు** - ఉపాధి కేంద్రం\\n🏛️ **ప్రభుత్వం** - ఇ-గవర్నెన్స్ సేవలు\\n🛒 **మార్కెట్‌ప్లేస్** - ఉత్పత్తులు కొనుగోలు/అమ్మకం\\n♻️ **వ్యర్థ నిర్వహణ** - స్మార్ట్ రీసైక్లింగ్\\n🏆 **లీడర్‌బోర్డ్** - సమాజ ర్యాంకింగ్‌లు\\n🏘️ **పంచాయతీ** - స్థానిక పాలన\\n📞 **సంప్రదింపు** - మద్దతు\\n\\nఏదైనా మెనూ ఐటెమ్‌ను క్లిక్ చేయండి!",
+                    btns: ["🌾 AI వ్యవసాయం", "📚 విద్య", "🏥 ఆరోగ్యం"]
+                },
+                aifarming: {
+                    msg: "🌾 **AI-శక్తితో కూడిన స్మార్ట్ వ్యవసాయం:**\\n\\n**🤖 తెలివైన ఫీచర్లు:**\\n• ఇమేజ్ రికగ్నిషన్ ఉపయోగించి AI పంట వ్యాధి గుర్తింపు\\n• ఆటోమేటెడ్ పురుగుల గుర్తింపు & చికిత్స సిఫార్సులు\\n• IoT సెన్సార్లతో నేల ఆరోగ్య విశ్లేషణ\\n• వాతావరణ అంచనా & వాతావరణ అనుకూలత\\n• నీటి సంరక్షణతో ప్రెసిషన్ నీటిపారుదల\\n• డ్రోన్-ఆధారిత పంట పర్యవేక్షణ\\n• దిగుబడి అంచనా అల్గారిథమ్‌లు\\n• మార్కెట్ ధర అంచనా\\n\\n**📊 రియల్-టైమ్ పర్యవేక్షణ:**\\n• నేల తేమ, pH, పోషకాలు ట్రాకింగ్\\n• ఉష్ణోగ్రత & తేమ సెన్సార్లు\\n• పంట పెరుగుదల దశ పర్యవేక్షణ\\n• పురుగులు & వ్యాధి ప్రారంభ హెచ్చరిక వ్యవస్థ\\n\\n**💡 స్మార్ట్ సిఫార్సులు:**\\n• మీ నేలకు ఉత్తమ పంట ఎంపిక\\n• సరైన నాట్యం & కోత సమయాలు\\n• ఎరువులు & క్రిమిసంహారకాల అనుకూలీకరణ\\n• వనరుల కేటాయింపు సూచనలు\\n\\n**📱 మొబైల్ ఇంటిగ్రేషన్:**\\n• రియల్-టైమ్ హెచ్చరికలు & నోటిఫికేషన్‌లు\\n• వీడియో కాల్ ద్వారా నిపుణుల సంప్రదింపు\\n• అమ్మకం కోసం మార్కెట్‌ప్లేస్ ఇంటిగ్రేషన్\\n• ప్రభుత్వ పథకం సమాచారం",
+                    btns: ["పంట వ్యాధి గుర్తింపు", "నేల విశ్లేషణ", "వాతావరణ అంచనా", "ప్రధాన మెనూ"]
+                },
+                cropdisease: {
+                    msg: "🔬 **AI పంట వ్యాధి గుర్తింపు:**\\n\\n**📸 ఇమేజ్ రికగ్నిషన్:**\\n• తక్షణ విశ్లేషణ కోసం పంట ఫోటోలను అప్‌లోడ్ చేయండి\\n• వ్యాధి గుర్తింపులో 95%+ ఖచ్చితత్వం\\n• 100+ వ్యాధులు & పురుగుల రకాలను గుర్తిస్తుంది\\n• కాష్డ్ AI మోడల్‌లతో ఆఫ్‌లైన్ పనిచేస్తుంది\\n\\n**🩺 వ్యాధి డేటాబేస్:**\\n• ఫంగల్ ఇన్ఫెక్షన్లు (తుప్పు, మచ్చ, బూజు)\\n• బ్యాక్టీరియా వ్యాధులు (వాడిపోవడం, మచ్చ, కుళ్ళిపోవడం)\\n• వైరల్ ఇన్ఫెక్షన్లు (మొజాయిక్, పసుపు రంగు)\\n• పురుగుల నష్ట నమూనాలు\\n• పోషక లోపాలు\\n\\n**💊 చికిత్స సిఫార్సులు:**\\n• సేంద్రీయ & రసాయన పరిష్కారాలు\\n• అప్లికేషన్ సమయం & మోతాదు\\n• ఖర్చు-ప్రభావవంతమైన చికిత్స ఎంపికలు\\n• నివారణ వ్యూహాలు\\n\\n**📈 చారిత్రక ట్రాకింగ్:**\\n• కాలక్రమేణా వ్యాధి నమూనాలను ట్రాక్ చేయండి\\n• కాలానుగుణ వ్యాప్తి అంచనాలు\\n• ఫీల్డ్-వారీ వ్యాధి చరిత్ర\\n\\nప్రారంభించడానికి వ్యవసాయ పేజీ నుండి ఫోటోను అప్‌లోడ్ చేయండి!",
+                    btns: ["AI వ్యవసాయం", "నేల విశ్లేషణ", "ప్రధాన మెనూ"]
+                },
+                soilanalysis: {
+                    msg: "🧪 **స్మార్ట్ నేల విశ్లేషణ:**\\n\\n**🔍 IoT సెన్సార్ నెట్‌వర్క్:**\\n• రియల్-టైమ్ నేల తేమ పర్యవేక్షణ\\n• pH స్థాయి ట్రాకింగ్ (ఆమ్లత్వం/క్షారత్వం)\\n• NPK పోషకాల కొలత\\n• ఉష్ణోగ్రత & వాహకత\\n• లవణీయత & సేంద్రీయ పదార్థ కంటెంట్\\n\\n**📊 AI-శక్తితో కూడిన అంతర్దృష్టులు:**\\n• నేల ఆరోగ్య స్కోర్ (0-100)\\n• ఎరువుల సిఫార్సులు\\n• నీటిపారుదల షెడ్యూలింగ్\\n• పంట అనుకూలత విశ్లేషణ\\n• దిగుబడి సంభావ్యత అంచనా\\n\\n**🌱 మెరుగుదల సూచనలు:**\\n• అవసరమైన సేంద్రీయ సవరణలు\\n• మైక్రోబియల్ టీకాలు సలహా\\n• కవర్ పంట సిఫార్సులు\\n• నేల సంరక్షణ పద్ధతులు\\n\\n**📱 మొబైల్ డాష్‌బోర్డ్:**\\n• ఒక స్క్రీన్‌లో అన్ని సెన్సార్లను చూడండి\\n• చారిత్రక డేటా & ట్రెండ్‌లు\\n• పొరుగు పొలాలతో పోలిక\\n• రుణాలు/సబ్సిడీల కోసం రిపోర్ట్‌లను ఎగుమతి చేయండి",
+                    btns: ["AI వ్యవసాయం", "వాతావరణ అంచనా", "ప్రధాన మెనూ"]
+                },
+                weather: {
+                    msg: "🌦️ **AI వాతావరణ అంచనా:**\\n\\n**📡 హైపర్-లోకల్ అంచనాలు:**\\n• 7-రోజుల వివరణాత్మక వాతావరణ అంచనా\\n• గంటవారీ ఉష్ణోగ్రత & వర్షపాతం\\n• గాలి వేగం & దిశ\\n• తేమ & మేఘావృతం\\n• UV ఇండెక్స్ & సౌర వికిరణం\\n\\n**⚠️ ప్రారంభ హెచ్చరిక వ్యవస్థ:\\n• మంచు & చలి తరంగ హెచ్చరికలు\\n• భారీ వర్షపాతం హెచ్చరికలు\\n• కరువు పరిస్థితుల పర్యవేక్షణ\\n• వేడి తరంగ నోటిఫికేషన్‌లు\\n• తుఫాను & తుఫాను ట్రాకింగ్\\n\\n**🌾 పొలం-నిర్దిష్ట సలహా:**\\n• నాటడానికి ఉత్తమ రోజులు\\n• స్ప్రే చేసే వాతావరణ విండోలు\\n• కోత సమయ అనుకూలీకరణ\\n• నీటిపారుదల షెడ్యూలింగ్\\n• పశువుల ఆశ్రయ అవసరాలు\\n\\n**📊 వాతావరణ విశ్లేషణ:**\\n• కాలానుగుణ నమూనా విశ్లేషణ\\n• దీర్ఘకాలిక వాతావరణ ట్రెండ్‌లు\\n• వర్షపాతం సంభావ్యత\\n• పెరుగుతున్న డిగ్రీ రోజుల గణన",
+                    btns: ["AI వ్యవసాయం", "నీటిపారుదల చిట్కాలు", "ప్రధాన మెనూ"]
+                },
+                education: {
+                    msg: "📚 **AI-శక్తితో కూడిన విద్యా వేదిక:**\\n\\n**🎓 వ్యక్తిగత అభ్యసనం:**\\n• మీ వేగం ఆధారంగా అనుకూల అభ్యసన మార్గాలు\\n• 24/7 అందుబాటులో ఉన్న AI ట్యూటర్లు\\n• రియల్-టైమ్ సందేహ పరిష్కారం\\n• పురోగతి ట్రాకింగ్ & విశ్లేషణ\\n• వ్యక్తిగత అధ్యయన సిఫార్సులు\\n\\n**📖 కోర్సు వర్గాలు:**\\n• డిజిటల్ అక్షరాస్యత & కంప్యూటర్ నైపుణ్యాలు\\n• వ్యవసాయ ఉత్తమ పద్ధతులు\\n• ఆర్థిక అక్షరాస్యత & బ్యాంకింగ్\\n• ఆరోగ్య సంరక్షణ & పరిశుభ్రత\\n• వ్యవసాయవేత్తత్వం & వ్యాపార నైపుణ్యాలు\\n• ప్రభుత్వ పథకాల అవగాహన\\n• భాషా నేర్చుకోవడం (ఇంగ్లీష్, ప్రాంతీయ)\\n\\n**🎯 స్మార్ట్ ఫీచర్లు:**\\n• స్థానిక భాషలలో వాయిస్-ఆధారిత అభ్యసనం\\n• ఇంటరాక్టివ్ వీడియోలు & యానిమేషన్లు\\n• గేమిఫైడ్ లెర్నింగ్ అనుభవం\\n• తక్షణ ఫీడ్‌బ్యాక్‌తో ప్రాక్టీస్ టెస్ట్‌లు\\n• పీర్ లెర్నింగ్ కమ్యూనిటీలు\\n• సర్టిఫికేట్ ప్రోగ్రామ్‌లు\\n\\n**👨‍🏫 లైవ్ క్లాసులు:**\\n• నిపుణుల-నేతృత్వంలోని వెబినార్లు\\n• సందేహ-క్లియరింగ్ సెషన్‌లు\\n• నైపుణ్య అభివృద్ధి వర్క్‌షాప్‌లు\\n• కెరీర్ కౌన్సెలింగ్",
+                    btns: ["అందుబాటులో ఉన్న కోర్సులు", "నైపుణ్య శిక్షణ", "సర్టిఫికేషన్లు", "ప్రధాన మెనూ"]
+                },
+                default: {
+                    msg: "నేను మీకు సహాయం చేయగలను:\\n\\n🌾 **AI వ్యవసాయం:** వ్యాధి గుర్తింపు, నేల విశ్లేషణ, వాతావరణ అంచనా\\n📚 **విద్య:** కోర్సులు, నైపుణ్య శిక్షణ, సర్టిఫికేషన్లు\\n🏥 **ఆరోగ్యం:** టెలిమెడిసిన్, ఆరోగ్య పర్యవేక్షణ\\n⚡ **స్మార్ట్ ఎనర్జీ:** సోలార్ పవర్, ఎనర్జీ ట్రేడింగ్\\n💼 **ఉద్యోగాలు:** ఉపాధి అవకాశాలు, రెజ్యూమ్ నిర్మాణం\\n🛒 **మార్కెట్‌ప్లేస్:** ఉత్పత్తులు కొనుగోలు/అమ్మకం\\n🏛️ **ప్రభుత్వం:** సర్టిఫికేట్లు, పథకాలు, మనవులు\\n\\nమీరు ఏమి అన్వేషించాలనుకుంటున్నారు?",
+                    btns: ["🌾 AI వ్యవసాయం", "📚 విద్య", "🏥 ఆరోగ్యం", "💡 అన్ని ఫీచర్లు"]
+                }
+            }
+        },
+        ta: {
+            title: "ஸ்மார்ட் வில்லேஜ் AI",
+            subtitle: "உங்கள் 24/7 உதவியாளர்",
+            placeholder: "எதையும் கேளுங்கள்...",
+            welcome: "👋 ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழலுக்கு வரவேற்கிறோம்! நான் விவசாயம், கல்வி, சுகாதாரம் மற்றும் கிராம மேம்பாடு பற்றிய ஆழமான அறிவுடன் AI-இயங்கும் உதவியாளர். இன்று நான் உங்களுக்கு எப்படி உதவ முடியும்?",
+            quickBtns: ["🌾 AI விவசாயம்", "📚 கல்வி", "🏥 சுகாதாரம்", "💡 அனைத்து அம்சங்கள்"],
+            responses: {
+                navigate: {
+                    msg: "🗺️ **வழிசெலுத்தல் வழிகாட்டி:**\\n\\n🏠 **முகப்பு** - டாஷ்போர்டு & கண்ணோட்டம்\\n⚡ **ஸ்மார்ட் எனர்ஜி** - சோலார், IoT கண்காணிப்பு\\n🌾 **விவசாயம்** - AI பயிர் மேலாண்மை\\n📚 **கல்வி** - இ-கற்றல் & பாடநெறிகள்\\n🏥 **சுகாதாரம்** - தொலைமருத்துவம் 24/7\\n💼 **வேலைகள்** - வேலைவாய்ப்பு மையம்\\n🏛️ **அரசாங்கம்** - இ-ஆளுகை சேவைகள்\\n🛒 **சந்தை** - பொருட்களை வாங்க/விற்க\\n♻️ **கழிவு மேலாண்மை** - ஸ்மார்ட் மறுசுழற்சி\\n🏆 **லீடர்போர்டு** - சமூக தரவரிசை\\n🏘️ **பஞ்சாயத்து** - உள்ளூர் ஆளுகை\\n📞 **தொடர்பு** - ஆதரவு\\n\\nஎந்த மெனு உருப்படியையும் கிளிக் செய்யவும்!",
+                    btns: ["🌾 AI விவசாயம்", "📚 கல்வி", "🏥 சுகாதாரம்"]
+                },
+                aifarming: {
+                    msg: "🌾 **AI-இயங்கும் ஸ்மார்ட் விவசாயம்:**\\n\\n**🤖 அறிவார்ந்த அம்சங்கள்:**\\n• படம் அடையாளத்தைப் பயன்படுத்தி AI பயிர் நோய் கண்டறிதல்\\n• தானியங்கு பூச்சி அடையாளம் & சிகிச்சை பரிந்துரைகள்\\n• IoT சென்சார்களுடன் மண் ஆரோக்கிய பகுப்பாய்வு\\n• வானிலை முன்னறிவிப்பு & காலநிலை தழுவல்\\n• நீர் சேமிப்புடன் துல்லியமான நீர்ப்பாசனம்\\n• ட்ரோன் அடிப்படையிலான பயிர் கண்காணிப்பு\\n• விளைச்சல் முன்னறிவிப்பு அல்காரிதம்கள்\\n• சந்தை விலை முன்னறிவிப்பு\\n\\n**📊 நிகழ்நேர கண்காணிப்பு:**\\n• மண் ஈரப்பதம், pH, ஊட்டச்சத்துக்கள் கண்காணிப்பு\\n• வெப்பநிலை & ஈரப்பதம் சென்சார்கள்\\n• பயிர் வளர்ச்சி நிலை கண்காணிப்பு\\n• பூச்சி & நோய் ஆரம்ப எச்சரிக்கை அமைப்பு\\n\\n**💡 ஸ்மார்ட் பரிந்துரைகள்:**\\n• உங்கள் மண்ணுக்கான சிறந்த பயிர் தேர்வு\\n• உகந்த விதைப்பு & அறுவடை நேரங்கள்\\n• உரம் & பூச்சிக்கொல்லி மேம்படுத்தல்\\n• வள ஒதுக்கீடு பரிந்துரைகள்\\n\\n**📱 மொபைல் ஒருங்கிணைப்பு:**\\n• நிகழ்நேர எச்சரிக்கைகள் & அறிவிப்புகள்\\n• வீடியோ அழைப்பு மூலம் நிபுணர் ஆலோசனை\\n• விற்பனைக்கான சந்தை ஒருங்கிணைப்பு\\n• அரசாங்க திட்ட தகவல்",
+                    btns: ["பயிர் நோய் கண்டறிதல்", "மண் பகுப்பாய்வு", "வானிலை முன்னறிவிப்பு", "முதன்மை மெனு"]
+                },
+                cropdisease: {
+                    msg: "🔬 **AI பயிர் நோய் கண்டறிதல்:**\\n\\n**📸 படம் அடையாளம்:**\\n• உடனடி பகுப்பாய்விற்கு பயிர் புகைப்படங்களைப் பதிவேற்றவும்\\n• நோய் அடையாளத்தில் 95%+ துல்லியம்\\n• 100+ நோய்கள் & பூச்சி வகைகளைக் கண்டறியும்\\n• கேஷ் செய்யப்பட்ட AI மாடல்களுடன் ஆஃப்லைனில் வேலை செய்யும்\\n\\n**🩺 நோய் தரவுத்தளம்:**\\n• பூஞ்சை தொற்றுகள் (துரு, வாடல், பூஞ்சை)\\n• பாக்டீரியா நோய்கள் (வாடல், புள்ளி, அழுகல்)\\n• வைரஸ் தொற்றுகள் (மொசைக், மஞ்சள்)\\n• பூச்சி சேத வடிவங்கள்\\n• ஊட்டச்சத்து குறைபாடுகள்\\n\\n**💊 சிகிச்சை பரிந்துரைகள்:**\\n• கரிம & இரசாயன தீர்வுகள்\\n• பயன்பாட்டு நேரம் & அளவு\\n• செலவு-பயனுள்ள சிகிச்சை விருப்பங்கள்\\n• தடுப்பு உத்திகள்\\n\\n**📈 வரலாற்று கண்காணிப்பு:**\\n• காலப்போக்கில் நோய் வடிவங்களைக் கண்காணிக்கவும்\\n• பருவகால வெடிப்பு முன்னறிவிப்புகள்\\n• வயல்வாரியாக நோய் வரலாறு\\n\\nதொடங்குவதற்கு விவசாயப் பக்கத்திலிருந்து புகைப்படத்தைப் பதிவேற்றவும்!",
+                    btns: ["AI விவசாயம்", "மண் பகுப்பாய்வு", "முதன்மை மெனு"]
+                },
+                soilanalysis: {
+                    msg: "🧪 **ஸ்மார்ட் மண் பகுப்பாய்வு:**\\n\\n**🔍 IoT சென்சார் நெட்வொர்க்:**\\n• நிகழ்நேர மண் ஈரப்பதம் கண்காணிப்பு\\n• pH நிலை கண்காணிப்பு (அமிலத்தன்மை/காரத்தன்மை)\\n• NPK ஊட்டச்சத்துக்கள் அளவீடு\\n• வெப்பநிலை & கடத்துத்திறன்\\n• உப்புத்தன்மை & கரிம பொருள் உள்ளடக்கம்\\n\\n**📊 AI-இயங்கும் நுண்ணறிவுகள்:**\\n• மண் ஆரோக்கிய மதிப்பெண் (0-100)\\n• உரப் பரிந்துரைகள்\\n• நீர்ப்பாசன திட்டமிடல்\\n• பயிர் பொருத்தம் பகுப்பாய்வு\\n• விளைச்சல் சாத்தியம் மதிப்பீடு\\n\\n**🌱 மேம்பாட்டு பரிந்துரைகள்:**\\n• தேவையான கரிம திருத்தங்கள்\\n• நுண்ணுயிர் தடுப்பூசி ஆலோசனை\\n• கவர் பயிர் பரிந்துரைகள்\\n• மண் பாதுகாப்பு நடைமுறைகள்\\n\\n**📱 மொபைல் டாஷ்போர்டு:**\\n• ஒரே திரையில் அனைத்து சென்சார்களையும் பார்க்கவும்\\n• வரலாற்று தரவு & போக்குகள்\\n• அண்டை பண்ணைகளுடன் ஒப்பீடு\\n• கடன்கள்/மானியங்களுக்கான அறிக்கைகளை ஏற்றுமதி செய்யவும்",
+                    btns: ["AI விவசாயம்", "வானிலை முன்னறிவிப்பு", "முதன்மை மெனு"]
+                },
+                weather: {
+                    msg: "🌦️ **AI வானிலை முன்னறிவிப்பு:**\\n\\n**📡 ஹைப்பர்-லோக்கல் முன்னறிவிப்புகள்:**\\n• 7-நாள் விரிவான வானிலை முன்னறிவிப்பு\\n• மணிநேர வெப்பநிலை & மழைப்பொழிவு\\n• காற்றின் வேகம் & திசை\\n• ஈரப்பதம் & மேகமூட்டம்\\n• UV குறியீடு & சூரிய கதிர்வீச்சு\\n\\n**⚠️ ஆரம்ப எச்சரிக்கை அமைப்பு:**\\n• உறைபனி & குளிர் அலை எச்சரிக்கைகள்\\n• கனமழை எச்சரிக்கைகள்\\n• வறட்சி நிலைமைகள் கண்காணிப்பு\\n• வெப்ப அலை அறிவிப்புகள்\\n• புயல் & சூறாவளி கண்காணிப்பு\\n\\n**🌾 பண்ணை-சிறப்பு ஆலோசனை:**\\n• நடவு செய்ய சிறந்த நாட்கள்\\n• தெளிக்கும் வானிலை சாளரங்கள்\\n• அறுவடை நேர மேம்படுத்தல்\\n• நீர்ப்பாசன திட்டமிடல்\\n• கால்நடை தங்குமிடம் தேவைகள்\\n\\n**📊 காலநிலை பகுப்பாய்வு:**\\n• பருவகால வடிவ பகுப்பாய்வு\\n• நீண்டகால காலநிலை போக்குகள்\\n• மழைப்பொழிவு நிகழ்தகவு\\n• வளரும் டிகிரி நாட்கள் கணக்கீடு",
+                    btns: ["AI விவசாயம்", "நீர்ப்பாசன குறிப்புகள்", "முதன்மை மெனு"]
+                },
+                education: {
+                    msg: "📚 **AI-இயங்கும் கல்வி தளம்:**\\n\\n**🎓 தனிப்பயனாக்கப்பட்ட கற்றல்:**\\n• உங்கள் வேகத்தின் அடிப்படையில் தழுவல் கற்றல் பாதைகள்\\n• 24/7 கிடைக்கும் AI ஆசிரியர்கள்\\n• நிகழ்நேர சந்தேகம் தீர்த்தல்\\n• முன்னேற்ற கண்காணிப்பு & பகுப்பாய்வு\\n• தனிப்பயனாக்கப்பட்ட படிப்பு பரிந்துரைகள்\\n\\n**📖 பாடநெறி வகைகள்:**\\n• டிஜிட்டல் கல்வியறிவு & கணினி திறன்கள்\\n• விவசாய சிறந்த நடைமுறைகள்\\n• நிதி கல்வியறிவு & வங்கியியல்\\n• சுகாதாரம் & சுகாதாரம்\\n• தொழில்முனைவோர் & வணிக திறன்கள்\\n• அரசாங்க திட்டங்கள் விழிப்புணர்வு\\n• மொழி கற்றல் (ஆங்கிலம், பிராந்திய)\\n\\n**🎯 ஸ்மார்ட் அம்சங்கள்:**\\n• உள்ளூர் மொழிகளில் குரல் அடிப்படையிலான கற்றல்\\n• ஊடாடும் வீடியோக்கள் & அனிமேஷன்கள்\\n• கேமிஃபைட் கற்றல் அனுபவம்\\n• உடனடி பின்னூட்டத்துடன் பயிற்சி சோதனைகள்\\n• சக கற்றல் சமூகங்கள்\\n• சான்றிதழ் திட்டங்கள்\\n\\n**👨‍🏫 நேரடி வகுப்புகள்:**\\n• நிபுணர்களால் வழிநடத்தப்படும் வெபினார்கள்\\n• சந்தேகம் தீர்க்கும் அமர்வுகள்\\n• திறன் மேம்பாட்டு பட்டறைகள்\\n• தொழில் ஆலோசனை",
+                    btns: ["கிடைக்கும் பாடநெறிகள்", "திறன் பயிற்சி", "சான்றிதழ்கள்", "முதன்மை மெனு"]
+                },
+                default: {
+                    msg: "நான் உங்களுக்கு உதவ முடியும்:\\n\\n🌾 **AI விவசாயம்:** நோய் கண்டறிதல், மண் பகுப்பாய்வு, வானிலை முன்னறிவிப்பு\\n📚 **கல்வி:** பாடநெறிகள், திறன் பயிற்சி, சான்றிதழ்கள்\\n🏥 **சுகாதாரம்:** தொலைமருத்துவம், சுகாதார கண்காணிப்பு\\n⚡ **ஸ்மார்ட் எனர்ஜி:** சூரிய சக்தி, எனர்ஜி வர்த்தகம்\\n💼 **வேலைகள்:** வேலைவாய்ப்பு வாய்ப்புகள், ரெஸ்யூமே உருவாக்கம்\\n🛒 **சந்தை:** பொருட்களை வாங்க/விற்க\\n🏛️ **அரசாங்கம்:** சான்றிதழ்கள், திட்டங்கள், குறைகள்\\n\\nநீங்கள் என்ன ஆராய விரும்புகிறீர்கள்?",
+                    btns: ["🌾 AI விவசாயம்", "📚 கல்வி", "🏥 சுகாதாரம்", "💡 அனைத்து அம்சங்கள்"]
+                }
+            }
+        }
+    };
+
+    // Chatbot Class
+    class AdvancedMultilingualChatbot {
+        constructor() {
+            this.currentLang = 'en';
+            this.toggleBtn = document.getElementById('chatbotToggleBtn');
+            this.windowEl = document.getElementById('chatbotWindowWrapper');
+            this.closeBtn = document.getElementById('chatbotCloseBtn');
+            this.messagesEl = document.getElementById('chatbotMessagesList');
+            this.inputEl = document.getElementById('chatbotInputField');
+            this.sendBtn = document.getElementById('chatbotSendBtn');
+            this.titleEl = document.getElementById('chatbotTitle');
+            this.subtitleEl = document.getElementById('chatbotSubtitle');
+            this.isOpen = false;
+            this.init();
+        }
+
+        init() {
+            this.toggleBtn.addEventListener('click', () => this.toggle());
+            this.closeBtn.addEventListener('click', () => this.toggle());
+            this.sendBtn.addEventListener('click', () => this.send());
+            this.inputEl.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') this.send();
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    this.switchLanguage(e.target.dataset.lang);
+                });
+            });
+
+            const savedLang = localStorage.getItem('chatbotLang') || 'en';
+            this.switchLanguage(savedLang);
+            setTimeout(() => this.showWelcome(), 500);
+        }
+
+        switchLanguage(lang) {
+            this.currentLang = lang;
+            localStorage.setItem('chatbotLang', lang);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            const t = translations[lang];
+            this.titleEl.textContent = t.title;
+            this.subtitleEl.textContent = t.subtitle;
+            this.inputEl.placeholder = t.placeholder;
+
+            this.messagesEl.innerHTML = '';
+            this.showWelcome();
+        }
+
+        toggle() {
+            this.isOpen = !this.isOpen;
+            if (this.isOpen) {
+                this.windowEl.classList.add('show');
+                this.inputEl.focus();
+            } else {
+                this.windowEl.classList.remove('show');
+            }
+        }
+
+        showWelcome() {
+            const t = translations[this.currentLang];
+            this.addBot(t.welcome, t.quickBtns);
+        }
+
+        addBot(text, btns = null) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chat-message bot-msg';
+            msgDiv.innerHTML = `
+                <div class="message-avatar-icon">🤖</div>
+                <div class="message-text-content">${text.replace(/\n/g, '<br>')}</div>
+            `;
+            this.messagesEl.appendChild(msgDiv);
+
+            if (btns && btns.length > 0) {
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'chat-message bot-msg';
+                actionsDiv.innerHTML = `
+                    <div class="message-avatar-icon" style="opacity: 0;"></div>
+                    <div class="quick-actions-wrapper">
+                        ${btns.map(btn => `<button class="quick-action-button">${btn}</button>`).join('')}
+                    </div>
+                `;
+                this.messagesEl.appendChild(actionsDiv);
+
+                actionsDiv.querySelectorAll('.quick-action-button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        this.handleAction(button.textContent);
+                    });
+                });
+            }
+            this.scroll();
+        }
+
+        addUser(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chat-message user-msg';
+            msgDiv.innerHTML = `
+                <div class="message-avatar-icon">👤</div>
+                <div class="message-text-content">${text}</div>
+            `;
+            this.messagesEl.appendChild(msgDiv);
+            this.scroll();
+        }
+
+        send() {
+            const msg = this.inputEl.value.trim();
+            if (!msg) return;
+
+            this.addUser(msg);
+            this.inputEl.value = '';
+            setTimeout(() => this.process(msg), 500);
+        }
+
+        handleAction(action) {
+            this.addUser(action);
+            setTimeout(() => this.process(action), 500);
+        }
+
+        process(msg) {
+            const lower = msg.toLowerCase();
+            const t = translations[this.currentLang].responses;
+            let resp = t.default;
+
+            // Extensive keyword matching
+            if (lower.includes('navigate') || lower.includes('menu') || lower.includes('नेविगेट') || lower.includes('నావిగేట్') || lower.includes('வழிகாட்')) {
+                resp = t.navigate;
+            } else if (lower.includes('ai farm') || lower.includes('smart farm') || lower.includes('AI खेती') || lower.includes('AI వ్యవసాయ') || lower.includes('AI விவசாய')) {
+                resp = t.aifarming;
+            } else if (lower.includes('crop disease') || lower.includes('disease detect') || lower.includes('फसल रोग') || lower.includes('పంట వ్యాధి') || lower.includes('பயிர் நோய்')) {
+                resp = t.cropdisease;
+            } else if (lower.includes('soil') || lower.includes('मिट्टी') || lower.includes('నేల') || lower.includes('மண்')) {
+                resp = t.soilanalysis;
+            } else if (lower.includes('weather') || lower.includes('मौसम') || lower.includes('వాతావరణ') || lower.includes('வானிலை')) {
+                resp = t.weather;
+            } else if (lower.includes('educat') || lower.includes('learn') || lower.includes('शिक्षा') || lower.includes('విద్య') || lower.includes('கல்வி')) {
+                resp = t.education;
+            } else if (lower.includes('course') || lower.includes('कोर्स') || lower.includes('కోర్స') || lower.includes('பாடநெறி')) {
+                resp = t.courses;
+            } else if (lower.includes('skill') || lower.includes('training') || lower.includes('कौशल') || lower.includes('నైపుణ్య') || lower.includes('திறன்')) {
+                resp = t.skilltraining;
+            } else if (lower.includes('health') || lower.includes('medical') || lower.includes('स्वास्थ्य') || lower.includes('ఆరోగ్య') || lower.includes('சுகாதார')) {
+                resp = t.healthcare;
+            } else if (lower.includes('energy') || lower.includes('solar') || lower.includes('ऊर्जा') || lower.includes('ఎనర్జీ') || lower.includes('எனர்ஜி')) {
+                resp = t.energy;
+            } else if (lower.includes('job') || lower.includes('employ') || lower.includes('नौकरी') || lower.includes('ఉద్యోగ') || lower.includes('வேலை')) {
+                resp = t.jobs;
+            } else if (lower.includes('market') || lower.includes('shop') || lower.includes('बाजार') || lower.includes('మార్కెట్') || lower.includes('சந்தை')) {
+                resp = t.marketplace;
+            } else if (lower.includes('government') || lower.includes('सरकार') || lower.includes('ప్రభుత్వ') || lower.includes('அரசாங்க')) {
+                resp = t.government;
+            } else if (lower.includes('waste') || lower.includes('कचरा') || lower.includes('వ్యర్థ') || lower.includes('கழிவு')) {
+                resp = t.waste;
+            } else if (lower.includes('panchayat') || lower.includes('पंचायत') || lower.includes('పంచాయతీ') || lower.includes('பஞ்சாயத்து')) {
+                resp = t.panchayat;
+            } else if (lower.includes('leaderboard') || lower.includes('लीडरबोर्ड') || lower.includes('లీడర్‌బోర్డ్') || lower.includes('லீடர்போர்டு')) {
+                resp = t.leaderboard;
+            } else if (lower.includes('contact') || lower.includes('संपर्क') || lower.includes('సంప్రదింపు') || lower.includes('தொடர்பு')) {
+                resp = t.contact;
+            } else if (lower.includes('about') || lower.includes('बारे') || lower.includes('గురించి') || lower.includes('பற்றி')) {
+                resp = t.about;
+            } else if (lower.includes('main menu') || lower.includes('back') || lower.includes('मुख्य') || lower.includes('ప్రధాన') || lower.includes('முதன்மை')) {
+                resp = {
+                    msg: translations[this.currentLang].welcome,
+                    btns: translations[this.currentLang].quickBtns
+                };
+            }
+
+            this.addBot(resp.msg, resp.btns || null);
+        }
+
+        scroll() {
+            this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            new AdvancedMultilingualChatbot();
+        });
+    } else {
+        new AdvancedMultilingualChatbot();
+    }
+})();
+
+let animationFrameId = null;
+
+gestureBtn.addEventListener('click', () => {
+    if (!hasSeenGuide) {
+        gestureGuide.classList.add('active');
+        localStorage.setItem('hasSeenGestureGuide', 'true');
+        return;
+    }
+    toggleGestureControl();
+});
+
+function closeGestureGuide() {
+    gestureGuide.classList.remove('active');
+    hasSeenGuide = true;
+    toggleGestureControl();
+}
+
+function toggleGestureControl() {
+    if (isGestureActive) {
+        stopGestureRecognition();
+    } else {
+        startGestureRecognition();
+    }
+}
+
+async function startGestureRecognition() {
+    if (typeof Hands === 'undefined' || typeof Camera === 'undefined') {
+        showFallbackMessage('Gesture recognition library not loaded. Please refresh the page and ensure you have an internet connection.');
+        return;
+    }
+
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+            video: { 
+                width: { ideal: 640 },
+                height: { ideal: 480 },
+                facingMode: 'user'
+            } 
+        });
+        
+        gestureVideo.srcObject = stream;
+        
+    
+
+        cameraWindow.classList.add('active');
+        gestureBtn.classList.add('active');
+        isGestureActive = true;
+        saveUserPreferences();
+        featureUsage.gesture++;
+
+        hands = new Hands({
+            locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+        });
+
+        hands.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 1,
+            minDetectionConfidence: 0.7,
+            minTrackingConfidence: 0.7
+        });
+
+        hands.onResults(onGestureResults);
+
+        camera = new Camera(gestureVideo, {
+            onFrame: async () => {
+                if (hands && gestureVideo.readyState === 4) {
+                    await hands.send({ image: gestureVideo });
+                }
+            },
+            width: 640,
+            height: 480
+        });
+
+        await camera.start();
+
+    } catch (error) {
+        console.error('Gesture recognition error:', error);
+        showFallbackMessage('Camera access denied or unavailable. Please check browser permissions.');
+        stopGestureRecognition();
+    }
+}
+
+function stopGestureRecognition() {
+    cameraWindow.classList.remove('active');
+    gestureBtn.classList.remove('active');
+    isGestureActive = false;
+    saveUserPreferences();
+
+    if (camera) {
+        camera.stop();
+        camera = null;
+    }
+
+    if (gestureVideo.srcObject) {
+        gestureVideo.srcObject.getTracks().forEach(track => track.stop());
+        gestureVideo.srcObject = null;
+    }
+
+    if (hands) {
+        hands.close();
+        hands = null;
+    }
+
+    if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+    }
+
+    const canvasCtx = gestureCanvas.getContext('2d');
+    canvasCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
+}
+
+function onGestureResults(results) {
+    const canvasCtx = gestureCanvas.getContext('2d');
+    gestureCanvas.width = gestureVideo.videoWidth;
+    gestureCanvas.height = gestureVideo.videoHeight;
+
+    canvasCtx.save();
+    canvasCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
+
+    if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+        const landmarks = results.multiHandLandmarks[0];
+        
+        drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {color: '#00FF00', lineWidth: 2});
+        drawLandmarks(canvasCtx, landmarks, {color: '#FF0000', lineWidth: 1});
+
+        if (!gestureDebounce) {
+            const gesture = detectGesture(landmarks);
+            if (gesture) {
+                executeGesture(gesture);
+                gestureDebounce = true;
+                setTimeout(() => { gestureDebounce = false; }, 1500);
+            }
+        }
+    }
+
+    canvasCtx.restore();
+}
+
+function detectGesture(landmarks) {
+    const fingersUp = countFingersUp(landmarks);
+    
+    if (fingersUp === 1) return 'one-finger';
+    else if (fingersUp === 2) return 'two-fingers';
+    else if (fingersUp === 3) return 'three-fingers';
+    else if (fingersUp === 5) return 'open-hand';
+    else if (fingersUp === 0) return 'closed-fist';
+    
+    return null;
+}
+
+function countFingersUp(landmarks) {
+    let count = 0;
+    
+    const handedness = landmarks[0].x < landmarks[17].x ? 'right' : 'left';
+    
+    if (handedness === 'right') {
+        if (landmarks[4].x < landmarks[3].x) count++;
+    } else {
+        if (landmarks[4].x > landmarks[3].x) count++;
+    }
+    
+    if (landmarks[8].y < landmarks[6].y) count++;
+    if (landmarks[12].y < landmarks[10].y) count++;
+    if (landmarks[16].y < landmarks[14].y) count++;
+    if (landmarks[20].y < landmarks[18].y) count++;
+    
+    return count;
+}
+
+function executeGesture(gesture) {
+    console.log('Gesture detected:', gesture);
+    
+    switch(gesture) {
+        case 'one-finger':
+            document.getElementById('home').scrollIntoView({behavior: 'smooth'});
+            speak('Home');
+            break;
+        case 'two-fingers':
+            document.getElementById('modules').scrollIntoView({behavior: 'smooth'});
+            speak('Modules');
+            break;
+        case 'three-fingers':
+            document.getElementById('news').scrollIntoView({behavior: 'smooth'});
+            speak('News');
+            break;
+        case 'open-hand':
+            window.scrollBy({top: 500, behavior: 'smooth'});
+            break;
+        case 'closed-fist':
+            window.scrollBy({top: -500, behavior: 'smooth'});
+            break;
+    }
+}
+
+</script>
+
+
+</body>
+</html>

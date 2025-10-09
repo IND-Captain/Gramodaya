@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - Complete system control and management for Smart Village Ecosystem">
+    <meta name="theme-color" content="#2ecc71">
+    <title>Admin Dashboard - Smart Village Ecosystem</title>
+    
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" as="script">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --admin-color: #9b59b6;
+            --warning-color: #f39c12;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(155, 89, 182, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--admin-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--admin-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--admin-color);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .user-badge {
+            background: rgba(155, 89, 182, 0.2);
+            color: var(--admin-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--admin-color);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            padding: 3rem 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--admin-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-header p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(155, 89, 182, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--admin-color);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--admin-color);
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .stat-trend {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            color: var(--primary-color);
+        }
+
+        .trend-down {
+            color: var(--accent-color);
+        }
+
+        .control-section {
+            margin-top: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--admin-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .control-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .control-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--admin-color);
+        }
+
+        .control-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-card h3 {
+            color: var(--admin-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .control-card p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .control-btn {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, var(--admin-color), #8e44ad);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .system-status {
+            margin-top: 4rem;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .status-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--admin-color);
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .status-title {
+            color: var(--admin-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online {
+            background: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .status-warning {
+            background: var(--warning-color);
+            box-shadow: 0 0 10px var(--warning-color);
+        }
+
+        .status-offline {
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .status-details {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .status-details p {
+            margin: 0.3rem 0;
+        }
+
+        .recent-activity {
+            margin-top: 4rem;
+        }
+
+        .activity-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            border-color: var(--admin-color);
+            transform: translateX(5px);
+        }
+
+        .activity-icon {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(155, 89, 182, 0.2);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            color: var(--admin-color);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .activity-desc {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        .activity-time {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .user-management {
+            margin-top: 4rem;
+        }
+
+        .search-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--admin-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .filter-select {
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+
+        .user-table {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .user-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .user-table th {
+            background: rgba(155, 89, 182, 0.2);
+            color: var(--admin-color);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .user-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-text);
+        }
+
+        .user-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .user-table tr:hover {
+            background: rgba(155, 89, 182, 0.05);
+        }
+
+        .role-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .role-admin {
+            background: rgba(155, 89, 182, 0.2);
+            color: var(--admin-color);
+        }
+
+        .role-panchayat {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--secondary-color);
+        }
+
+        .role-user {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--primary-color);
+        }
+
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 0 0.2rem;
+        }
+
+        .btn-edit {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-delete {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .quick-actions {
+            margin-top: 4rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .quick-action-btn {
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--admin-color), #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-bg);
+            border: 1px solid rgba(155, 89, 182, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            color: var(--admin-color);
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray-text);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray-text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--admin-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group select option {
+            background: #1a202c;
+            color: var(--light-text);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--admin-color), #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--light-text);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            animation: slideInRight 0.5s ease-out;
+            display: none;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        .notification.success {
+            border-color: var(--primary-color);
+        }
+
+        .notification.error {
+            border-color: var(--accent-color);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .charts-section {
+            margin-top: 4rem;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 400px;
+        }
+
+        .chart-title {
+            color: var(--admin-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+        .export-btn {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 1rem;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .pagination button {
+            padding: 0.5rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(155, 89, 182, 0.2);
+            color: var(--light-text);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pagination button:hover {
+            background: var(--admin-color);
+            transform: translateY(-2px);
+        }
+
+        .pagination button.active {
+            background: var(--admin-color);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--dark-bg);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                padding: 2rem 0;
+                border-top: 1px solid rgba(155, 89, 182, 0.2);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+
+            .user-info {
+                margin-left: 0;
+                margin-top: 1rem;
+                flex-direction: column;
+            }
+
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .user-table {
+                overflow-x: auto;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+    
+    <header>
+        <nav>
+            <div class="logo" onclick="location.href='index.html'">Smart Village Admin</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="energy.html">Energy</a></li>
+                <li><a href="government.html">Government</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="user-info">
+                    <span class="user-badge">
+                        <span>🔐</span>
+                        <span id="userBadge">Admin</span>
+                    </span>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </ul>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="dashboard-header">
+            <h1>🔐 Admin Dashboard</h1>
+            <p>Complete system control and management center</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="totalUsers">2,847</div>
+                <div class="stat-label">Total Users</div>
+                <div class="stat-trend trend-up">↑ 12% this month</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏘️</div>
+                <div class="stat-value" id="activeVillages">24</div>
+                <div class="stat-label">Active Villages</div>
+                <div class="stat-trend trend-up">↑ 3 new villages</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-value" id="systemUptime">98.5%</div>
+                <div class="stat-label">System Uptime</div>
+                <div class="stat-trend trend-up">↑ Excellent</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="activeSessions">1,234</div>
+                <div class="stat-label">Active Sessions</div>
+                <div class="stat-trend trend-down">↓ 5% vs yesterday</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value" id="revenue">₹42.5L</div>
+                <div class="stat-label">Revenue This Month</div>
+                <div class="stat-trend trend-up">↑ 18% growth</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="satisfaction">94.2%</div>
+                <div class="stat-label">User Satisfaction</div>
+                <div class="stat-trend trend-up">↑ 2.3% improvement</div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <h2 class="section-title">📊 Analytics Dashboard</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">User Growth Trend</h3>
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Village Performance</h3>
+                    <canvas id="villagePerformanceChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">System Resources</h3>
+                    <canvas id="systemResourcesChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Revenue Distribution</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <h2 class="section-title">🎛️ System Controls</h2>
+            <div class="control-grid">
+                <div class="control-card" onclick="openUserManagement()">
+                    <div class="control-icon">👤</div>
+                    <h3>User Management</h3>
+                    <p>Add, edit, delete users, manage roles and permissions across the platform</p>
+                    <button class="control-btn">Manage Users</button>
+                </div>
+
+                <div class="control-card" onclick="openVillageManagement()">
+                    <div class="control-icon">🏘️</div>
+                    <h3>Village Management</h3>
+                    <p>Configure village settings, add new villages, manage village administrators</p>
+                    <button class="control-btn">Manage Villages</button>
+                </div>
+
+                <div class="control-card" onclick="openContentManagement()">
+                    <div class="control-icon">📝</div>
+                    <h3>Content Management</h3>
+                    <p>Update website content, manage news, announcements, and notifications</p>
+                    <button class="control-btn">Manage Content</button>
+                </div>
+
+                <div class="control-card" onclick="openModuleConfig()">
+                    <div class="control-icon">🔌</div>
+                    <h3>Module Configuration</h3>
+                    <p>Enable/disable modules, configure settings for Agriculture, Energy, etc.</p>
+                    <button class="control-btn">Configure Modules</button>
+                </div>
+
+                <div class="control-card" onclick="openDatabaseManagement()">
+                    <div class="control-icon">💾</div>
+                    <h3>Database Management</h3>
+                    <p>Backup database, restore data, optimize performance and storage</p>
+                    <button class="control-btn">Manage Database</button>
+                </div>
+
+                <div class="control-card" onclick="openAnalytics()">
+                    <div class="control-icon">📊</div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Generate detailed reports, view analytics, export data for analysis</p>
+                    <button class="control-btn">View Analytics</button>
+                </div>
+
+                <div class="control-card" onclick="openSecuritySettings()">
+                    <div class="control-icon">🔒</div>
+                    <h3>Security Settings</h3>
+                    <p>Manage authentication, permissions, firewall rules, and security logs</p>
+                    <button class="control-btn">Security Center</button>
+                </div>
+
+                <div class="control-card" onclick="openNotificationCenter()">
+                    <div class="control-icon">🔔</div>
+                    <h3>Notification Center</h3>
+                    <p>Send notifications, manage alerts, configure notification preferences</p>
+                    <button class="control-btn">Send Notifications</button>
+                </div>
+
+                <div class="control-card" onclick="openSystemSettings()">
+                    <div class="control-icon">⚙️</div>
+                    <h3>System Settings</h3>
+                    <p>Configure global settings, update system parameters, manage integrations</p>
+                    <button class="control-btn">System Config</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <h2 class="section-title">📡 System Status</h2>
+            <div class="status-grid">
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-title">Web Server</span>
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                    <div class="status-details">
+                        <p><strong>Status:</strong> Online</p>
+                        <p><strong>Uptime:</strong> <span id="webUptime">45 days</span></p>
+                        <p><strong>Load:</strong> <span id="webLoad">32% CPU, 58% RAM</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-title">Database Server</span>
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                    <div class="status-details">
+                        <p><strong>Status:</strong> Online</p>
+                        <p><strong>Uptime:</strong> <span id="dbUptime">45 days</span></p>
+                        <p><strong>Size:</strong> <span id="dbSize">2.4 GB</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-title">IoT Gateway</span>
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                    <div class="status-details">
+                        <p><strong>Status:</strong> Online</p>
+                        <p><strong>Devices:</strong> <span id="iotDevices">342 connected</span></p>
+                        <p><strong>Latency:</strong> <span id="iotLatency">45ms avg</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-title">Email Service</span>
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                    <div class="status-details">
+                        <p><strong>Status:</strong> Online</p>
+                        <p><strong>Queue:</strong> <span id="emailQueue">12 pending</span></p>
+                        <p><strong>Sent Today:</strong> <span id="emailSent">1,247 emails</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-title">Backup Service</span>
+                        <span class="status-indicator status-warning"></span>
+                    </div>
+                    <div class="status-details">
+                        <p><strong>Status:</strong> Running</p>
+                        <p><strong>Last Backup:</strong> <span id="lastBackup">2 hours ago</span></p>
+                        <p><strong>Next:</strong> <span id="nextBackup">In 22 hours</span></p>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-title">API Services</span>
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                    <div class="status-details">
+                        <p><strong>Status:</strong> Online</p>
+                        <p><strong>Requests:</strong> <span id="apiRequests">45.2K today</span></p>
+                        <p><strong>Errors:</strong> <span id="apiErrors">0.02%</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2 class="section-title">📋 Recent Activity</h2>
+            <div class="activity-list" id="activityList">
+            </div>
+        </div>
+
+        <div class="user-management">
+            <h2 class="section-title">👥 User Management</h2>
+            <div class="search-bar">
+                <input type="text" class="search-input" id="userSearch" placeholder="Search users by name, email, or village...">
+                <select class="filter-select" id="roleFilter">
+                    <option value="">All Roles</option>
+                    <option value="admin">Admin</option>
+                    <option value="panchayat">Panchayat</option>
+                    <option value="user">User</option>
+                </select>
+                <select class="filter-select" id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+                <button class="export-btn" onclick="exportUsers()">Export CSV</button>
+            </div>
+            <div class="user-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Village</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination">
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h2 class="section-title">⚡ Quick Actions</h2>
+            <div class="action-buttons">
+                <button class="quick-action-btn" onclick="openAddUserModal()">
+                    <span>➕</span>
+                    <span>Add New User</span>
+                </button>
+                <button class="quick-action-btn" onclick="openAddVillageModal()">
+                    <span>🏘️</span>
+                    <span>Add New Village</span>
+                </button>
+                <button class="quick-action-btn" onclick="sendAnnouncement()">
+                    <span>📢</span>
+                    <span>Send Announcement</span>
+                </button>
+                <button class="quick-action-btn" onclick="backupDatabase()">
+                    <span>💾</span>
+                    <span>Backup Database</span>
+                </button>
+                <button class="quick-action-btn" onclick="generateReport()">
+                    <span>📊</span>
+                    <span>Generate Report</span>
+                </button>
+                <button class="quick-action-btn" onclick="restartServices()">
+                    <span>🔄</span>
+                    <span>Restart Services</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <span class="close-modal" onclick="closeModal('addUserModal')">&times;</span>
+            </div>
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <select id="userRole" required>
+                        <option value="">Select role</option>
+                        <option value="user">User</option>
+                        <option value="panchayat">Panchayat</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="userVillage">Village</label>
+                    <input type="text" id="userVillage" placeholder="Enter village name" required>
+                </div>
+                <button type="submit" class="submit-btn">Add User</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="addVillageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Village</h3>
+                <span class="close-modal" onclick="closeModal('addVillageModal')">&times;</span>
+            </div>
+            <form id="addVillageForm">
+                <div class="form-group">
+                    <label for="villageName">Village Name</label>
+                    <input type="text" id="villageName" placeholder="Enter village name" required>
+                </div>
+                <div class="form-group">
+                    <label for="villageDistrict">District</label>
+                    <input type="text" id="villageDistrict" placeholder="Enter district" required>
+                </div>
+                <div class="form-group">
+                    <label for="villageState">State</label>
+                    <input type="text" id="villageState" placeholder="Enter state" required>
+                </div>
+                <div class="form-group">
+                    <label for="villagePopulation">Population</label>
+                    <input type="number" id="villagePopulation" placeholder="Enter population" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Village</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userBadge = document.getElementById('userBadge');
+
+        let users = [
+            { id: 'USR001', name: 'Ramesh Kumar', email: 'ramesh@village.com', role: 'user', village: 'Anantapur', status: 'Active' },
+            { id: 'PAN001', name: 'Suresh Patel', email: 'suresh@panchayat.gov.in', role: 'panchayat', village: 'Anantapur', status: 'Active' },
+            { id: 'ADM001', name: 'Admin User', email: 'admin@smartvillage.gov.in', role: 'admin', village: 'All Villages', status: 'Active' },
+            { id: 'USR002', name: 'Lakshmi Devi', email: 'lakshmi@village.com', role: 'user', village: 'Kadapa', status: 'Active' },
+            { id: 'USR003', name: 'Venkat Reddy', email: 'venkat@village.com', role: 'user', village: 'Anantapur', status: 'Inactive' },
+            { id: 'USR004', name: 'Priya Sharma', email: 'priya@village.com', role: 'user', village: 'Kadapa', status: 'Active' },
+            { id: 'PAN002', name: 'Mahesh Babu', email: 'mahesh@panchayat.gov.in', role: 'panchayat', village: 'Kadapa', status: 'Active' },
+            { id: 'USR005', name: 'Anjali Reddy', email: 'anjali@village.com', role: 'user', village: 'Anantapur', status: 'Active' }
+        ];
+
+        const activities = [
+            { icon: '👤', title: 'New User Registration', desc: 'Ramesh Kumar registered as a new user in Village Anantapur', time: '5 minutes ago' },
+            { icon: '⚡', title: 'System Update', desc: 'Energy monitoring module updated to version 2.4.1', time: '1 hour ago' },
+            { icon: '🏘️', title: 'New Village Added', desc: 'Village "Kadapa" has been added to the Smart Village ecosystem', time: '3 hours ago' },
+            { icon: '🔒', title: 'Security Alert', desc: 'Multiple failed login attempts detected from IP 192.168.1.45', time: '5 hours ago' },
+            { icon: '💾', title: 'Database Backup', desc: 'Automated database backup completed successfully (2.4 GB)', time: '8 hours ago' }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let filteredUsers = [...users];
+
+        function checkAuthStatus() {
+            const userStr = localStorage.getItem('smartVillageUser');
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const user = JSON.parse(userStr);
+                if (user.role !== 'admin') {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                userBadge.textContent = user.username.charAt(0).toUpperCase() + user.username.slice(1);
+            } catch (e) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function loadUsers() {
+            const storedUsers = localStorage.getItem('smartVillageUsers');
+            if (storedUsers) {
+                users = JSON.parse(storedUsers);
+            } else {
+                localStorage.setItem('smartVillageUsers', JSON.stringify(users));
+            }
+            filteredUsers = [...users];
+            displayUsers();
+        }
+
+        function displayUsers() {
+            const tableBody = document.getElementById('userTableBody');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedUsers = filteredUsers.slice(startIndex, endIndex);
+
+            tableBody.innerHTML = '';
+            paginatedUsers.forEach((user, index) => {
+                const actualIndex = users.indexOf(user);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td><span class="role-badge role-${user.role}">${user.role.charAt(0).toUpperCase() + user.role.slice(1)}</span></td>
+                    <td>${user.village}</td>
+                    <td>${user.status}</td>
+                    <td>
+                        <button class="action-btn btn-edit" onclick="editUser(${actualIndex})">Edit</button>
+                        <button class="action-btn btn-delete" onclick="deleteUser(${actualIndex})">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredUsers.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            const prevBtn = document.createElement('button');
+            prevBtn.textContent = 'Previous';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayUsers();
+                }
+            };
+            pagination.appendChild(prevBtn);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.textContent = i;
+                pageBtn.className = i === currentPage ? 'active' : '';
+                pageBtn.onclick = () => {
+                    currentPage = i;
+                    displayUsers();
+                };
+                pagination.appendChild(pageBtn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.textContent = 'Next';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayUsers();
+                }
+            };
+            pagination.appendChild(nextBtn);
+        }
+
+        function filterUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const roleFilter = document.getElementById('roleFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            filteredUsers = users.filter(user => {
+                const matchesSearch = user.name.toLowerCase().includes(searchTerm) ||
+                                     user.email.toLowerCase().includes(searchTerm) ||
+                                     user.village.toLowerCase().includes(searchTerm);
+                const matchesRole = !roleFilter || user.role === roleFilter;
+                const matchesStatus = !statusFilter || user.status === statusFilter;
+                
+                return matchesSearch && matchesRole && matchesStatus;
+            });
+
+            currentPage = 1;
+            displayUsers();
+        }
+
+        function exportUsers() {
+            let csv = 'ID,Name,Email,Role,Village,Status\n';
+            filteredUsers.forEach(user => {
+                csv += `${user.id},${user.name},${user.email},${user.role},${user.village},${user.status}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'users_export.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+
+            showNotification('Users exported successfully!', 'success');
+        }
+
+        function loadActivities() {
+            const activityList = document.getElementById('activityList');
+            activityList.innerHTML = '';
+            
+            activities.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                activityItem.innerHTML = `
+                    <div class="activity-icon">${activity.icon}</div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-desc">${activity.desc}</div>
+                    </div>
+                    <div class="activity-time">${activity.time}</div>
+                `;
+                activityList.appendChild(activityItem);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('totalUsers').textContent = users.length + 2842;
+        }
+
+        function openAddUserModal() {
+            document.getElementById('addUserModal').classList.add('show');
+        }
+
+        function openAddVillageModal() {
+            document.getElementById('addVillageModal').classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function editUser(index) {
+            const user = users[index];
+            
+            const newName = prompt('Enter new name:', user.name);
+            if (newName && newName.trim()) {
+                users[index].name = newName.trim();
+                localStorage.setItem('smartVillageUsers', JSON.stringify(users));
+                loadUsers();
+                updateStats();
+                showNotification('User updated successfully!', 'success');
+            }
+        }
+
+        function deleteUser(index) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                users.splice(index, 1);
+                localStorage.setItem('smartVillageUsers', JSON.stringify(users));
+                loadUsers();
+                updateStats();
+                showNotification('User deleted successfully!', 'success');
+            }
+        }
+
+        function openUserManagement() {
+            document.querySelector('.user-management').scrollIntoView({ behavior: 'smooth' });
+            showNotification('User Management opened', 'success');
+        }
+
+        function openVillageManagement() {
+            showNotification('Village Management feature activated', 'success');
+        }
+
+        function openContentManagement() {
+            showNotification('Content Management feature activated', 'success');
+        }
+
+        function openModuleConfig() {
+            showNotification('Module Configuration feature activated', 'success');
+        }
+
+        function openDatabaseManagement() {
+            showNotification('Database Management feature activated', 'success');
+        }
+
+        function openAnalytics() {
+            document.querySelector('.charts-section').scrollIntoView({ behavior: 'smooth' });
+            showNotification('Analytics Dashboard opened', 'success');
+        }
+
+        function openSecuritySettings() {
+            showNotification('Security Settings feature activated', 'success');
+        }
+
+        function openNotificationCenter() {
+            showNotification('Notification Center feature activated', 'success');
+        }
+
+        function openSystemSettings() {
+            showNotification('System Settings feature activated', 'success');
+        }
+
+        function sendAnnouncement() {
+            const message = prompt('Enter announcement message:');
+            if (message && message.trim()) {
+                activities.unshift({
+                    icon: '📢',
+                    title: 'System Announcement',
+                    desc: message.trim(),
+                    time: 'Just now'
+                });
+                loadActivities();
+                showNotification('Announcement sent to all users!', 'success');
+            }
+        }
+
+        function backupDatabase() {
+            showNotification('Database backup initiated...', 'success');
+            setTimeout(() => {
+                activities.unshift({
+                    icon: '💾',
+                    title: 'Database Backup',
+                    desc: 'Manual database backup completed successfully',
+                    time: 'Just now'
+                });
+                loadActivities();
+                showNotification('Database backup completed successfully!', 'success');
+            }, 2000);
+        }
+
+        function generateReport() {
+            showNotification('Generating comprehensive report...', 'success');
+            setTimeout(() => {
+                const reportData = {
+                    totalUsers: users.length,
+                    activeVillages: document.getElementById('activeVillages').textContent,
+                    systemUptime: document.getElementById('systemUptime').textContent,
+                    revenue: document.getElementById('revenue').textContent,
+                    generatedAt: new Date().toLocaleString()
+                };
+
+                const reportContent = `
+Smart Village Admin Report
+Generated: ${reportData.generatedAt}
+
+Total Users: ${reportData.totalUsers}
+Active Villages: ${reportData.activeVillages}
+System Uptime: ${reportData.systemUptime}
+Revenue: ${reportData.revenue}
+
+User Breakdown:
+- Admin: ${users.filter(u => u.role === 'admin').length}
+- Panchayat: ${users.filter(u => u.role === 'panchayat').length}
+- Users: ${users.filter(u => u.role === 'user').length}
+                `;
+
+                const blob = new Blob([reportContent], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'admin_report.txt';
+                a.click();
+                window.URL.revokeObjectURL(url);
+
+                showNotification('Report generated and downloaded!', 'success');
+            }, 1500);
+        }
+
+        function restartServices() {
+            if (confirm('Are you sure you want to restart all services? This may cause brief downtime.')) {
+                showNotification('Restarting all services...', 'success');
+                
+                const statusIndicators = document.querySelectorAll('.status-indicator');
+                statusIndicators.forEach(indicator => {
+                    indicator.classList.remove('status-online', 'status-warning');
+                    indicator.classList.add('status-offline');
+                });
+
+                setTimeout(() => {
+                    statusIndicators.forEach(indicator => {
+                        indicator.classList.remove('status-offline');
+                        indicator.classList.add('status-online');
+                    });
+                    
+                    activities.unshift({
+                        icon: '🔄',
+                        title: 'System Restart',
+                        desc: 'All services restarted successfully',
+                        time: 'Just now'
+                    });
+                    loadActivities();
+                    showNotification('All services restarted successfully!', 'success');
+                }, 3000);
+            }
+        }
+
+        function initCharts() {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#94a3b8'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    y: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                }
+            };
+
+            const userGrowthCtx = document.getElementById('userGrowthChart');
+            if (userGrowthCtx) {
+                new Chart(userGrowthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Users',
+                            data: [1200, 1450, 1680, 1920, 2240, 2847],
+                            borderColor: '#9b59b6',
+                            backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: chartOptions
+                });
+            }
+
+            const villagePerformanceCtx = document.getElementById('villagePerformanceChart');
+            if (villagePerformanceCtx) {
+                new Chart(villagePerformanceCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Anantapur', 'Kadapa', 'Vijayawada', 'Guntur', 'Nellore'],
+                        datasets: [{
+                            label: 'Performance Score',
+                            data: [92, 88, 95, 87, 91],
+                            backgroundColor: [
+                                'rgba(46, 204, 113, 0.7)',
+                                'rgba(52, 152, 219, 0.7)',
+                                'rgba(155, 89, 182, 0.7)',
+                                'rgba(241, 196, 15, 0.7)',
+                                'rgba(230, 126, 34, 0.7)'
+                            ],
+                            borderColor: [
+                                '#2ecc71',
+                                '#3498db',
+                                '#9b59b6',
+                                '#f1c40f',
+                                '#e67e22'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        ...chartOptions,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+
+            const systemResourcesCtx = document.getElementById('systemResourcesChart');
+            if (systemResourcesCtx) {
+                new Chart(systemResourcesCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['CPU Usage', 'Memory', 'Storage', 'Network'],
+                        datasets: [{
+                            data: [32, 58, 45, 28],
+                            backgroundColor: [
+                                'rgba(231, 76, 60, 0.8)',
+                                'rgba(52, 152, 219, 0.8)',
+                                'rgba(46, 204, 113, 0.8)',
+                                'rgba(241, 196, 15, 0.8)'
+                            ],
+                            borderColor: [
+                                '#e74c3c',
+                                '#3498db',
+                                '#2ecc71',
+                                '#f1c40f'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#94a3b8',
+                                    padding: 15
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            const revenueCtx = document.getElementById('revenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'polarArea',
+                    data: {
+                        labels: ['Agriculture', 'Energy', 'Services', 'Marketplace', 'Other'],
+                        datasets: [{
+                            data: [35, 25, 20, 15, 5],
+                            backgroundColor: [
+                                'rgba(46, 204, 113, 0.6)',
+                                'rgba(52, 152, 219, 0.6)',
+                                'rgba(155, 89, 182, 0.6)',
+                                'rgba(241, 196, 15, 0.6)',
+                                'rgba(231, 76, 60, 0.6)'
+                            ],
+                            borderColor: [
+                                '#2ecc71',
+                                '#3498db',
+                                '#9b59b6',
+                                '#f1c40f',
+                                '#e74c3c'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#94a3b8',
+                                    padding: 10
+                                }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                ticks: { color: '#94a3b8', backdropColor: 'transparent' },
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        document.getElementById('addUserForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newUser = {
+                id: 'USR' + String(users.length + 1).padStart(3, '0'),
+                name: document.getElementById('userName').value,
+                email: document.getElementById('userEmail').value,
+                role: document.getElementById('userRole').value,
+                village: document.getElementById('userVillage').value,
+                status: 'Active'
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('smartVillageUsers', JSON.stringify(users));
+            
+            activities.unshift({
+                icon: '👤',
+                title: 'New User Added',
+                desc: `${newUser.name} added as ${newUser.role} in ${newUser.village}`,
+                time: 'Just now'
+            });
+            
+            loadUsers();
+            loadActivities();
+            updateStats();
+            closeModal('addUserModal');
+            showNotification('User added successfully!', 'success');
+            
+            document.getElementById('addUserForm').reset();
+        });
+
+        document.getElementById('addVillageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const villageName = document.getElementById('villageName').value;
+            const villageDistrict = document.getElementById('villageDistrict').value;
+            const villageState = document.getElementById('villageState').value;
+            const villagePopulation = document.getElementById('villagePopulation').value;
+            
+            const villages = localStorage.getItem('smartVillageVillages');
+            const villageList = villages ? JSON.parse(villages) : [];
+            
+            villageList.push({
+                name: villageName,
+                district: villageDistrict,
+                state: villageState,
+                population: villagePopulation,
+                status: 'Active'
+            });
+            
+            localStorage.setItem('smartVillageVillages', JSON.stringify(villageList));
+            
+            const currentVillages = parseInt(document.getElementById('activeVillages').textContent);
+            document.getElementById('activeVillages').textContent = currentVillages + 1;
+            
+            activities.unshift({
+                icon: '🏘️',
+                title: 'New Village Added',
+                desc: `${villageName} added to the Smart Village ecosystem`,
+                time: 'Just now'
+            });
+            
+            loadActivities();
+            closeModal('addVillageModal');
+            showNotification('Village added successfully!', 'success');
+            
+            document.getElementById('addVillageForm').reset();
+        });
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('smartVillageUser');
+            window.location.href = 'login.html';
+        });
+
+        document.getElementById('userSearch').addEventListener('input', filterUsers);
+        document.getElementById('roleFilter').addEventListener('change', filterUsers);
+        document.getElementById('statusFilter').addEventListener('change', filterUsers);
+
+        window.onclick = (event) => {
+            const addUserModal = document.getElementById('addUserModal');
+            const addVillageModal = document.getElementById('addVillageModal');
+            if (event.target === addUserModal) {
+                closeModal('addUserModal');
+            }
+            if (event.target === addVillageModal) {
+                closeModal('addVillageModal');
+            }
+        };
+        function simulateRealTimeUpdates() {
+            setInterval(() => {
+                const sessions = document.getElementById('activeSessions');
+                const currentSessions = parseInt(sessions.textContent.replace(',', ''));
+                const newSessions = Math.max(100, currentSessions + Math.floor(Math.random() * 20 - 10));
+                sessions.textContent = newSessions.toLocaleString();
+                
+                const requests = document.getElementById('apiRequests');
+                const currentRequests = parseFloat(requests.textContent);
+                const newRequests = Math.min(100, currentRequests + Math.random() * 2);
+                requests.textContent = newRequests.toFixed(1) + 'K today';
+
+                const cpuLoad = Math.floor(Math.random() * 30 + 20);
+                const ramLoad = Math.floor(Math.random() * 40 + 40);
+                document.getElementById('webLoad').textContent = `${cpuLoad}% CPU, ${ramLoad}% RAM`;
+            }, 5000);
+        }
+        
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-value');
+            
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                const isPercentage = target.includes('%');
+                const isCurrency = target.includes('₹');
+                const isDecimal = target.includes('.');
+                
+                let numericValue = parseFloat(target.replace(/[^0-9.]/g, ''));
+                let currentValue = 0;
+                const increment = numericValue / 50;
+                
+                const updateCounter = () => {
+                    currentValue += increment;
+                    if (currentValue < numericValue) {
+                        let displayValue = Math.floor(currentValue);
+                        if (isDecimal) {
+                            displayValue = currentValue.toFixed(1);
+                        }
+                        
+                        if (isPercentage) {
+                            counter.textContent = displayValue + '%';
+                        } else if (isCurrency) {
+                            counter.textContent = '₹' + displayValue + 'L';
+                        } else {
+                            counter.textContent = displayValue.toLocaleString();
+                        }
+                        
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        checkAuthStatus();
+        loadUsers();
+        loadActivities();
+        updateStats();
+        initCharts();
+        simulateRealTimeUpdates();
+        
+        setTimeout(animateCounters, 500);
+    </script>
+</body>
+</html>

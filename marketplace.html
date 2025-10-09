@@ -1,0 +1,2241 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Village e-Marketplace - Smart Village Ecosystem</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.offers-banner {
+    background: linear-gradient(135deg, var(--warning-color), var(--accent-color));
+    padding: 1rem 5%;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.9; }
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.product-card {
+    position: relative;
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.product-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--light-text);
+    margin-bottom: 0.5rem;
+}
+
+.product-seller {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.badge-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.badge-danger {
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--accent-color);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table th {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary-color);
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.chat-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.chat-messages {
+    height: 400px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.chat-message {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    max-width: 80%;
+}
+
+.chat-message.buyer {
+    background: rgba(52, 152, 219, 0.2);
+    margin-left: auto;
+}
+
+.chat-message.seller {
+    background: rgba(46, 204, 113, 0.2);
+    margin-right: auto;
+}
+
+.chat-input {
+    display: flex;
+    gap: 1rem;
+}
+
+.ledger-item {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.ledger-hash {
+    font-family: monospace;
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p, .footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--dark-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-item-info {
+    flex-grow: 1;
+}
+
+.cart-item-price {
+    font-weight: bold;
+    margin-right: 1rem;
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quantity-btn {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-input {
+    width: 50px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    padding: 0.25rem;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.checkout-form {
+    margin-top: 1.5rem;
+}
+
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--hover-shadow);
+    z-index: 3000;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.rating {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.star {
+    color: var(--warning-color);
+    cursor: pointer;
+}
+
+.star.empty {
+    color: var(--gray-text);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.user-info h3 {
+    margin-bottom: 0.25rem;
+}
+
+.user-info p {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .filters {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="education.html" data-translate="navEducation">Education</a></li>
+        <li><a href="marketplace.html" class="active" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="cart-btn" title="Shopping Cart">🛒</button>
+        <button class="btn-icon" id="profile-btn" title="User Profile">👤</button>
+        <button class="btn-icon" id="voice-btn" title="Voice Assistant">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="marketTitle">🛒 Village e-Marketplace</h1>
+    <p data-translate="marketSubtitle">Direct buying & selling between farmers, consumers, and businesses</p>
+</div>
+
+<div class="offers-banner" data-translate="offersBanner">
+    🎉 Special Offer: Free delivery on orders above ₹500! Limited time only!
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="browse" data-translate="btnBrowse">🛍️ Browse</button>
+        <button class="menu-btn" data-section="sell" data-translate="btnSell">📝 Sell Product</button>
+        <button class="menu-btn" data-section="prices" data-translate="btnPrices">📊 Price Compare</button>
+        <button class="menu-btn" data-section="orders" data-translate="btnOrders">📅 My Orders</button>
+        <button class="menu-btn" data-section="chat" data-translate="btnChat">💬 Chat</button>
+        <button class="menu-btn" data-section="ledger" data-translate="btnLedger">📜 Ledger</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="browse">
+        <h2 class="section-title" data-translate="browseTitle">Browse Products</h2>
+        
+        <div class="filters">
+            <select class="input" id="filter-category" style="max-width: 200px;">
+                <option value="all" data-translate="filterAll">All Categories</option>
+                <option value="vegetables" data-translate="filterVeg">Vegetables</option>
+                <option value="fruits" data-translate="filterFruit">Fruits</option>
+                <option value="grains" data-translate="filterGrain">Grains</option>
+                <option value="dairy" data-translate="filterDairy">Dairy</option>
+            </select>
+            
+            <input class="input" type="text" id="search-product" placeholder="Search products..." style="max-width: 300px;" data-translate-placeholder="searchPlaceholder">
+            
+            <select class="input" id="sort-by" style="max-width: 200px;">
+                <option value="newest" data-translate="sortNewest">Newest First</option>
+                <option value="price-low" data-translate="sortPriceLow">Price: Low to High</option>
+                <option value="price-high" data-translate="sortPriceHigh">Price: High to Low</option>
+            </select>
+        </div>
+        
+        <div id="products-list" class="grid product-grid">
+        </div>
+    </div>
+
+    <div class="section-content" id="sell">
+        <h2 class="section-title" data-translate="sellTitle">Sell Your Product</h2>
+        <div class="card">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <label data-translate="labelProductName">Product Name</label>
+                    <input class="input" type="text" id="sell-name" placeholder="e.g., Organic Rice">
+                </div>
+                <div>
+                    <label data-translate="labelCategory">Category</label>
+                    <select class="input" id="sell-category">
+                        <option value="vegetables" data-translate="filterVeg">Vegetables</option>
+                        <option value="fruits" data-translate="filterFruit">Fruits</option>
+                        <option value="grains" data-translate="filterGrain">Grains</option>
+                        <option value="dairy" data-translate="filterDairy">Dairy</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelQuantity">Quantity</label>
+                    <input class="input" type="number" id="sell-quantity" placeholder="100" min="1">
+                </div>
+                <div>
+                    <label data-translate="labelUnit">Unit</label>
+                    <select class="input" id="sell-unit">
+                        <option value="kg" data-translate="unitKg">Kilogram (kg)</option>
+                        <option value="quintal" data-translate="unitQuintal">Quintal</option>
+                        <option value="liter" data-translate="unitLiter">Liter (L)</option>
+                        <option value="dozen" data-translate="unitDozen">Dozen</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelPrice">Price per Unit (₹)</label>
+                    <input class="input" type="number" id="sell-price" placeholder="45" min="1">
+                </div>
+                <div>
+                    <label data-translate="labelContact">Your Contact</label>
+                    <input class="input" type="text" id="sell-contact" placeholder="Phone/Email">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelDescription">Description</label>
+                    <textarea class="input" id="sell-description" placeholder="Describe your product..."></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelImage">Product Image (Optional)</label>
+                    <input class="input" type="file" id="sell-image" accept="image/*">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="listProduct()" data-translate="btnList">List Product</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="prices">
+        <h2 class="section-title" data-translate="pricesTitle">Price Comparison</h2>
+        <div class="card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th data-translate="thProduct">Product</th>
+                        <th data-translate="thAvgPrice">Average Price</th>
+                        <th data-translate="thMinPrice">Min Price</th>
+                        <th data-translate="thMaxPrice">Max Price</th>
+                        <th data-translate="thTrend">Trend</th>
+                    </tr>
+                </thead>
+                <tbody id="price-comparison-table">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-content" id="orders">
+        <h2 class="section-title" data-translate="ordersTitle">My Orders</h2>
+        <div class="card">
+            <div id="orders-list" class="grid">
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="chat">
+        <h2 class="section-title" data-translate="chatTitle">Buyer-Seller Chat</h2>
+        <div class="card chat-container">
+            <div class="chat-messages" id="chat-messages">
+            </div>
+            <div class="chat-input">
+                <input class="input" type="text" id="chat-input-field" placeholder="Type your message..." data-translate-placeholder="chatPlaceholder">
+                <button class="btn btn-primary" onclick="sendMessage()" data-translate="btnSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="ledger">
+        <h2 class="section-title" data-translate="ledgerTitle">Transaction Ledger (Blockchain)</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="ledgerDesc">All transactions are recorded transparently and securely</p>
+        
+        <div id="ledger-list" class="grid">
+        </div>
+    </div>
+</div>
+</main>
+
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Shopping Cart</h2>
+            <button class="modal-close" onclick="closeModal('cart-modal')">&times;</button>
+        </div>
+        <div id="cart-items">
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">₹0</span>
+        </div>
+        <div class="checkout-form">
+            <h3>Checkout Information</h3>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div>
+                    <label>Full Name</label>
+                    <input class="input" type="text" id="checkout-name" placeholder="Your Name">
+                </div>
+                <div>
+                    <label>Phone Number</label>
+                    <input class="input" type="tel" id="checkout-phone" placeholder="Your Phone">
+                </div>
+                <div>
+                    <label>Delivery Address</label>
+                    <input class="input" type="text" id="checkout-address" placeholder="Your Address">
+                </div>
+                <div>
+                    <label>Payment Method</label>
+                    <select class="input" id="checkout-payment">
+                        <option value="cod">Cash on Delivery</option>
+                        <option value="upi">UPI</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="checkout()">Place Order</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="profile-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>User Profile</h2>
+            <button class="modal-close" onclick="closeModal('profile-modal')">&times;</button>
+        </div>
+        <div class="user-profile">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+                <h3 id="profile-name">Guest User</h3>
+                <p id="profile-email">Not logged in</p>
+            </div>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div>
+                <label>Full Name</label>
+                <input class="input" type="text" id="profile-input-name" placeholder="Your Name">
+            </div>
+            <div>
+                <label>Email</label>
+                <input class="input" type="email" id="profile-input-email" placeholder="Your Email">
+            </div>
+            <div>
+                <label>Phone</label>
+                <input class="input" type="tel" id="profile-input-phone" placeholder="Your Phone">
+            </div>
+            <div>
+                <label>Address</label>
+                <input class="input" type="text" id="profile-input-address" placeholder="Your Address">
+            </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="updateProfile()">Update Profile</button>
+    </div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+        <a href="education.html" data-translate="navEducation">Education</a>
+        <a href="marketplace.html" data-translate="navMarketplace">Marketplace</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navAbout: "About",
+        navEnergy: "Energy",
+        navAgriculture: "Agriculture",
+        navEducation: "Education",
+        navMarketplace: "Marketplace",
+        navContact: "Contact",
+        marketTitle: "🛒 Village e-Marketplace",
+        marketSubtitle: "Direct buying & selling between farmers, consumers, and businesses",
+        offersBanner: "🎉 Special Offer: Free delivery on orders above ₹500! Limited time only!",
+        btnBrowse: "🛍️ Browse",
+        btnSell: "📝 Sell Product",
+        btnPrices: "📊 Price Compare",
+        btnOrders: "📅 My Orders",
+        btnChat: "💬 Chat",
+        btnLedger: "📜 Ledger",
+        browseTitle: "Browse Products",
+        filterAll: "All Categories",
+        filterVeg: "Vegetables",
+        filterFruit: "Fruits",
+        filterGrain: "Grains",
+        filterDairy: "Dairy",
+        searchPlaceholder: "Search products...",
+        sortNewest: "Newest First",
+        sortPriceLow: "Price: Low to High",
+        sortPriceHigh: "Price: High to Low",
+        prod1: "Organic Rice",
+        seller1: "Seller: Ramesh Kumar",
+        prod2: "Fresh Potatoes",
+        seller2: "Seller: Lakshmi Devi",
+        prod3: "Fresh Milk",
+        seller3: "Seller: Gopal Dairy Farm",
+        prod4: "Organic Tomatoes",
+        seller4: "Seller: Suresh Farms",
+        badgeOrganic: "Organic",
+        badgeNew: "New",
+        badgeFresh: "Fresh",
+        badgePure: "Pure",
+        btnBuy: "Buy Now",
+        btnContact: "Contact",
+        sellTitle: "Sell Your Product",
+        labelProductName: "Product Name",
+        labelCategory: "Category",
+        labelQuantity: "Quantity",
+        labelUnit: "Unit",
+        unitKg: "Kilogram (kg)",
+        unitQuintal: "Quintal",
+        unitLiter: "Liter (L)",
+        unitDozen: "Dozen",
+        labelPrice: "Price per Unit (₹)",
+        labelContact: "Your Contact",
+        labelDescription: "Description",
+        labelImage: "Product Image (Optional)",
+        btnList: "List Product",
+        pricesTitle: "Price Comparison",
+        thProduct: "Product",
+        thAvgPrice: "Average Price",
+        thMinPrice: "Min Price",
+        thMaxPrice: "Max Price",
+        thTrend: "Trend",
+        ordersTitle: "My Orders",
+        order1: "Order #12345",
+        order2: "Order #12346",
+        order3: "Order #12347",
+        statusDelivered: "Delivered",
+        statusInTransit: "In Transit",
+        statusProcessing: "Processing",
+        ordProduct: "Product:",
+        ordSeller: "Seller:",
+        ordTotal: "Total:",
+        btnViewDetails: "View Details",
+        chatTitle: "Buyer-Seller Chat",
+        chatBuyer: "Buyer:",
+        chatSeller: "Seller:",
+        chatPlaceholder: "Type your message...",
+        btnSend: "Send",
+        ledgerTitle: "Transaction Ledger (Blockchain)",
+        ledgerDesc: "All transactions are recorded transparently and securely",
+        txn1: "Transaction #TX001",
+        txn2: "Transaction #TX002",
+        txn3: "Transaction #TX003",
+        txnConfirmed: "Confirmed",
+        txnPending: "Pending",
+        txnFrom: "From:",
+        txnTo: "To:",
+        txnAmount: "Amount:",
+        txnDate: "Date:",
+        txnHash: "Hash:",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerQuickLinks: "Quick Links",
+        footerContact: "Contact Us",
+        footerEmail: "Email: info@smartvillage.gov.in",
+        footerPhone: "Phone: +91 1800-XXX-XXXX",
+        footerAddress: "Address: Rural Development Center, New Delhi, India",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved."
+    },
+    te: {
+        logo: "స్మార్ట్ విలేజ్",
+        navHome: "హోమ్",
+        navAbout: "గురించి",
+        navEnergy: "శక్తి",
+        navAgriculture: "వ్యవసాయం",
+        navEducation: "విద్య",
+        navMarketplace: "మార్కెట్‌ప్లేస్",
+        navContact: "సంప్రదించండి",
+        marketTitle: "🛒 గ్రామ ఇ-మార్కెట్‌ప్లేస్",
+        marketSubtitle: "రైతులు, వినియోగదారులు మరియు వ్యాపారాల మధ్య ప్రత్యక్ష కొనుగోలు & అమ్మకం",
+        offersBanner: "🎉 ప్రత్యేక ఆఫర్: ₹500 పైబడిన ఆర్డర్లకు ఉచిత డెలివరీ! పరిమిత కాలం మాత్రమే!",
+        btnBrowse: "🛍️ బ్రౌజ్",
+        btnSell: "📝 ఉత్పత్తిని అమ్మండి",
+        btnPrices: "📊 ధర పోలిక",
+        btnOrders: "📅 నా ఆర్డర్లు",
+        btnChat: "💬 చాట్",
+        btnLedger: "📜 లెడ్జర్"
+    },
+    ta: {
+        logo: "ஸ்மார்ட் வில்லேஜ்",
+        navHome: "முகப்பு",
+        navAbout: "பற்றி",
+        navEnergy: "ஆற்றல்",
+        navAgriculture: "வேளாண்மை",
+        navEducation: "கல்வி",
+        navMarketplace: "சந்தை",
+        navContact: "தொடர்பு",
+        marketTitle: "🛒 கிராம மின் சந்தை",
+        marketSubtitle: "விவசாயிகள், நுகர்வோர் மற்றும் வணிகங்களுக்கு இடையே நேரடி வாங்குதல் & விற்பனை",
+        offersBanner: "🎉 சிறப்பு சலுகை: ₹500க்கு மேல் ஆர்டர்களுக்கு இலவச விநியோகம்! குறைந்த காலம் மட்டும்!",
+        btnBrowse: "🛍️ உலாவவும்",
+        btnSell: "📝 தயாரிப்பு விற்கவும்",
+        btnPrices: "📊 விலை ஒப்பிடு",
+        btnOrders: "📅 எனது ஆர்டர்கள்",
+        btnChat: "💬 அரட்டை",
+        btnLedger: "📜 பதிவேடு"
+    },
+    hi: {
+        logo: "स्मार्ट विलेज",
+        navHome: "होम",
+        navAbout: "के बारे में",
+        navEnergy: "ऊर्जा",
+        navAgriculture: "कृषि",
+        navEducation: "शिक्षा",
+        navMarketplace: "बाज़ार",
+        navContact: "संपर्क",
+        marketTitle: "🛒 ग्राम ई-बाज़ार",
+        marketSubtitle: "किसानों, उपभोक्ताओं और व्यवसायों के बीच सीधी खरीद और बिक्री",
+        offersBanner: "🎉 विशेष प्रस्ताव: ₹500 से अधिक के ऑर्डर पर मुफ्त डिलीवरी! सीमित समय के लिए!",
+        btnBrowse: "🛍️ ब्राउज़",
+        btnSell: "📝 उत्पाद बेचें",
+        btnPrices: "📊 मूल्य तुलना",
+        btnOrders: "📅 मेरे ऑर्डर",
+        btnChat: "💬 चैट",
+        btnLedger: "📜 लेजर"
+    }
+};
+
+let currentLang = 'en';
+let products = [];
+let cart = [];
+let orders = [];
+let transactions = [];
+let chats = [];
+let userProfile = {
+    name: 'Guest User',
+    email: 'Not logged in',
+    phone: '',
+    address: ''
+};
+
+function initializeData() {
+    const savedProducts = localStorage.getItem('villageMarketProducts');
+    const savedCart = localStorage.getItem('villageMarketCart');
+    const savedOrders = localStorage.getItem('villageMarketOrders');
+    const savedTransactions = localStorage.getItem('villageMarketTransactions');
+    const savedChats = localStorage.getItem('villageMarketChats');
+    const savedProfile = localStorage.getItem('villageMarketProfile');
+    
+    if (savedProducts) {
+        products = JSON.parse(savedProducts);
+    } else {
+        products = [
+            {
+                id: 1,
+                name: 'Organic Rice',
+                category: 'grains',
+                price: 45,
+                unit: 'kg',
+                quantity: 100,
+                seller: 'Ramesh Kumar',
+                description: 'Premium quality organic rice grown without pesticides',
+                image: '🌾',
+                badges: ['Organic', 'New'],
+                dateAdded: new Date('2025-09-15'),
+                rating: 4.5
+            },
+            {
+                id: 2,
+                name: 'Fresh Potatoes',
+                category: 'vegetables',
+                price: 25,
+                unit: 'kg',
+                quantity: 200,
+                seller: 'Lakshmi Devi',
+                description: 'Freshly harvested potatoes from local farms',
+                image: '🥔',
+                badges: ['Fresh'],
+                dateAdded: new Date('2025-09-20'),
+                rating: 4.2
+            },
+            {
+                id: 3,
+                name: 'Fresh Milk',
+                category: 'dairy',
+                price: 60,
+                unit: 'liter',
+                quantity: 50,
+                seller: 'Gopal Dairy Farm',
+                description: 'Pure and fresh milk from grass-fed cows',
+                image: '🥛',
+                badges: ['Fresh', 'Pure'],
+                dateAdded: new Date('2025-09-25'),
+                rating: 4.8
+            },
+            {
+                id: 4,
+                name: 'Organic Tomatoes',
+                category: 'vegetables',
+                price: 40,
+                unit: 'kg',
+                quantity: 150,
+                seller: 'Suresh Farms',
+                description: 'Organically grown tomatoes, rich in flavor',
+                image: '🍅',
+                badges: ['Organic'],
+                dateAdded: new Date('2025-09-28'),
+                rating: 4.3
+            },
+            {
+                id: 5,
+                name: 'Sweet Corn',
+                category: 'vegetables',
+                price: 30,
+                unit: 'kg',
+                quantity: 80,
+                seller: 'Anand Farms',
+                description: 'Sweet and tender corn, perfect for grilling',
+                image: '🌽',
+                badges: ['Fresh'],
+                dateAdded: new Date('2025-09-30'),
+                rating: 4.6
+            },
+            {
+                id: 6,
+                name: 'Fresh Apples',
+                category: 'fruits',
+                price: 120,
+                unit: 'kg',
+                quantity: 60,
+                seller: 'Hillside Orchards',
+                description: 'Crisp and juicy apples from mountain orchards',
+                image: '🍎',
+                badges: ['Fresh', 'Organic'],
+                dateAdded: new Date('2025-10-01'),
+                rating: 4.7
+            },
+            {
+                id: 7,
+                name: 'Organic Wheat',
+                category: 'grains',
+                price: 35,
+                unit: 'kg',
+                quantity: 120,
+                seller: 'Krishna Farms',
+                description: 'High-quality organic wheat for making flour',
+                image: '🌾',
+                badges: ['Organic'],
+                dateAdded: new Date('2025-10-02'),
+                rating: 4.4
+            },
+            {
+                id: 8,
+                name: 'Fresh Yogurt',
+                category: 'dairy',
+                price: 80,
+                unit: 'kg',
+                quantity: 30,
+                seller: 'Gopal Dairy Farm',
+                description: 'Creamy and delicious homemade yogurt',
+                image: '🥛',
+                badges: ['Fresh', 'Pure'],
+                dateAdded: new Date('2025-10-03'),
+                rating: 4.9
+            }
+        ];
+        saveProducts();
+    }
+    
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+    }
+    
+    if (savedOrders) {
+        orders = JSON.parse(savedOrders);
+    } else {
+        orders = [
+            {
+                id: 'ORD12345',
+                date: new Date('2025-10-01'),
+                status: 'Delivered',
+                items: [
+                    { name: 'Organic Rice', quantity: 10, price: 45, seller: 'Ramesh Kumar' }
+                ],
+                total: 450,
+                paymentMethod: 'UPI',
+                deliveryAddress: '123 Village Road, Rural Area'
+            },
+            {
+                id: 'ORD12346',
+                date: new Date('2025-10-02'),
+                status: 'In Transit',
+                items: [
+                    { name: 'Fresh Potatoes', quantity: 20, price: 25, seller: 'Lakshmi Devi' }
+                ],
+                total: 500,
+                paymentMethod: 'Cash on Delivery',
+                deliveryAddress: '456 Farm Lane, Countryside'
+            },
+            {
+                id: 'ORD12347',
+                date: new Date('2025-10-03'),
+                status: 'Processing',
+                items: [
+                    { name: 'Fresh Milk', quantity: 5, price: 60, seller: 'Gopal Dairy Farm' }
+                ],
+                total: 300,
+                paymentMethod: 'Card',
+                deliveryAddress: '789 Dairy Street, Village'
+            }
+        ];
+        saveOrders();
+    }
+    
+    if (savedTransactions) {
+        transactions = JSON.parse(savedTransactions);
+    } else {
+        transactions = [
+            {
+                id: 'TX001',
+                from: 'Buyer - Rajesh',
+                to: 'Seller - Ramesh Kumar',
+                amount: 450,
+                date: new Date('2025-10-01T14:30:00'),
+                status: 'Confirmed',
+                hash: '0x3a7b8c9d2e1f4a5b6c7d8e9f0a1b2c3d'
+            },
+            {
+                id: 'TX002',
+                from: 'Buyer - Priya',
+                to: 'Seller - Lakshmi Devi',
+                amount: 500,
+                date: new Date('2025-10-02T10:15:00'),
+                status: 'Confirmed',
+                hash: '0x4b8c9d0e2f3a4b5c6d7e8f9a0b1c2d3e'
+            },
+            {
+                id: 'TX003',
+                from: 'Buyer - Suresh',
+                to: 'Seller - Gopal Dairy Farm',
+                amount: 300,
+                date: new Date('2025-10-03T16:45:00'),
+                status: 'Pending',
+                hash: '0x5c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f'
+            }
+        ];
+        saveTransactions();
+    }
+    
+    if (savedChats) {
+        chats = JSON.parse(savedChats);
+    } else {
+        chats = [
+            {
+                id: 1,
+                seller: 'Ramesh Kumar',
+                messages: [
+                    { sender: 'buyer', text: 'Hello, is the organic rice still available?', time: new Date('2025-10-01T09:00:00') },
+                    { sender: 'seller', text: 'Yes, I have 100 kg available. When do you need it?', time: new Date('2025-10-01T09:15:00') },
+                    { sender: 'buyer', text: 'I need 10 kg by tomorrow. Can you deliver?', time: new Date('2025-10-01T09:30:00') },
+                    { sender: 'seller', text: 'Yes, delivery is free for orders above 10 kg. I will deliver by tomorrow evening.', time: new Date('2025-10-01T09:45:00') }
+                ]
+            }
+        ];
+        saveChats();
+    }
+    
+    if (savedProfile) {
+        userProfile = JSON.parse(savedProfile);
+    }
+}
+
+function saveProducts() {
+    localStorage.setItem('villageMarketProducts', JSON.stringify(products));
+}
+
+function saveCart() {
+    localStorage.setItem('villageMarketCart', JSON.stringify(cart));
+}
+
+function saveOrders() {
+    localStorage.setItem('villageMarketOrders', JSON.stringify(orders));
+}
+
+function saveTransactions() {
+    localStorage.setItem('villageMarketTransactions', JSON.stringify(transactions));
+}
+
+function saveChats() {
+    localStorage.setItem('villageMarketChats', JSON.stringify(chats));
+}
+
+function saveProfile() {
+    localStorage.setItem('villageMarketProfile', JSON.stringify(userProfile));
+}
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    
+    document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-translate-placeholder');
+        if (translations[lang] && translations[lang][key]) {
+            el.placeholder = translations[lang][key];
+        }
+    });
+    
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+const menuBtns = document.querySelectorAll('.menu-btn');
+const sections = document.querySelectorAll('.section-content');
+
+menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach(section => section.classList.remove('active'));
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+        
+        if (sectionId === 'browse') {
+            renderProducts();
+        } else if (sectionId === 'orders') {
+            renderOrders();
+        } else if (sectionId === 'prices') {
+            renderPriceComparison();
+        } else if (sectionId === 'ledger') {
+            renderTransactions();
+        } else if (sectionId === 'chat') {
+            renderChat();
+        }
+    });
+});
+
+function renderProducts(filteredProducts = null) {
+    const productsList = document.getElementById('products-list');
+    const productsToRender = filteredProducts || products;
+    
+    productsList.innerHTML = '';
+    
+    if (productsToRender.length === 0) {
+        productsList.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No products found</p>';
+        return;
+    }
+    
+    productsToRender.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'card product-card';
+        
+        const badgesHtml = product.badges.map(badge => {
+            let badgeClass = 'badge-success';
+            if (badge === 'New') badgeClass = 'badge-warning';
+            if (badge === 'Limited') badgeClass = 'badge-danger';
+            
+            return `<span class="badge ${badgeClass}">${badge}</span>`;
+        }).join('');
+        
+        const starsHtml = Array(5).fill(0).map((_, i) => {
+            if (i < Math.floor(product.rating)) {
+                return '<span class="star">★</span>';
+            } else {
+                return '<span class="star empty">★</span>';
+            }
+        }).join('');
+        
+        productCard.innerHTML = `
+            <div class="product-image">${product.image}</div>
+            <div class="product-title">${product.name}</div>
+            <div class="product-price">₹${product.price}/${product.unit}</div>
+            <div class="product-seller">Seller: ${product.seller}</div>
+            <p style="color: var(--gray-text); font-size: 0.9rem; margin-bottom: 1rem;">Quantity: ${product.quantity} ${product.unit} available</p>
+            <p style="color: var(--gray-text); font-size: 0.9rem; margin-bottom: 1rem;">${product.description}</p>
+            ${badgesHtml}
+            <div class="rating">${starsHtml} (${product.rating})</div>
+            <div>
+                <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                <button class="btn btn-outline" onclick="contactSeller('${product.seller}')">Contact</button>
+            </div>
+        `;
+        
+        productsList.appendChild(productCard);
+    });
+}
+
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            unit: product.unit,
+            seller: product.seller,
+            quantity: 1
+        });
+    }
+    
+    saveCart();
+    showNotification(`${product.name} added to cart!`);
+    updateCartBadge();
+}
+
+function updateCartBadge() {
+    const cartBtn = document.getElementById('cart-btn');
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    
+    if (totalItems > 0) {
+        cartBtn.innerHTML = `🛒 (${totalItems})`;
+    } else {
+        cartBtn.innerHTML = '🛒';
+    }
+}
+
+function renderCart() {
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total-price');
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="text-align: center; color: var(--gray-text);">Your cart is empty</p>';
+        cartTotal.textContent = '₹0';
+        return;
+    }
+    
+    let total = 0;
+    cartItems.innerHTML = '';
+    
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        
+        cartItem.innerHTML = `
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p style="color: var(--gray-text); font-size: 0.9rem;">Seller: ${item.seller}</p>
+            </div>
+            <div class="cart-item-price">₹${itemTotal}</div>
+            <div class="cart-quantity">
+                <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, -1)">-</button>
+                <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="setCartQuantity(${item.id}, this.value)">
+                <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+            </div>
+        `;
+        
+        cartItems.appendChild(cartItem);
+    });
+    
+    cartTotal.textContent = `₹${total}`;
+}
+
+function updateCartQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    if (!item) return;
+    
+    item.quantity += change;
+    
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+    }
+    
+    saveCart();
+    renderCart();
+    updateCartBadge();
+}
+
+function setCartQuantity(productId, quantity) {
+    const item = cart.find(item => item.id === productId);
+    if (!item) return;
+    
+    item.quantity = parseInt(quantity);
+    
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+    }
+    
+    saveCart();
+    renderCart();
+    updateCartBadge();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        showNotification('Your cart is empty!');
+        return;
+    }
+    
+    const name = document.getElementById('checkout-name').value;
+    const phone = document.getElementById('checkout-phone').value;
+    const address = document.getElementById('checkout-address').value;
+    const paymentMethod = document.getElementById('checkout-payment').value;
+    
+    if (!name || !phone || !address) {
+        showNotification('Please fill in all required fields!');
+        return;
+    }
+    
+    const orderId = 'ORD' + Date.now();
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    const newOrder = {
+        id: orderId,
+        date: new Date(),
+        status: 'Processing',
+        items: [...cart],
+        total: total,
+        paymentMethod: paymentMethod,
+        deliveryAddress: address,
+        customerName: name,
+        customerPhone: phone
+    };
+    
+    orders.push(newOrder);
+    saveOrders();
+    
+    const transactionId = 'TX' + Date.now();
+    const newTransaction = {
+        id: transactionId,
+        from: `Buyer - ${name}`,
+        to: `Multiple Sellers`,
+        amount: total,
+        date: new Date(),
+        status: 'Confirmed',
+        hash: generateHash()
+    };
+    
+    transactions.push(newTransaction);
+    saveTransactions();
+    
+    cart = [];
+    saveCart();
+    updateCartBadge();
+    
+    closeModal('cart-modal');
+    showNotification(`Order placed successfully! Order ID: ${orderId}`);
+    
+    document.getElementById('checkout-name').value = '';
+    document.getElementById('checkout-phone').value = '';
+    document.getElementById('checkout-address').value = '';
+}
+
+function generateHash() {
+    const chars = '0123456789abcdef';
+    let hash = '0x';
+    for (let i = 0; i < 32; i++) {
+        hash += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return hash;
+}
+
+function renderOrders() {
+    const ordersList = document.getElementById('orders-list');
+    
+    if (orders.length === 0) {
+        ordersList.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No orders found</p>';
+        return;
+    }
+    
+    ordersList.innerHTML = '';
+    
+    orders.forEach(order => {
+        const orderCard = document.createElement('div');
+        orderCard.className = 'card';
+        
+        let statusClass = 'badge-warning';
+        if (order.status === 'Delivered') statusClass = 'badge-success';
+        if (order.status === 'Cancelled') statusClass = 'badge-danger';
+        
+        const itemsHtml = order.items.map(item => 
+            `<p><strong>Product:</strong> ${item.name} - ${item.quantity} ${item.unit}</p>`
+        ).join('');
+        
+        orderCard.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <div>
+                    <h3 style="color: var(--primary-color);">Order #${order.id}</h3>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">${formatDate(order.date)}</p>
+                </div>
+                <span class="badge ${statusClass}">${order.status}</span>
+            </div>
+            ${itemsHtml}
+            <p><strong>Seller:</strong> ${order.items[0].seller}</p>
+            <p><strong>Total:</strong> ₹${order.total}</p>
+            <p><strong>Payment:</strong> ${order.paymentMethod}</p>
+            <p><strong>Delivery Address:</strong> ${order.deliveryAddress}</p>
+            <button class="btn btn-outline" style="margin-top: 1rem;" onclick="viewOrderDetails('${order.id}')">View Details</button>
+            ${order.status === 'Processing' ? `<button class="btn btn-outline" style="margin-top: 1rem;" onclick="cancelOrder('${order.id}')">Cancel Order</button>` : ''}
+        `;
+        
+        ordersList.appendChild(orderCard);
+    });
+}
+
+function viewOrderDetails(orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+    
+    showNotification(`Order #${orderId} Details:\n\nStatus: ${order.status}\nDate: ${formatDate(order.date)}\nTotal: ₹${order.total}\nPayment: ${order.paymentMethod}\nDelivery Address: ${order.deliveryAddress}`);
+}
+
+function cancelOrder(orderId) {
+    const orderIndex = orders.findIndex(o => o.id === orderId);
+    if (orderIndex === -1) return;
+    
+    orders[orderIndex].status = 'Cancelled';
+    saveOrders();
+    
+    showNotification(`Order #${orderId} has been cancelled.`);
+    renderOrders();
+}
+
+function renderPriceComparison() {
+    const priceTable = document.getElementById('price-comparison-table');
+    
+    const productGroups = {};
+    
+    products.forEach(product => {
+        if (!productGroups[product.name]) {
+            productGroups[product.name] = [];
+        }
+        productGroups[product.name].push(product);
+    });
+    
+    priceTable.innerHTML = '';
+    
+    Object.keys(productGroups).forEach(productName => {
+        const productGroup = productGroups[productName];
+        const prices = productGroup.map(p => p.price);
+        const avgPrice = Math.round(prices.reduce((sum, price) => sum + price, 0) / prices.length);
+        const minPrice = Math.min(...prices);
+        const maxPrice = Math.max(...prices);
+        
+        const trend = Math.random() > 0.5 ? 'up' : (Math.random() > 0.5 ? 'down' : 'stable');
+        const trendPercent = Math.floor(Math.random() * 10) + 1;
+        
+        let trendBadge = '';
+        if (trend === 'up') {
+            trendBadge = `<span class="badge badge-success">↑ ${trendPercent}%</span>`;
+        } else if (trend === 'down') {
+            trendBadge = `<span class="badge badge-danger">↓ ${trendPercent}%</span>`;
+        } else {
+            trendBadge = `<span class="badge badge-warning">→ 0%</span>`;
+        }
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${productGroup[0].image} ${productName}</td>
+            <td>₹${avgPrice}/${productGroup[0].unit}</td>
+            <td>₹${minPrice}/${productGroup[0].unit}</td>
+            <td>₹${maxPrice}/${productGroup[0].unit}</td>
+            <td>${trendBadge}</td>
+        `;
+        
+        priceTable.appendChild(row);
+    });
+}
+
+function renderTransactions() {
+    const ledgerList = document.getElementById('ledger-list');
+    
+    if (transactions.length === 0) {
+        ledgerList.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No transactions found</p>';
+        return;
+    }
+    
+    ledgerList.innerHTML = '';
+    
+    transactions.forEach(transaction => {
+        const ledgerItem = document.createElement('div');
+        ledgerItem.className = 'ledger-item';
+        
+        let statusClass = 'badge-warning';
+        if (transaction.status === 'Confirmed') statusClass = 'badge-success';
+        if (transaction.status === 'Failed') statusClass = 'badge-danger';
+        
+        ledgerItem.innerHTML = `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <strong>Transaction #${transaction.id}</strong>
+                <span class="badge ${statusClass}">${transaction.status}</span>
+            </div>
+            <p><strong>From:</strong> ${transaction.from}</p>
+            <p><strong>To:</strong> ${transaction.to}</p>
+            <p><strong>Amount:</strong> ₹${transaction.amount}</p>
+            <p><strong>Date:</strong> ${formatDate(transaction.date, true)}</p>
+            <p class="ledger-hash"><strong>Hash:</strong> ${transaction.hash}</p>
+        `;
+        
+        ledgerList.appendChild(ledgerItem);
+    });
+}
+
+function renderChat() {
+    const chatMessages = document.getElementById('chat-messages');
+    
+    if (chats.length === 0) {
+        chatMessages.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No conversations yet</p>';
+        return;
+    }
+    
+    chatMessages.innerHTML = '';
+    
+    chats.forEach(chat => {
+        const chatHeader = document.createElement('div');
+        chatHeader.style.marginBottom = '1rem';
+        chatHeader.innerHTML = `<h3 style="color: var(--primary-color);">Chat with ${chat.seller}</h3>`;
+        chatMessages.appendChild(chatHeader);
+        
+        chat.messages.forEach(message => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${message.sender}`;
+            
+            const senderName = message.sender === 'buyer' ? 'You' : chat.seller;
+            messageDiv.innerHTML = `<strong>${senderName}:</strong> ${message.text}`;
+            
+            chatMessages.appendChild(messageDiv);
+        });
+    });
+}
+
+function sendMessage() {
+    const input = document.getElementById('chat-input-field');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    if (chats.length === 0) {
+        chats.push({
+            id: 1,
+            seller: 'Customer Support',
+            messages: []
+        });
+    }
+    
+    const currentChat = chats[0];
+    currentChat.messages.push({
+        sender: 'buyer',
+        text: message,
+        time: new Date()
+    });
+    
+    saveChats();
+    
+    const chatMessages = document.getElementById('chat-messages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'chat-message buyer';
+    messageDiv.innerHTML = `<strong>You:</strong> ${message}`;
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
+    input.value = '';
+    
+    setTimeout(() => {
+        const replyOptions = [
+            'Thank you for your message. I will get back to you shortly.',
+            'I appreciate your interest. Let me check that information for you.',
+            'Thanks for reaching out. How can I help you today?',
+            'I understand your concern. Let me assist you with that.'
+        ];
+        
+        const randomReply = replyOptions[Math.floor(Math.random() * replyOptions.length)];
+        
+        currentChat.messages.push({
+            sender: 'seller',
+            text: randomReply,
+            time: new Date()
+        });
+        
+        saveChats();
+        
+        const replyDiv = document.createElement('div');
+        replyDiv.className = 'chat-message seller';
+        replyDiv.innerHTML = `<strong>${currentChat.seller}:</strong> ${randomReply}`;
+        chatMessages.appendChild(replyDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 1000 + Math.random() * 2000);
+}
+
+function listProduct() {
+    const name = document.getElementById('sell-name').value;
+    const category = document.getElementById('sell-category').value;
+    const quantity = document.getElementById('sell-quantity').value;
+    const unit = document.getElementById('sell-unit').value;
+    const price = document.getElementById('sell-price').value;
+    const contact = document.getElementById('sell-contact').value;
+    const description = document.getElementById('sell-description').value;
+    
+    if (!name || !quantity || !price || !contact) {
+        showNotification('Please fill in all required fields');
+        return;
+    }
+    
+    const imageMap = {
+        'vegetables': '🥬',
+        'fruits': '🍎',
+        'grains': '🌾',
+        'dairy': '🥛'
+    };
+    
+    const badges = [];
+    if (category === 'vegetables' || category === 'fruits') badges.push('Fresh');
+    if (Math.random() > 0.5) badges.push('Organic');
+    
+    const newProduct = {
+        id: Date.now(),
+        name: name,
+        category: category,
+        price: parseInt(price),
+        unit: unit,
+        quantity: parseInt(quantity),
+        seller: contact,
+        description: description || `High quality ${name} available for sale`,
+        image: imageMap[category] || '📦',
+        badges: badges,
+        dateAdded: new Date(),
+        rating: 4.0 + Math.random()
+    };
+    
+    products.push(newProduct);
+    saveProducts();
+    
+    showNotification(`Product listed successfully! Your ${name} is now live on the marketplace.`);
+    
+    document.getElementById('sell-name').value = '';
+    document.getElementById('sell-quantity').value = '';
+    document.getElementById('sell-price').value = '';
+    document.getElementById('sell-contact').value = '';
+    document.getElementById('sell-description').value = '';
+    
+    menuBtns[0].click();
+}
+
+function contactSeller(seller) {
+    if (chats.length === 0 || chats[0].seller !== seller) {
+        chats.unshift({
+            id: Date.now(),
+            seller: seller,
+            messages: []
+        });
+        saveChats();
+    }
+    
+    menuBtns[4].click();
+    showNotification(`Chat opened with ${seller}. You can now send messages.`);
+}
+
+function formatDate(date, includeTime = false) {
+    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    if (includeTime) {
+        options.hour = '2-digit';
+        options.minute = '2-digit';
+    }
+    return new Date(date).toLocaleDateString('en-US', options);
+}
+
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = 'flex';
+    
+    if (modalId === 'cart-modal') {
+        renderCart();
+    } else if (modalId === 'profile-modal') {
+        document.getElementById('profile-input-name').value = userProfile.name !== 'Guest User' ? userProfile.name : '';
+        document.getElementById('profile-input-email').value = userProfile.email !== 'Not logged in' ? userProfile.email : '';
+        document.getElementById('profile-input-phone').value = userProfile.phone;
+        document.getElementById('profile-input-address').value = userProfile.address;
+    }
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+function updateProfile() {
+    const name = document.getElementById('profile-input-name').value;
+    const email = document.getElementById('profile-input-email').value;
+    const phone = document.getElementById('profile-input-phone').value;
+    const address = document.getElementById('profile-input-address').value;
+    
+    if (name) userProfile.name = name;
+    if (email) userProfile.email = email;
+    if (phone) userProfile.phone = phone;
+    if (address) userProfile.address = address;
+    
+    saveProfile();
+    
+    document.getElementById('profile-name').textContent = userProfile.name;
+    document.getElementById('profile-email').textContent = userProfile.email;
+    
+    closeModal('profile-modal');
+    showNotification('Profile updated successfully!');
+}
+
+document.getElementById('chat-input-field').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendMessage();
+});
+
+const langToggle = document.getElementById('lang-toggle');
+langToggle.addEventListener('change', (e) => {
+    translatePage(e.target.value);
+});
+
+const savedLang = localStorage.getItem('preferredLanguage');
+if (savedLang && translations[savedLang]) {
+    langToggle.value = savedLang;
+    translatePage(savedLang);
+}
+
+const voiceBtn = document.getElementById('voice-btn');
+voiceBtn.addEventListener('click', () => {
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+        
+        recognition.onstart = () => {
+            showNotification('Listening... Say "Show products" or "My orders" or "Price comparison"');
+        };
+        
+        recognition.onresult = (event) => {
+            const command = event.results[0][0].transcript.toLowerCase();
+            
+            if (command.includes('product')) {
+                menuBtns[0].click();
+                showNotification('Showing products');
+            } else if (command.includes('order')) {
+                menuBtns[3].click();
+                showNotification('Showing your orders');
+            } else if (command.includes('price')) {
+                menuBtns[2].click();
+                showNotification('Showing price comparison');
+            } else if (command.includes('sell')) {
+                menuBtns[1].click();
+                showNotification('Opening sell product form');
+            } else if (command.includes('chat')) {
+                menuBtns[4].click();
+                showNotification('Opening chat');
+            } else if (command.includes('ledger')) {
+                menuBtns[5].click();
+                showNotification('Showing transaction ledger');
+            } else {
+                showNotification(`Command not recognized: "${command}"`);
+            }
+        };
+        
+        recognition.onerror = () => {
+            showNotification('Voice recognition error. Please try again.');
+        };
+        
+        recognition.start();
+    } else {
+        showNotification('Voice recognition is not supported in your browser');
+    }
+});
+
+document.getElementById('filter-category').addEventListener('change', (e) => {
+    const category = e.target.value;
+    
+    if (category === 'all') {
+        renderProducts();
+    } else {
+        const filtered = products.filter(p => p.category === category);
+        renderProducts(filtered);
+    }
+});
+
+document.getElementById('sort-by').addEventListener('change', (e) => {
+    const sortBy = e.target.value;
+    let sorted = [...products];
+    
+    if (sortBy === 'price-low') {
+        sorted.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'price-high') {
+        sorted.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'newest') {
+        sorted.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+    }
+    
+    renderProducts(sorted);
+});
+
+document.getElementById('search-product').addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    if (searchTerm.length === 0) {
+        renderProducts();
+        return;
+    }
+    
+    const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(searchTerm) || 
+        p.description.toLowerCase().includes(searchTerm) ||
+        p.seller.toLowerCase().includes(searchTerm)
+    );
+    
+    renderProducts(filtered);
+});
+
+document.getElementById('cart-btn').addEventListener('click', () => {
+    openModal('cart-modal');
+});
+
+document.getElementById('profile-btn').addEventListener('click', () => {
+    openModal('profile-modal');
+});
+
+window.onclick = (event) => {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+};
+
+initializeData();
+renderProducts();
+updateCartBadge();
+</script>
+</body>
+</html>

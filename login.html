@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login - Access your Smart Village Ecosystem account">
+    <title>Login - Smart Village Ecosystem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-header p {
+            color: var(--gray-text);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray-text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 10px;
+            color: var(--light-text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group select option {
+            background: #1a202c;
+            color: var(--light-text);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray-text);
+        }
+
+        .signup-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .signup-link a:hover {
+            color: var(--secondary-color);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link a:hover {
+            color: var(--primary-color);
+        }
+
+        .credentials-info {
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--gray-text);
+        }
+
+        .credentials-info h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .credentials-info p {
+            margin: 0.3rem 0;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.7rem;
+            background: transparent;
+            border: none;
+            color: var(--gray-text);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .login-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🌾 Smart Village</h1>
+            <p>Login to access the ecosystem</p>
+        </div>
+
+        <div class="login-tabs">
+            <button class="tab-btn active" onclick="switchTab('registered')">Registered Users</button>
+            <button class="tab-btn" onclick="switchTab('demo')">Demo Login</button>
+        </div>
+
+        <div class="tab-content active" id="registeredTab">
+            <div class="error-message" id="errorMessage1"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">Login</button>
+            </form>
+        </div>
+
+        <div class="tab-content" id="demoTab">
+            <div class="credentials-info">
+                <h4>Demo Credentials:</h4>
+                <p><strong>User:</strong> user / user123</p>
+                <p><strong>Panchayat:</strong> panchayat / panchayat123</p>
+                <p><strong>Admin:</strong> admin / admin123</p>
+            </div>
+
+            <div class="error-message" id="errorMessage2"></div>
+
+            <form id="demoLoginForm">
+                <div class="form-group">
+                    <label for="demoUsername">Username</label>
+                    <input type="text" id="demoUsername" name="demoUsername" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="demoPassword">Password</label>
+                    <input type="password" id="demoPassword" name="demoPassword" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="demoRole">Select Role</label>
+                    <select id="demoRole" name="demoRole" required>
+                        <option value="">Choose your role</option>
+                        <option value="user">User</option>
+                        <option value="panchayat">Panchayat</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="login-btn" id="demoLoginBtn">Login</button>
+            </form>
+        </div>
+
+        <div class="signup-link">
+            Don't have an account? <a href="signup.html">Sign up here</a>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← Back to Homepage</a>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const demoLoginForm = document.getElementById('demoLoginForm');
+        const errorMessage1 = document.getElementById('errorMessage1');
+        const errorMessage2 = document.getElementById('errorMessage2');
+        const loginBtn = document.getElementById('loginBtn');
+        const demoLoginBtn = document.getElementById('demoLoginBtn');
+
+        const demoUsers = {
+            user: { password: 'user123', role: 'user', redirectTo: 'user.html' },
+            panchayat: { password: 'panchayat123', role: 'panchayat', redirectTo: 'panchayat.html' },
+            admin: { password: 'admin123', role: 'admin', redirectTo: 'admin.html' }
+        };
+
+        function switchTab(tab) {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            if (tab === 'registered') {
+                tabBtns[0].classList.add('active');
+                document.getElementById('registeredTab').classList.add('active');
+            } else {
+                tabBtns[1].classList.add('active');
+                document.getElementById('demoTab').classList.add('active');
+            }
+            
+            hideAllErrors();
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const usernameOrEmail = document.getElementById('username').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+
+            hideAllErrors();
+
+            if (!usernameOrEmail || !password) {
+                showError(errorMessage1, 'Please fill in all fields');
+                return;
+            }
+
+            const storedUsers = localStorage.getItem('smartVillageRegisteredUsers');
+            
+            if (!storedUsers) {
+                showError(errorMessage1, 'No registered users found. Please sign up first.');
+                return;
+            }
+
+            const userList = JSON.parse(storedUsers);
+            
+            const user = userList.find(u => 
+                (u.username.toLowerCase() === usernameOrEmail || u.email.toLowerCase() === usernameOrEmail) && 
+                u.password === password
+            );
+
+            if (!user) {
+                showError(errorMessage1, 'Invalid username/email or password');
+                return;
+            }
+
+            if (user.status !== 'Active') {
+                showError(errorMessage1, 'Your account is inactive. Please contact support.');
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+
+            const userData = {
+                username: user.username,
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                village: user.village,
+                role: user.role
+            };
+
+            localStorage.setItem('smartVillageUser', JSON.stringify(userData));
+            
+            setTimeout(() => {
+                if (user.role === 'user') {
+                    window.location.href = 'user.html';
+                } else if (user.role === 'panchayat') {
+                    window.location.href = 'panchayat.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+        });
+
+        demoLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('demoUsername').value.trim();
+            const password = document.getElementById('demoPassword').value;
+            const role = document.getElementById('demoRole').value;
+
+            hideAllErrors();
+
+            if (!username || !password || !role) {
+                showError(errorMessage2, 'Please fill in all fields');
+                return;
+            }
+
+            const user = demoUsers[username];
+
+            if (!user) {
+                showError(errorMessage2, 'Invalid username');
+                return;
+            }
+
+            if (user.password !== password) {
+                showError(errorMessage2, 'Invalid password');
+                return;
+            }
+
+            if (user.role !== role) {
+                showError(errorMessage2, 'Invalid role selected');
+                return;
+            }
+
+            demoLoginBtn.disabled = true;
+            demoLoginBtn.textContent = 'Logging in...';
+
+            const userData = {
+                username: username,
+                role: role
+            };
+
+            localStorage.setItem('smartVillageUser', JSON.stringify(userData));
+            
+            setTimeout(() => {
+                window.location.href = user.redirectTo;
+            }, 1000);
+        });
+
+        function showError(element, message) {
+            element.textContent = message;
+            element.classList.add('show');
+            
+            setTimeout(() => {
+                element.classList.remove('show');
+            }, 5000);
+        }
+
+        function hideAllErrors() {
+            errorMessage1.classList.remove('show');
+            errorMessage2.classList.remove('show');
+        }
+
+        if (localStorage.getItem('smartVillageUser')) {
+            const user = JSON.parse(localStorage.getItem('smartVillageUser'));
+            if (user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else if (user.role === 'panchayat') {
+                window.location.href = 'panchayat.html';
+            } else if (user.role === 'user') {
+                window.location.href = 'user.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2162 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Digital Learning Hub - Smart Village Ecosystem</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.course-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.course-card {
+    position: relative;
+}
+
+.course-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.course-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.course-desc {
+    color: var(--gray-text);
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: width 0.3s ease;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.badge-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.badge-info {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+}
+
+.volunteer-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.volunteer-avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.volunteer-info {
+    flex: 1;
+}
+
+.quiz-question {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.quiz-options {
+    margin-top: 1rem;
+}
+
+.quiz-option {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quiz-option:hover {
+    border-color: var(--primary-color);
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.quiz-option.selected {
+    border-color: var(--primary-color);
+    background: rgba(46, 204, 113, 0.2);
+}
+
+.score-display {
+    text-align: center;
+    padding: 2rem;
+}
+
+.score-number {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.video-container {
+    width: 100%;
+    max-height: 800px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    position: relative;
+}
+
+.video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.7);
+}        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.video-placeholder-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.video-controls {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.video-progress {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    margin: 0 1rem;
+    overflow: hidden;
+}
+
+.video-progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.video-btn {
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.video-time {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--dark-bg);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-header h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.close-modal {
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--gray-text);
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    color: var(--accent-color);
+}
+
+.lesson-content {
+    line-height: 1.8;
+    color: var(--light-text);
+}
+
+.lesson-content h2 {
+    color: var(--primary-color);
+    margin: 1.5rem 0 1rem;
+}
+
+.lesson-content p {
+    margin-bottom: 1rem;
+}
+
+.lesson-content pre {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.lesson-content code {
+    color: var(--primary-color);
+}
+
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    color: var(--light-text);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 3000;
+    animation: slideInRight 0.5s ease-out;
+    display: none;
+}
+
+.notification.show {
+    display: block;
+}
+
+.notification.success {
+    border-color: var(--primary-color);
+}
+
+.notification.error {
+    border-color: var(--accent-color);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p, .footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .volunteer-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="education.html" class="active" data-translate="navEducation">Education</a></li>
+        <li><a href="#" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="voice-btn" title="Voice Assistant">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="eduTitle">📚 Digital Learning Hub</h1>
+    <p data-translate="eduSubtitle">Quality education accessible offline, in local languages, with free volunteer teachers</p>
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="courses" data-translate="btnCourses">📚 Courses</button>
+        <button class="menu-btn" data-section="planner" data-translate="btnPlanner">📝 Study Planner</button>
+        <button class="menu-btn" data-section="quiz" data-translate="btnQuiz">🧮 Quiz</button>
+        <button class="menu-btn" data-section="glossary" data-translate="btnGlossary">🌐 Glossary</button>
+        <button class="menu-btn" data-section="notes" data-translate="btnNotes">📄 Notes</button>
+        <button class="menu-btn" data-section="videos" data-translate="btnVideos">🎥 Videos</button>
+        <button class="menu-btn" data-section="volunteers" data-translate="btnVolunteers">👨‍🏫 Find Teacher</button>
+        <button class="menu-btn" data-section="teach" data-translate="btnTeach">🎓 Teach</button>
+        <button class="menu-btn" data-section="progress" data-translate="btnProgress">🏅 Progress</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="courses">
+        <h2 class="section-title" data-translate="coursesTitle">Course Library</h2>
+        <div class="grid course-grid">
+            <div class="card course-card">
+                <div class="course-icon">💻</div>
+                <div class="course-title" data-translate="courseWeb">Web Development</div>
+                <p class="course-desc" data-translate="courseWebDesc">Learn HTML, CSS, JavaScript basics</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-web" style="width: 35%"></div>
+                </div>
+                <small style="color: var(--gray-text);" id="progress-text-web">35% Complete</small>
+                <div>
+                    <button class="btn btn-primary" onclick="startLesson('web')" data-translate="btnStart">Start</button>
+                    <button class="btn btn-outline" onclick="downloadCourse('web')" data-translate="btnDownload">Download</button>
+                </div>
+            </div>
+            
+            <div class="card course-card">
+                <div class="course-icon">📱</div>
+                <div class="course-title" data-translate="courseDigital">Digital Literacy</div>
+                <p class="course-desc" data-translate="courseDigitalDesc">Computer basics, internet safety</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-digital" style="width: 60%"></div>
+                </div>
+                <small style="color: var(--gray-text);" id="progress-text-digital">60% Complete</small>
+                <div>
+                    <button class="btn btn-primary" onclick="startLesson('digital')" data-translate="btnStart">Start</button>
+                    <button class="btn btn-outline" onclick="downloadCourse('digital')" data-translate="btnDownload">Download</button>
+                </div>
+            </div>
+            
+            <div class="card course-card">
+                <div class="course-icon">🔢</div>
+                <div class="course-title" data-translate="courseMath">Mathematics</div>
+                <p class="course-desc" data-translate="courseMathDesc">Class 10 CBSE Mathematics</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-math" style="width: 20%"></div>
+                </div>
+                <small style="color: var(--gray-text);" id="progress-text-math">20% Complete</small>
+                <div>
+                    <button class="btn btn-primary" onclick="startLesson('math')" data-translate="btnStart">Start</button>
+                    <button class="btn btn-outline" onclick="downloadCourse('math')" data-translate="btnDownload">Download</button>
+                </div>
+            </div>
+            
+            <div class="card course-card">
+                <div class="course-icon">🌾</div>
+                <div class="course-title" data-translate="courseFarm">Smart Farming</div>
+                <p class="course-desc" data-translate="courseFarmDesc">Modern agricultural techniques</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-farm" style="width: 0%"></div>
+                </div>
+                <small style="color: var(--gray-text);" id="progress-text-farm">0% Complete</small>
+                <div>
+                    <button class="btn btn-primary" onclick="startLesson('farm')" data-translate="btnStart">Start</button>
+                    <button class="btn btn-outline" onclick="downloadCourse('farm')" data-translate="btnDownload">Download</button>
+                </div>
+            </div>
+            
+            <div class="card course-card">
+                <div class="course-icon">🗣️</div>
+                <div class="course-title" data-translate="courseEnglish">English Speaking</div>
+                <p class="course-desc" data-translate="courseEnglishDesc">Conversational English skills</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-english" style="width: 45%"></div>
+                </div>
+                <small style="color: var(--gray-text);" id="progress-text-english">45% Complete</small>
+                <div>
+                    <button class="btn btn-primary" onclick="startLesson('english')" data-translate="btnStart">Start</button>
+                    <button class="btn btn-outline" onclick="downloadCourse('english')" data-translate="btnDownload">Download</button>
+                </div>
+            </div>
+            
+            <div class="card course-card">
+                <div class="course-icon">⚡</div>
+                <div class="course-title" data-translate="courseSolar">Solar Energy Basics</div>
+                <p class="course-desc" data-translate="courseSolarDesc">Renewable energy fundamentals</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-solar" style="width: 10%"></div>
+                </div>
+                <small style="color: var(--gray-text);" id="progress-text-solar">10% Complete</small>
+                <div>
+                    <button class="btn btn-primary" onclick="startLesson('solar')" data-translate="btnStart">Start</button>
+                    <button class="btn btn-outline" onclick="downloadCourse('solar')" data-translate="btnDownload">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="planner">
+        <h2 class="section-title" data-translate="plannerTitle">Daily Study Planner</h2>
+        <div class="card">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 1.5rem;">
+                <div>
+                    <label data-translate="labelSubject">Subject</label>
+                    <input class="input" type="text" id="planner-subject" placeholder="e.g., Mathematics">
+                </div>
+                <div>
+                    <label data-translate="labelTime">Time</label>
+                    <input class="input" type="time" id="planner-time">
+                </div>
+                <div>
+                    <label data-translate="labelDuration">Duration (minutes)</label>
+                    <input class="input" type="number" id="planner-duration" value="60">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addPlannerTask()" data-translate="btnAddTask">Add Task</button>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;" data-translate="todaySchedule">Today's Schedule</h3>
+        <div id="planner-list" class="grid"></div>
+    </div>
+
+    <div class="section-content" id="quiz">
+        <h2 class="section-title" data-translate="quizTitle">Mini Quiz</h2>
+        <div class="card">
+            <div id="quiz-container">
+                <div class="quiz-question">
+                    <h3 data-translate="q1">1. What is HTML?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this, 'q1', 'a')">
+                            <span data-translate="q1a">A) HyperText Markup Language</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(this, 'q1', 'b')">
+                            <span data-translate="q1b">B) High Tech Modern Language</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(this, 'q1', 'c')">
+                            <span data-translate="q1c">C) Home Tool Markup Language</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3 data-translate="q2">2. Which planet is known as the Red Planet?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this, 'q2', 'a')">
+                            <span data-translate="q2a">A) Venus</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(this, 'q2', 'b')">
+                            <span data-translate="q2b">B) Mars</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(this, 'q2', 'c')">
+                            <span data-translate="q2c">C) Jupiter</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3 data-translate="q3">3. What is the capital of India?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this, 'q3', 'a')">
+                            <span data-translate="q3a">A) Mumbai</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(this, 'q3', 'b')">
+                            <span data-translate="q3b">B) New Delhi</span>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(this, 'q3', 'c')">
+                            <span data-translate="q3c">C) Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="submitQuiz()" data-translate="btnSubmit">Submit Quiz</button>
+            </div>
+            
+            <div id="quiz-result" style="display: none;">
+                <div class="score-display">
+                    <div class="score-number" id="score-value">0/3</div>
+                    <p data-translate="yourScore">Your Score</p>
+                    <p id="score-message" style="color: var(--gray-text); margin-top: 1rem;"></p>
+                    <button class="btn btn-primary" onclick="resetQuiz()" data-translate="btnRetry">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="glossary">
+        <h2 class="section-title" data-translate="glossaryTitle">Multilingual Glossary</h2>
+        <div class="card">
+            <input class="input" type="text" id="glossary-search" placeholder="Search term..." style="margin-bottom: 1.5rem;">
+            <div id="glossary-list" class="grid">
+                <div class="card">
+                    <h3 style="color: var(--primary-color);">Algorithm</h3>
+                    <p style="color: var(--gray-text); margin-top: 0.5rem;">
+                        <strong>English:</strong> Step-by-step procedure<br>
+                        <strong>తెలుగు:</strong> దశల వారీ విధానం<br>
+                        <strong>தமிழ்:</strong> படிப்படியான நடைமுறை<br>
+                        <strong>हिंदी:</strong> चरण-दर-चरण प्रक्रिया
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <h3 style="color: var(--primary-color);">Photosynthesis</h3>
+                    <p style="color: var(--gray-text); margin-top: 0.5rem;">
+                        <strong>English:</strong> Plants make food using sunlight<br>
+                        <strong>తెలుగు:</strong> మొక్కలు సూర్యకాంతి ఉపయోగించి ఆహారం తయారు చేస్తాయి<br>
+                        <strong>தமிழ்:</strong> தாவரங்கள் சூரிய ஒளியைப் பயன்படுத்தி உணவு தயாரிக்கின்றன<br>
+                        <strong>हिंदी:</strong> पौधे सूर्य के प्रकाश का उपयोग करके भोजन बनाते हैं
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <h3 style="color: var(--primary-color);">Internet</h3>
+                    <p style="color: var(--gray-text); margin-top: 0.5rem;">
+                        <strong>English:</strong> Global computer network<br>
+                        <strong>తెలుగు:</strong> ప్రపంచ కంప్యూటర్ నెట్‌వర్క్<br>
+                        <strong>தமிழ்:</strong> உலகளாவிய கணினி வலைப்பின்னல்<br>
+                        <strong>हिंदी:</strong> वैश्विक कंप्यूटर नेटवर्क
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="notes">
+        <h2 class="section-title" data-translate="notesTitle">Downloadable Notes</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📄 Science Notes - Class 10</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">Complete CBSE Science notes with diagrams</p>
+                <span class="badge badge-info">PDF</span>
+                <span class="badge badge-success">2.5 MB</span>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="downloadNote('science-10')" data-translate="btnDownload">Download</button>
+                    <button class="btn btn-outline" onclick="readNote('science-10')" data-translate="btnRead">Read Now</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📄 Mathematics Formulas</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">All important formulas for quick revision</p>
+                <span class="badge badge-info">PDF</span>
+                <span class="badge badge-success">1.8 MB</span>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="downloadNote('math-formulas')" data-translate="btnDownload">Download</button>
+                    <button class="btn btn-outline" onclick="readNote('math-formulas')" data-translate="btnRead">Read Now</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📄 English Grammar Guide</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">Complete grammar with examples</p>
+                <span class="badge badge-info">PDF</span>
+                <span class="badge badge-success">3.2 MB</span>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="downloadNote('english-grammar')" data-translate="btnDownload">Download</button>
+                    <button class="btn btn-outline" onclick="readNote('english-grammar')" data-translate="btnRead">Read Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="videos">
+        <h2 class="section-title" data-translate="videosTitle">Video Learning Center</h2>
+        <div class="video-container">
+            <div class="video-player">
+                <div class="video-placeholder" id="video-placeholder">
+                    <div class="video-placeholder-icon">🎥</div>
+                    <p>Select a video to start learning</p>
+                </div>
+                <video id="main-video" style="display: none;" controls></video>
+            </div>
+            <div class="video-controls">
+                <button class="video-btn" id="play-pause-btn" onclick="togglePlayPause()">▶️ Play</button>
+                <div class="video-progress">
+                    <div class="video-progress-fill" id="video-progress-fill"></div>
+                </div>
+                <span class="video-time" id="video-time">0:00 / 0:00</span>
+            </div>
+        </div>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 2rem;">
+            <div class="card" onclick="loadVideo('v1.mp4', 'Big Buck Bunny')">
+                <h3 style="color: var(--primary-color);">Big Buck Bunny</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">Animation basics</p>
+                <span class="badge badge-info">Animation</span>
+                <span class="badge badge-success">9:56</span>
+            </div>
+            
+            <div class="card" onclick="loadVideo('videoplayback.mp4', 'For Bigger Blazes')">
+                <h3 style="color: var(--primary-color);">For Bigger Blazes</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">Creative thinking</p>
+                <span class="badge badge-info">Creative</span>
+                <span class="badge badge-success">4:53</span>
+            </div>
+            
+            <div class="card" onclick="loadVideo('videoplayback1.mp4', 'For Bigger Joyrides')">
+                <h3 style="color: var(--primary-color);">For Bigger Joyrides</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">Entertainment</p>
+                <span class="badge badge-info">Entertainment</span>
+                <span class="badge badge-success">3:27</span>
+            </div>
+            
+            <div class="card" onclick="loadVideo('videoplayback2.mp4', 'Sintel')">
+                <h3 style="color: var(--primary-color);">Sintel</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">3D Animation</p>
+                <span class="badge badge-info">Animation</span>
+                <span class="badge badge-success">10:34</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="volunteers">
+        <h2 class="section-title" data-translate="volunteersTitle">Find a Volunteer Teacher</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="volunteersDesc">Connect with professionals who volunteer their free time to teach students for FREE!</p>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="searchTeacher">Search for Teacher</h3>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 1rem;">
+                <div>
+                    <label data-translate="labelSkill">Skill/Subject</label>
+                    <select class="input" id="search-skill">
+                        <option value="programming" data-translate="skillProgramming">Programming</option>
+                        <option value="english" data-translate="skillEnglish">English</option>
+                        <option value="math" data-translate="skillMath">Mathematics</option>
+                        <option value="science" data-translate="skillScience">Science</option>
+                        <option value="design" data-translate="skillDesign">Design</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelLanguage">Preferred Language</label>
+                    <select class="input" id="search-language">
+                        <option value="en" data-translate="langEnglish">English</option>
+                        <option value="te" data-translate="langTelugu">Telugu</option>
+                        <option value="ta" data-translate="langTamil">Tamil</option>
+                        <option value="hi" data-translate="langHindi">Hindi</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="searchTeachers()" data-translate="btnSearch">Search Teachers</button>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="availableTeachers">Available Volunteer Teachers</h3>
+        <div id="teachers-list" class="grid">
+            <div class="card volunteer-card">
+                <div class="volunteer-avatar">👨‍💻</div>
+                <div class="volunteer-info">
+                    <h4 style="color: var(--primary-color);">Rajesh Kumar</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">Software Engineer @ TCS</p>
+                    <p style="margin: 0.5rem 0;">
+                        <span class="badge badge-success">JavaScript</span>
+                        <span class="badge badge-success">Python</span>
+                        <span class="badge badge-info">English</span>
+                    </p>
+                    <p style="color: var(--gray-text); font-size: 0.85rem;">Available: Weekends 6-8 PM</p>
+                </div>
+                <button class="btn btn-primary" onclick="connectTeacher('Rajesh Kumar')" data-translate="btnConnect">Connect</button>
+            </div>
+            
+            <div class="card volunteer-card">
+                <div class="volunteer-avatar">👩‍🏫</div>
+                <div class="volunteer-info">
+                    <h4 style="color: var(--primary-color);">Priya Sharma</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">Teacher @ Delhi Public School</p>
+                    <p style="margin: 0.5rem 0;">
+                        <span class="badge badge-success">Mathematics</span>
+                        <span class="badge badge-success">Science</span>
+                        <span class="badge badge-info">Hindi</span>
+                    </p>
+                    <p style="color: var(--gray-text); font-size: 0.85rem;">Available: Weekdays 7-9 PM</p>
+                </div>
+                <button class="btn btn-primary" onclick="connectTeacher('Priya Sharma')" data-translate="btnConnect">Connect</button>
+            </div>
+            
+            <div class="card volunteer-card">
+                <div class="volunteer-avatar">👨‍🎓</div>
+                <div class="volunteer-info">
+                    <h4 style="color: var(--primary-color);">Venkat Reddy</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">UI/UX Designer @ Infosys</p>
+                    <p style="margin: 0.5rem 0;">
+                        <span class="badge badge-success">Web Design</span>
+                        <span class="badge badge-success">Figma</span>
+                        <span class="badge badge-info">Telugu</span>
+                    </p>
+                    <p style="color: var(--gray-text); font-size: 0.85rem;">Available: Weekends 10 AM-12 PM</p>
+                </div>
+                <button class="btn btn-primary" onclick="connectTeacher('Venkat Reddy')" data-translate="btnConnect">Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="teach">
+        <h2 class="section-title" data-translate="teachTitle">Volunteer to Teach</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="teachDesc">Share your knowledge with village students in your free time. Make a difference!</p>
+        
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="registerTeacher">Register as Volunteer Teacher</h3>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <label data-translate="labelName">Your Name</label>
+                    <input class="input" type="text" id="teach-name" placeholder="Full Name">
+                </div>
+                <div>
+                    <label data-translate="labelProfession">Profession</label>
+                    <input class="input" type="text" id="teach-profession" placeholder="Software Engineer, Teacher, etc.">
+                </div>
+                <div>
+                    <label data-translate="labelCompany">Company/Organization</label>
+                    <input class="input" type="text" id="teach-company" placeholder="Company name">
+                </div>
+                <div>
+                    <label data-translate="labelExpertise">Expertise/Skills</label>
+                    <input class="input" type="text" id="teach-expertise" placeholder="Programming, Math, Science...">
+                </div>
+                <div>
+                    <label data-translate="labelTeachLanguage">Teaching Language</label>
+                    <select class="input" id="teach-language">
+                        <option value="en" data-translate="langEnglish">English</option>
+                        <option value="te" data-translate="langTelugu">Telugu</option>
+                        <option value="ta" data-translate="langTamil">Tamil</option>
+                        <option value="hi" data-translate="langHindi">Hindi</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelAvailability">Availability</label>
+                    <input class="input" type="text" id="teach-availability" placeholder="e.g., Weekends 6-8 PM">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelContact">Contact (Email/Phone)</label>
+                    <input class="input" type="text" id="teach-contact" placeholder="your@email.com or phone">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="registerTeacher()" data-translate="btnRegister">Register as Teacher</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="progress">
+        <h2 class="section-title" data-translate="progressTitle">Your Learning Progress</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div class="card">
+                <h3 style="font-size: 3rem; color: var(--primary-color); margin-bottom: 0.5rem;" id="eco-points">850</h3>
+                <p style="color: var(--gray-text);" data-translate="ecoPoints">Eco Points Earned</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 0.5rem;" id="courses-completed">6</h3>
+                <p style="color: var(--gray-text);" data-translate="coursesCompleted">Courses Completed</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 3rem; color: var(--warning-color); margin-bottom: 0.5rem;" id="hours-learned">24</h3>
+                <p style="color: var(--gray-text);" data-translate="hoursLearned">Hours Learned</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 3rem; color: var(--primary-color); margin-bottom: 0.5rem;" id="days-streak">15</h3>
+                <p style="color: var(--gray-text);" data-translate="daysStreak">Days Streak</p>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;" data-translate="achievements">Achievements</h3>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏆</div>
+                <p data-translate="badge1">Quick Learner</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎯</div>
+                <p data-translate="badge2">Goal Setter</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">📚</div>
+                <p data-translate="badge3">Bookworm</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">⭐</div>
+                <p data-translate="badge4">Rising Star</p>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+        <a href="education.html" data-translate="navEducation">Education</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="modal" id="lesson-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="lesson-title">Lesson</h3>
+            <span class="close-modal" onclick="closeModal('lesson-modal')">&times;</span>
+        </div>
+        <div class="lesson-content" id="lesson-content">
+        </div>
+    </div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navAbout: "About",
+        navEnergy: "Energy",
+        navAgriculture: "Agriculture",
+        navEducation: "Education",
+        navMarketplace: "Marketplace",
+        navContact: "Contact",
+        eduTitle: "📚 Digital Learning Hub",
+        eduSubtitle: "Quality education accessible offline, in local languages, with free volunteer teachers",
+        btnCourses: "📚 Courses",
+        btnPlanner: "📝 Study Planner",
+        btnQuiz: "🧮 Quiz",
+        btnGlossary: "🌐 Glossary",
+        btnNotes: "📄 Notes",
+        btnVideos: "🎥 Videos",
+        btnVolunteers: "👨‍🏫 Find Teacher",
+        btnTeach: "🎓 Teach",
+        btnProgress: "🏅 Progress",
+        coursesTitle: "Course Library",
+        courseWeb: "Web Development",
+        courseWebDesc: "Learn HTML, CSS, JavaScript basics",
+        courseDigital: "Digital Literacy",
+        courseDigitalDesc: "Computer basics, internet safety",
+        courseMath: "Mathematics",
+        courseMathDesc: "Class 10 CBSE Mathematics",
+        courseFarm: "Smart Farming",
+        courseFarmDesc: "Modern agricultural techniques",
+        courseEnglish: "English Speaking",
+        courseEnglishDesc: "Conversational English skills",
+        courseSolar: "Solar Energy Basics",
+        courseSolarDesc: "Renewable energy fundamentals",
+        btnStart: "Start",
+        btnDownload: "Download",
+        plannerTitle: "Daily Study Planner",
+        labelSubject: "Subject",
+        labelTime: "Time",
+        labelDuration: "Duration (minutes)",
+        btnAddTask: "Add Task",
+        todaySchedule: "Today's Schedule",
+        quizTitle: "Mini Quiz",
+        q1: "1. What is HTML?",
+        q1a: "A) HyperText Markup Language",
+        q1b: "B) High Tech Modern Language",
+        q1c: "C) Home Tool Markup Language",
+        q2: "2. Which planet is known as the Red Planet?",
+        q2a: "A) Venus",
+        q2b: "B) Mars",
+        q2c: "C) Jupiter",
+        q3: "3. What is the capital of India?",
+        q3a: "A) Mumbai",
+        q3b: "B) New Delhi",
+        q3c: "C) Bangalore",
+        btnSubmit: "Submit Quiz",
+        yourScore: "Your Score",
+        btnRetry: "Try Again",
+        glossaryTitle: "Multilingual Glossary",
+        notesTitle: "Downloadable Notes",
+        btnRead: "Read Now",
+        volunteersTitle: "Find a Volunteer Teacher",
+        volunteersDesc: "Connect with professionals who volunteer their free time to teach students for FREE!",
+        searchTeacher: "Search for Teacher",
+        labelSkill: "Skill/Subject",
+        skillProgramming: "Programming",
+        skillEnglish: "English",
+        skillMath: "Mathematics",
+        skillScience: "Science",
+        skillDesign: "Design",
+        labelLanguage: "Preferred Language",
+        langEnglish: "English",
+        langTelugu: "Telugu",
+        langTamil: "Tamil",
+        langHindi: "Hindi",
+        btnSearch: "Search Teachers",
+        availableTeachers: "Available Volunteer Teachers",
+        btnConnect: "Connect",
+        teachTitle: "Volunteer to Teach",
+        teachDesc: "Share your knowledge with village students in your free time. Make a difference!",
+        registerTeacher: "Register as Volunteer Teacher",
+        labelName: "Your Name",
+        labelProfession: "Profession",
+        labelCompany: "Company/Organization",
+        labelExpertise: "Expertise/Skills",
+        labelTeachLanguage: "Teaching Language",
+        labelAvailability: "Availability",
+        labelContact: "Contact (Email/Phone)",
+        btnRegister: "Register as Teacher",
+        progressTitle: "Your Learning Progress",
+        ecoPoints: "Eco Points Earned",
+        coursesCompleted: "Courses Completed",
+        hoursLearned: "Hours Learned",
+        daysStreak: "Days Streak",
+        achievements: "Achievements",
+        badge1: "Quick Learner",
+        badge2: "Goal Setter",
+        badge3: "Bookworm",
+        badge4: "Rising Star",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerQuickLinks: "Quick Links",
+        footerContact: "Contact Us",
+        footerEmail: "Email: info@smartvillage.gov.in",
+        footerPhone: "Phone: +91 1800-XXX-XXXX",
+        footerAddress: "Address: Rural Development Center, New Delhi, India",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved.",
+        videosTitle: "Video Learning Center"
+    },
+    te: {
+        logo: "స్మార్ట్ విలేజ్",
+        navHome: "హోమ్",
+        navAbout: "గురించి",
+        navEnergy: "శక్తి",
+        navAgriculture: "వ్యవసాయం",
+        navEducation: "విద్య",
+        navMarketplace: "మార్కెట్‌ప్లేస్",
+        navContact: "సంప్రదించండి",
+        eduTitle: "📚 డిజిటల్ లెర్నింగ్ హబ్",
+        eduSubtitle: "ఆఫ్‌లైన్‌లో, స్థానిక భాషలలో, ఉచిత స్వచ్ఛంద ఉపాధ్యాయులతో నాణ్యమైన విద్య అందుబాటులో ఉంది",
+        btnCourses: "📚 కోర్సులు",
+        btnPlanner: "📝 అధ్యయన ప్రణాళిక",
+        btnQuiz: "🧮 క్విజ్",
+        btnGlossary: "🌐 పదకోశం",
+        btnNotes: "📄 నోట్స్",
+        btnVideos: "🎥 వీడియోలు",
+        btnVolunteers: "👨‍🏫 ఉపాధ్యాయుడిని కనుగొనండి",
+        btnTeach: "🎓 బోధించండి",
+        btnProgress: "🏅 పురోగతి",
+        coursesTitle: "కోర్సు లైబ్రరీ",
+        courseWeb: "వెబ్ డెవలప్‌మెంట్",
+        courseWebDesc: "HTML, CSS, JavaScript ప్రాథమిక అంశాలు నేర్చుకోండి",
+        courseDigital: "డిజిటల్ అక్షరాస్యత",
+        courseDigitalDesc: "కంప్యూటర్ ప్రాథమికాలు, ఇంటర్నెట్ భద్రత",
+        courseMath: "గణితం",
+        courseMathDesc: "తరగతి 10 CBSE గణితం",
+        courseFarm: "స్మార్ట్ వ్యవసాయం",
+        courseFarmDesc: "ఆధునిక వ్యవసాయ పద్ధతులు",
+        courseEnglish: "ఇంగ్లీష్ మాట్లాడటం",
+        courseEnglishDesc: "సంభాషణ ఇంగ్లీష్ నైపుణ్యాలు",
+        courseSolar: "సౌర శక్తి ప్రాథమికాలు",
+        courseSolarDesc: "పునరుత్పాదక శక్తి ప్రాథమిక అంశాలు",
+        btnStart: "ప్రారంభించండి",
+        btnDownload: "డౌన్‌లోడ్ చేయండి"
+    },
+    ta: {
+        logo: "ஸ்மார்ட் வில்லேஜ்",
+        navHome: "முகப்பு",
+        navAbout: "பற்றி",
+        navEnergy: "ஆற்றல்",
+        navAgriculture: "வேளாண்மை",
+        navEducation: "கல்வி",
+        navMarketplace: "சந்தை",
+        navContact: "தொடர்பு",
+        eduTitle: "📚 டிஜிட்டல் கற்றல் மையம்",
+        eduSubtitle: "ஆஃப்லைனில், உள்ளூர் மொழிகளில், இலவச தன்னார்வ ஆசிரியர்களுடன் தரமான கல்வி அணுகக்கூடியது",
+        btnCourses: "📚 பாடநெறிகள்",
+        btnPlanner: "📝 படிப்பு திட்டம்",
+        btnQuiz: "🧮 வினாடி வினா",
+        btnGlossary: "🌐 சொற்களஞ்சியம்",
+        btnNotes: "📄 குறிப்புகள்",
+        btnVideos: "🎥 வீடியோலு",
+        btnVolunteers: "👨‍🏫 ஆசிரியரைக் கண்டறியவும்",
+        btnTeach: "🎓 கற்பிக்கவும்",
+        btnProgress: "🏅 முன்னேற்றம்",
+        coursesTitle: "பாடநெறி நூலகம்",
+        courseWeb: "இணைய மேம்பாடு",
+        courseWebDesc: "HTML, CSS, JavaScript அடிப்படைகளைக் கற்றுக்கொள்ளுங்கள்",
+        courseDigital: "டிஜிட்டல் எழுத்தறிவு",
+        courseDigitalDesc: "கணினி அடிப்படைகள், இணைய பாதுகாப்பு",
+        courseMath: "கணிதம்",
+        courseMathDesc: "வகுப்பு 10 CBSE கணிதம்",
+        courseFarm: "ஸ்மார்ட் வேளாண்மை",
+        courseFarmDesc: "நவீன விவசாய நுட்பங்கள்",
+        courseEnglish: "ஆங்கிலம் பேசுதல்",
+        courseEnglishDesc: "உரையாடல் ஆங்கில திறன்கள்",
+        courseSolar: "சூரிய ஆற்றல் அடிப்படைகள்",
+        courseSolarDesc: "புதுப்பிக்கத்தக்க ஆற்றல் அடிப்படைகள்",
+        btnStart: "தொடங்கு",
+        btnDownload: "பதிவிறக்கவும்"
+    },
+    hi: {
+        logo: "स्मार्ट विलेज",
+        navHome: "होम",
+        navAbout: "के बारे में",
+        navEnergy: "ऊर्जा",
+        navAgriculture: "कृषि",
+        navEducation: "शिक्षा",
+        navMarketplace: "बाज़ार",
+        navContact: "संपर्क",
+        eduTitle: "📚 डिजिटल लर्निंग हब",
+        eduSubtitle: "ऑफ़लाइन, स्थानीय भाषाओं में, मुफ्त स्वयंसेवक शिक्षकों के साथ गुणवத்தापूर्ण शिक्षा सुलभ",
+        btnCourses: "📚 पाठ्यक्रम",
+        btnPlanner: "📝 अध्ययन योजनाकार",
+        btnQuiz: "🧮 क्विज",
+        btnGlossary: "🌐 शब्दावली",
+        btnNotes: "📄 नोट्स",
+        btnVideos: "🎥 वीडियो",
+        btnVolunteers: "👨‍🏫 शिक्षक खोजें",
+        btnTeach: "🎓 पढ़ाएं",
+        btnProgress: "🏅 प्रगति",
+        coursesTitle: "पाठ्यक्रम पुस्तकालय",
+        courseWeb: "वेब विकास",
+        courseWebDesc: "HTML, CSS, JavaScript मूल बातें",
+        courseDigital: "डिजिटल साक्षरता",
+        courseDigitalDesc: "कंप्यूटर मूल बातें, इंटरनेट सुरक्षा",
+        courseMath: "गणित",
+        courseMathDesc: "कक्षा 10 CBSE गणित",
+        courseFarm: "स्मार्ट खेती",
+        courseFarmDesc: "आधुनिक कृषि तकनीकें",
+        courseEnglish: "अंग्रेजी बोलना",
+        courseEnglishDesc: "वार्तात्मक अंग्रेजी कौशल",
+        courseSolar: "सौर ऊर्जा बुनियादी बातें",
+        courseSolarDesc: "नवीकरणीय ऊर्जा मूल बातें",
+        btnStart: "शुरू करें",
+        btnDownload: "डाउनलोड करें"
+    }
+};
+
+let currentLang = 'en';
+const quizAnswers = { q1: 'a', q2: 'b', q3: 'b' };
+const userAnswers = {};
+const courseProgress = {
+    web: 35,
+    digital: 60,
+    math: 20,
+    farm: 0,
+    english: 45,
+    solar: 10
+};
+const userProgress = {
+    ecoPoints: 850,
+    coursesCompleted: 6,
+    hoursLearned: 24,
+    daysStreak: 15
+};
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.className = `notification ${type} show`;
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('show');
+}
+
+function openModal(modalId) {
+    document.getElementById(modalId).classList.add('show');
+}
+
+function checkAuth() {
+    const user = localStorage.getItem('smartVillageUser');
+    if (!user) {
+        return null;
+    }
+    try {
+        return JSON.parse(user);
+    } catch (e) {
+        return null;
+    }
+}
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+const menuBtns = document.querySelectorAll('.menu-btn');
+const sections = document.querySelectorAll('.section-content');
+
+menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach(section => section.classList.remove('active'));
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+    });
+});
+
+function startLesson(courseId) {
+    const lessons = {
+        web: {
+            title: "Web Development - Lesson 1",
+            content: `
+                <h2>Introduction to Web Development</h2>
+                <p>Welcome to Web Development! In this lesson, you'll learn the basics of HTML, CSS, and JavaScript.</p>
+                <h3>What is HTML?</h3>
+                <p>HTML (HyperText Markup Language) is the standard markup language for creating web pages. It provides the structure and content of web pages.</p>
+                <h3>Basic HTML Structure</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>CSS Basics</h3>
+                <p>CSS (Cascading Style Sheets) is used for styling HTML elements and making web pages visually appealing.</p>
+                <pre><code>body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}</code></pre>
+                <h3>JavaScript Introduction</h3>
+                <p>JavaScript adds interactivity to web pages. It allows you to create dynamic content and respond to user actions.</p>
+                <pre><code>console.log("Hello, World!");</code></pre>
+            `
+        },
+        digital: {
+            title: "Digital Literacy - Lesson 1",
+            content: `
+                <h2>Introduction to Digital Literacy</h2>
+                <p>Welcome to Digital Literacy! This lesson covers the basics of computer usage and internet safety.</p>
+                <h3>Computer Basics</h3>
+                <p>A computer is an electronic device that can process information according to instructions.</p>
+                <h3>Parts of a Computer</h3>
+                <ul>
+                    <li>Monitor - Displays visual output</li>
+                    <li>CPU - Processes instructions</li>
+                    <li>Keyboard - Input device</li>
+                    <li>Mouse - Pointing device</li>
+                    <li>Printer - Output device</li>
+                </ul>
+                <h3>Internet Safety</h3>
+                <p>Always protect your personal information online and be cautious when sharing data.</p>
+                <ul>
+                    <li>Use strong, unique passwords</li>
+                    <li>Don't share personal information with strangers</li>
+                    <li>Be cautious about clicking on links</li>
+                    <li>Keep software updated</li>
+                </ul>
+            `
+        },
+        math: {
+            title: "Mathematics - Lesson 1",
+            content: `
+                <h2>Introduction to Mathematics</h2>
+                <p>Welcome to Mathematics! This lesson covers fundamental concepts that will help you in your studies.</p>
+                <h3>Number Systems</h3>
+                <p>There are several number systems in mathematics:</p>
+                <ul>
+                    <li>Decimal (Base-10)</li>
+                    <li>Binary (Base-2)</li>
+                    <li>Hexadecimal (Base-16)</li>
+                    <li>Octal (Base-8)</li>
+                </ul>
+                <h3>Basic Operations</h3>
+                <p>The four basic operations in mathematics are:</p>
+                <ul>
+                    <li>Addition (+)</li>
+                    <li>Subtraction (-)</li>
+                    <li>Multiplication (×)</li>
+                    <li>Division (÷)</li>
+                </ul>
+            `
+        },
+        farm: {
+            title: "Smart Farming - Lesson 1",
+            content: `
+                <h2>Introduction to Smart Farming</h2>
+                <p>Welcome to Smart Farming! This lesson introduces modern agricultural techniques that help increase productivity while being environmentally friendly.</p>
+                <h3>Sustainable Agriculture</h3>
+                <p>Sustainable agriculture focuses on farming practices that meet current needs without compromising the ability of future generations to meet their own needs.</p>
+                <h3>Modern Techniques</h3>
+                <ul>
+                    <li>Precision Agriculture</li>
+                    <li>Hydroponics</li>
+                    <li>Organic Farming</li>
+                    <li>Vertical Farming</li>
+                </ul>
+            `
+        },
+        english: {
+            title: "English Speaking - Lesson 1",
+            content: `
+                <h2>Introduction to English Speaking</h2>
+                <p>Welcome to English Speaking! This lesson will help you improve your conversational English skills.</p>
+                <h3>Basic Greetings</h3>
+                <p>Common ways to greet people in English:</p>
+                <ul>
+                    <li>Hello! / Hi!</li>
+                    <li>Good morning / Good afternoon / Good evening</li>
+                    <li>How are you?</li>
+                    <li>Nice to meet you</li>
+                </ul>
+                <h3>Introducing Yourself</h3>
+                <p>When introducing yourself, you can say:</p>
+                <p>"Hi, I'm [Your Name]. I'm from [Your Village]."</p>
+            `
+        },
+        solar: {
+            title: "Solar Energy Basics - Lesson 1",
+            content: `
+                <h2>Introduction to Solar Energy</h2>
+                <p>Welcome to Solar Energy! This lesson covers the basics of renewable energy from the sun.</p>
+                <h3>What is Solar Energy?</h3>
+                <p>Solar energy is radiant light and heat from the sun that is converted into electricity using photovoltaic cells.</p>
+                <h3>Types of Solar Energy</h3>
+                <ul>
+                    <li>Photovoltaic (PV) - Converts sunlight directly into electricity</li>
+                    <li>Concentrated Solar Power (CSP) - Uses mirrors to concentrate sunlight to heat a fluid</li>
+                    <li>Solar Thermal - Uses solar heat to create steam to drive turbines</li>
+                </ul>
+            `
+        }
+    };
+    
+    const lessonModal = document.getElementById('lesson-modal');
+    const lessonTitle = document.getElementById('lesson-title');
+    const lessonContent = document.getElementById('lesson-content');
+    
+    lessonTitle.textContent = lessons[courseId].title;
+    lessonContent.innerHTML = lessons[courseId].content;
+    openModal('lesson-modal');
+    
+    updateCourseProgress(courseId, 5);
+}
+
+function updateCourseProgress(courseId, increment) {
+    courseProgress[courseId] = Math.min(100, courseProgress[courseId] + increment);
+    document.getElementById(`progress-${courseId}`).style.width = courseProgress[courseId] + '%';
+    document.getElementById(`progress-text-${courseId}`).textContent = courseProgress[courseId] + '% Complete';
+    
+    localStorage.setItem('courseProgress', JSON.stringify(courseProgress));
+    
+    if (courseProgress[courseId] === 100) {
+        userProgress.coursesCompleted++;
+        localStorage.setItem('userProgress', JSON.stringify(userProgress));
+        document.getElementById('courses-completed').textContent = userProgress.coursesCompleted;
+    }
+}
+
+function downloadCourse(courseId) {
+    const courseTitles = {
+        web: 'Web Development',
+        digital: 'Digital Literacy',
+        math: 'Mathematics',
+        farm: 'Smart Farming',
+        english: 'English Speaking',
+        solar: 'Solar Energy Basics'
+    };
+    
+    showNotification(`Downloading ${courseTitles[courseId]} course for offline access...`);
+    
+    setTimeout(() => {
+        showNotification(`${courseTitles[courseId]} downloaded successfully!`);
+    }, 2000);
+}
+
+function addPlannerTask() {
+    const subject = document.getElementById('planner-subject').value;
+    const time = document.getElementById('planner-time').value;
+    const duration = document.getElementById('planner-duration').value;
+    
+    if (subject && time) {
+        const plannerTasks = JSON.parse(localStorage.getItem('plannerTasks') || '[]');
+        const task = {
+            id: Date.now(),
+            subject: subject,
+            time: time,
+            duration: duration,
+            completed: false,
+            date: new Date().toDateString()
+        };
+        
+        plannerTasks.push(task);
+        localStorage.setItem('plannerTasks', JSON.stringify(plannerTasks));
+        
+        renderPlannerTasks();
+        
+        document.getElementById('planner-subject').value = '';
+        document.getElementById('planner-time').value = '';
+        document.getElementById('planner-duration').value = '60';
+        showNotification('Task added to your study planner!');
+    } else {
+        showNotification('Please fill in subject and time', 'error');
+    }
+}
+
+function renderPlannerTasks() {
+    const plannerTasks = JSON.parse(localStorage.getItem('plannerTasks') || '[]');
+    const plannerList = document.getElementById('planner-list');
+    plannerList.innerHTML = '';
+    
+    const today = new Date().toDateString();
+    const todayTasks = plannerTasks.filter(task => task.date === today);
+    
+    if (todayTasks.length === 0) {
+        plannerList.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No tasks scheduled for today</p>';
+    } else {
+        todayTasks.forEach(task => {
+            const taskElement = document.createElement('div');
+            taskElement.className = 'card';
+            taskElement.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">${task.subject}</h4>
+                        <p style="color: var(--gray-text);">⏰ ${task.time} | ⏱️ ${task.duration} minutes</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="toggleTaskComplete(${task.id})">${task.completed ? 'Undo' : 'Complete'}</button>
+                </div>
+            `;
+            plannerList.appendChild(taskElement);
+        });
+    }
+}
+
+function toggleTaskComplete(taskId) {
+    const plannerTasks = JSON.parse(localStorage.getItem('plannerTasks') || '[]');
+    const task = plannerTasks.find(t => t.id === taskId);
+    
+    if (task) {
+        task.completed = !task.completed;
+        localStorage.setItem('plannerTasks', JSON.stringify(plannerTasks));
+        renderPlannerTasks();
+        
+        if (task.completed) {
+            userProgress.hoursLearned += task.duration / 60;
+            localStorage.setItem('userProgress', JSON.stringify(userProgress));
+            document.getElementById('hours-learned').textContent = userProgress.hoursLearned;
+        }
+    }
+}
+
+function selectOption(element, question, answer) {
+    const options = element.parentElement.querySelectorAll('.quiz-option');
+    options.forEach(opt => opt.classList.remove('selected'));
+    element.classList.add('selected');
+    userAnswers[question] = answer;
+}
+
+function submitQuiz() {
+    let score = 0;
+    Object.keys(quizAnswers).forEach(q => {
+        if (userAnswers[q] === quizAnswers[q]) score++;
+    });
+    
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('score-value').textContent = `${score}/3`;
+    
+    let message = '';
+    if (score === 3) message = 'Perfect! You got all answers correct! 🎉';
+    else if (score === 2) message = 'Great job! Almost there! 👍';
+    else if (score === 1) message = 'Good effort! Keep learning! 💪';
+    else message = 'Keep practicing! You can do better! 📚';
+    
+    document.getElementById('score-message').textContent = message;
+    
+    userProgress.ecoPoints += score * 10;
+    localStorage.setItem('userProgress', JSON.stringify(userProgress));
+    document.getElementById('eco-points').textContent = userProgress.ecoPoints;
+}
+
+function resetQuiz() {
+    document.getElementById('quiz-container').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+    Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+}
+
+function downloadNote(noteId) {
+    const noteTitles = {
+        'science-10': 'Science Notes - Class 10',
+        'math-formulas': 'Mathematics Formulas',
+        'english-grammar': 'English Grammar Guide'
+    };
+    
+    showNotification(`Downloading ${noteTitles[noteId]} notes...`);
+    
+    setTimeout(() => {
+        showNotification(`${noteTitles[noteId]} downloaded successfully!`);
+    }, 1500);
+}
+
+function readNote(noteId) {
+    const noteTitles = {
+        'science-10': 'Science Notes - Class 10',
+        'math-formulas': 'Mathematics Formulas',
+        'english-grammar': 'English Grammar Guide'
+    };
+    
+    showNotification(`Opening ${noteTitles[noteId]} with text-to-speech support...`);
+    
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance();
+        utterance.text = noteTitles[noteId];
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        utterance.lang = currentLang === 'en' ? 'en-US' : currentLang === 'te' ? 'te-IN' : currentLang === 'ta' ? 'ta-IN' : 'hi-IN';
+        utterance.onend = () => {
+            showNotification('Reading completed!');
+        };
+        utterance.start();
+    }
+}
+
+function searchTeachers() {
+    const skill = document.getElementById('search-skill').value;
+    const language = document.getElementById('search-language').value;
+    
+    showNotification(`Searching for teachers with:\nSkill: ${skill}\nLanguage: ${language}\n\nShowing matching results...`);
+}
+
+function connectTeacher(name) {
+    showNotification(`Connecting you with ${name}...\n\nYou will receive their contact details and can schedule a FREE learning session!`);
+}
+
+function registerTeacher() {
+    const name = document.getElementById('teach-name').value;
+    const profession = document.getElementById('teach-profession').value;
+    const expertise = document.getElementById('teach-expertise').value;
+    const language = document.getElementById('teach-language').value;
+    const availability = document.getElementById('teach-availability').value;
+    const contact = document.getElementById('teach-contact').value;
+    
+    if (name && profession && expertise && language && contact) {
+        const teachers = JSON.parse(localStorage.getItem('volunteerTeachers') || '[]');
+        const newTeacher = {
+            id: Date.now(),
+            name: name,
+            profession: profession,
+            expertise: expertise,
+            language: language,
+            availability: availability,
+            contact: contact
+        };
+        
+        teachers.push(newTeacher);
+        localStorage.setItem('volunteerTeachers', JSON.stringify(teachers));
+        
+        showNotification(`Thank you ${name}!\n\nYour registration as volunteer teacher is complete. Students will be able to connect with you for FREE lessons!`);
+        
+        document.getElementById('teach-name').value = '';
+        document.getElementById('teach-profession').value = '';
+        document.getElementById('teach-expertise').value = '';
+        document.getElementById('teach-language').value = 'en';
+        document.getElementById('teach-availability').value = '';
+        document.getElementById('teach-contact').value = '';
+    } else {
+        showNotification('Please fill in all required fields', 'error');
+    }
+}
+
+function loadVideoPlayer() {
+    const video = document.getElementById('main-video');
+    const placeholder = document.getElementById('video-placeholder');
+    
+    video.addEventListener('loadedmetadata', () => {
+        document.getElementById('video-time').textContent = formatTime(video.duration);
+    });
+    
+    video.addEventListener('timeupdate', () => {
+        const current = video.currentTime;
+        const duration = video.duration;
+        document.getElementById('video-time').textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+        const progress = (current / duration) * 100;
+        document.getElementById('video-progress-fill').style.width = progress + '%';
+    });
+    
+    video.addEventListener('ended', () => {
+        document.getElementById('play-pause-btn').textContent = '▶️ Play';
+    });
+}
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+}
+
+function togglePlayPause() {
+    const video = document.getElementById('main-video');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    
+    if (video.paused) {
+        video.play();
+        playPauseBtn.textContent = '⏸️ Pause';
+    } else {
+        video.pause();
+        playPauseBtn.textContent = '▶️ Play';
+    }
+}
+
+function loadVideo(url, title) {
+    const video = document.getElementById('main-video');
+    const placeholder = document.getElementById('video-placeholder');
+    
+    video.src = url;
+    video.style.display = 'block';
+    placeholder.style.display = 'none';
+    
+    document.getElementById('play-pause-btn').textContent = '▶️ Play';
+    
+    loadVideoPlayer();
+}
+
+function updateStats() {
+    const stats = {
+        ecoPoints: 850,
+        coursesCompleted: 6,
+        hoursLearned: 24,
+        daysStreak: 15
+    };
+    
+    document.getElementById('eco-points').textContent = stats.ecoPoints;
+    document.getElementById('courses-completed').textContent = stats.coursesCompleted;
+    document.getElementById('hours-learned').textContent = stats.hoursLearned;
+    document.getElementById('days-streak').textContent = stats.daysStreak;
+}
+
+window.addEventListener('load', () => {
+    const user = checkAuth();
+    if (!user) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    const header = document.querySelector('nav');
+    if (header) {
+        const backBtn = document.createElement('a');
+        backBtn.href = user.role + '-dashboard.html';
+        backBtn.textContent = '← Back to Dashboard';
+        backBtn.style.cssText = 'padding: 10px 20px; background: #11998e; color: white; border-radius: 8px; text-decoration: none; margin-right: 15px;';
+        header.insertBefore(backBtn, header.firstChild);
+    }
+    
+    translatePage(currentLang);
+    renderPlannerTasks();
+    updateStats();
+    loadVideoPlayer();
+    
+    const savedLang = localStorage.getItem('preferredLanguage');
+    if (savedLang && translations[savedLang]) {
+        document.getElementById('lang-toggle').value = savedLang;
+        translatePage(savedLang);
+    }
+    
+    const savedProgress = localStorage.getItem('userProgress');
+    if (savedProgress) {
+        userProgress = JSON.parse(savedProgress);
+        document.getElementById('eco-points').textContent = userProgress.ecoPoints;
+        document.getElementById('courses-completed').textContent = userProgress.coursesCompleted;
+        document.getElementById('hours-learned').textContent = userProgress.hoursLearned;
+        document.getElementById('days-streak').textContent = userProgress.daysStreak;
+    }
+    
+    const savedCourseProgress = localStorage.getItem('courseProgress');
+    if (savedCourseProgress) {
+        courseProgress = JSON.parse(savedCourseProgress);
+        Object.keys(courseProgress).forEach(courseId => {
+            document.getElementById(`progress-${courseId}`).style.width = courseProgress[courseId] + '%';
+            document.getElementById(`progress-text-${courseId}`).textContent = courseProgress[courseId] + '% Complete';
+        });
+    }
+});
+
+const langToggle = document.getElementById('lang-toggle');
+langToggle.addEventListener('change', (e) => {
+    translatePage(e.target.value);
+});
+
+const voiceBtn = document.getElementById('voice-btn');
+voiceBtn.addEventListener('click', () => {
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = currentLang === 'en' ? 'en-US' : currentLang === 'te' ? 'te-IN' : currentLang === 'ta' ? 'ta-IN' : 'hi-IN';
+        
+        recognition.start();
+        showNotification('Listening... Say a command like "show courses" or "show teachers" or "read notes"');
+        
+        recognition.onresult = (event) => {
+            const command = event.results[0][0].transcript.toLowerCase();
+            processVoiceCommand(command);
+        };
+        
+        recognition.onerror = (event) => {
+            showNotification('Voice recognition error: ' + event.error, 'error');
+        };
+    } else {
+        showNotification('Voice commands not supported in your browser', 'error');
+    }
+});
+
+function processVoiceCommand(command) {
+    if (command.includes('courses')) {
+        document.querySelector('[data-section="courses"]').click();
+        showNotification('Showing courses');
+    } else if (command.includes('teachers')) {
+        document.querySelector('[data-section="volunteers"]').click();
+        showNotification('Showing volunteer teachers');
+    } else if (command.includes('notes')) {
+        document.querySelector('[data-section="notes"]').click();
+        showNotification('Showing downloadable notes');
+    } else if (command.includes('videos')) {
+        document.querySelector('[data-section="videos"]').click();
+        showNotification('Showing video learning center');
+    } else {
+        showNotification('Command not recognized: ' + command, 'error');
+    }
+}
+</script>
+</body>
+</html>

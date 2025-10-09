@@ -1,0 +1,2188 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Smart Agriculture - Smart Village Ecosystem</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.metric-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: var(--gray-text);
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+.input::placeholder {
+    color: var(--gray-text);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.weather-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.weather-card {
+    text-align: center;
+}
+
+.weather-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table th {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary-color);
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.badge-ok {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-warn {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p,
+.footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    color: var(--light-text);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 3000;
+    animation: slideInRight 0.5s ease-out;
+    display: none;
+}
+
+.notification.show {
+    display: block;
+}
+
+.notification.success {
+    border-color: var(--primary-color);
+}
+
+.notification.error {
+    border-color: var(--accent-color);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--dark-bg);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-header h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.close-modal {
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--gray-text);
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    color: var(--accent-color);
+}
+
+.disease-result {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(46, 204, 113, 0.1);
+    border-radius: 8px;
+    display: none;
+}
+
+.disease-result.show {
+    display: block;
+}
+
+.disease-result.error {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.disease-result.success {
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.cost-result {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    display: none;
+}
+
+.cost-result.show {
+    display: block;
+}
+
+.cost-result div {
+    margin-bottom: 0.5rem;
+}
+
+.cost-result .profit-positive {
+    color: var(--primary-color);
+}
+
+.cost-result .profit-negative {
+    color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links li {
+        margin: 1rem 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+
+    .menu-btn {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" class="active" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="#" data-translate="navEducation">Education</a></li>
+        <li><a href="#" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="voice-btn" title="Voice Assistant">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="agriTitle">🌾 Smart Agriculture Assistant</h1>
+    <p data-translate="agriSubtitle">Empower farmers with AI, weather insights, and practical tools</p>
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="overview" data-translate="btnOverview">📊 Overview</button>
+        <button class="menu-btn" data-section="farmer-form" data-translate="btnFarmerForm">👨‍🌾 Farmer Form</button>
+        <button class="menu-btn" data-section="weather" data-translate="btnWeather">🌤️ Weather</button>
+        <button class="menu-btn" data-section="ai-tips" data-translate="btnAITips">🧠 AI Tips</button>
+        <button class="menu-btn" data-section="disease" data-translate="btnDisease">🦠 Disease</button>
+        <button class="menu-btn" data-section="knowledge" data-translate="btnKnowledge">📚 Knowledge</button>
+        <button class="menu-btn" data-section="calendar" data-translate="btnCalendar">📅 Calendar</button>
+        <button class="menu-btn" data-section="logs" data-translate="btnLogs">📝 Logs</button>
+        <button class="menu-btn" data-section="growth" data-translate="btnGrowth">📈 Growth</button>
+        <button class="menu-btn" data-section="tools" data-translate="btnTools">🔧 Tools</button>
+        <button class="menu-btn" data-section="profile" data-translate="btnProfile">👤 My Farm</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="overview">
+        <h2 class="section-title" data-translate="overviewTitle">Key Farm Metrics</h2>
+        <div class="grid metrics-grid">
+            <div class="card">
+                <div class="metric-icon">💧</div>
+                <div class="metric-label" data-translate="soilMoisture">Soil Moisture</div>
+                <div class="metric-value" id="soil-moisture">28%</div>
+                <span class="badge badge-warn" data-translate="lowStatus">↓ Low</span>
+            </div>
+            <div class="card">
+                <div class="metric-icon">🪣</div>
+                <div class="metric-label" data-translate="irrigationNeed">Irrigation Need Today</div>
+                <div class="metric-value" id="irrigation-need">1,200 L</div>
+                <span class="badge badge-ok" data-translate="recommended">Recommended</span>
+            </div>
+            <div class="card">
+                <div class="metric-icon">🌿</div>
+                <div class="metric-label" data-translate="cropHealth">Crop Health Index</div>
+                <div class="metric-value" id="crop-health">82/100</div>
+                <span class="badge badge-ok" data-translate="goodStatus">Good</span>
+            </div>
+            <div class="card">
+                <div class="metric-icon">🌧️</div>
+                <div class="metric-label" data-translate="rainForecast">Rain Forecast Today</div>
+                <div class="metric-value" id="rain-forecast">2.0 mm</div>
+                <span class="badge badge-warn" data-translate="lightRain">Light Rain</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="farmer-form">
+        <h2 class="section-title" data-translate="farmerFormTitle">Farmer Input Form</h2>
+        <div class="card">
+            <div class="grid form-grid">
+                <div>
+                    <label data-translate="labelCrop">Crop</label>
+                    <select id="crop">
+                        <option value="paddy" data-translate="cropPaddy">Paddy</option>
+                        <option value="wheat" data-translate="cropWheat">Wheat</option>
+                        <option value="maize" data-translate="cropMaize">Maize</option>
+                        <option value="cotton" data-translate="cropCotton">Cotton</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelSoilMoisture">Soil Moisture (%)</label>
+                    <input class="input" type="number" value="28" id="form-moisture">
+                </div>
+                <div>
+                    <label data-translate="labelLocation">Location</label>
+                    <input class="input" type="text" placeholder="Village, District" id="form-location">
+                </div>
+                <div>
+                    <label data-translate="labelSeason">Season</label>
+                    <select id="season">
+                        <option value="kharif" data-translate="seasonKharif">Kharif</option>
+                        <option value="rabi" data-translate="seasonRabi">Rabi</option>
+                        <option value="zaid" data-translate="seasonZaid">Zaid</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="saveForm()" data-translate="btnSaveProfile">Save Profile</button>
+                <button class="btn btn-primary" onclick="getAIRecommendation()" data-translate="btnGetAI">Get AI Recommendations</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="weather">
+        <h2 class="section-title" data-translate="weatherTitle">Weather Forecast</h2>
+        <div class="grid weather-grid" id="weather-grid">
+        </div>
+    </div>
+
+    <div class="section-content" id="ai-tips">
+        <h2 class="section-title" data-translate="aiTipsTitle">AI Crop & Irrigation Recommendations</h2>
+        <div class="grid" id="ai-tips-grid">
+        </div>
+    </div>
+
+    <div class="section-content" id="disease">
+        <h2 class="section-title" data-translate="diseaseTitle">Crop Disease Detection</h2>
+        <div class="card">
+            <div class="grid form-grid">
+                <div>
+                    <label data-translate="labelLeafPhoto">Upload Leaf Photo</label>
+                    <input class="input" type="file" accept="image/*" id="leaf-photo">
+                </div>
+                <div>
+                    <label data-translate="labelCropType">Crop Type</label>
+                    <select id="disease-crop">
+                        <option value="paddy" data-translate="cropPaddy">Paddy</option>
+                        <option value="wheat" data-translate="cropWheat">Wheat</option>
+                        <option value="maize" data-translate="cropMaize">Maize</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="analyzeDisease()" data-translate="btnAnalyze">Analyze</button>
+            </div>
+            <div id="disease-result" class="disease-result">
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="knowledge">
+        <h2 class="section-title" data-translate="knowledgeTitle">Knowledge Hub</h2>
+        <div class="grid" id="knowledge-grid">
+        </div>
+    </div>
+
+    <div class="section-content" id="calendar">
+        <h2 class="section-title" data-translate="calendarTitle">Crop Calendar</h2>
+        <div class="card" id="calendar-card">
+        </div>
+    </div>
+
+    <div class="section-content" id="logs">
+        <h2 class="section-title" data-translate="logsTitle">Irrigation Log</h2>
+        <div class="card">
+            <div style="margin-bottom: 1.5rem;">
+                <button class="btn btn-primary" onclick="exportLogs()" data-translate="btnExportCSV">📥 Download CSV</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th data-translate="tableDate">Date</th>
+                        <th data-translate="tableWater">Water (L)</th>
+                        <th data-translate="tableTime">Time</th>
+                        <th data-translate="tableNotes">Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="logs-tbody">
+                </tbody>
+            </table>
+            <div class="grid form-grid" style="margin-top: 1.5rem;">
+                <div>
+                    <label data-translate="labelLogDate">Date</label>
+                    <input class="input" type="date" id="log-date">
+                </div>
+                <div>
+                    <label data-translate="labelLogWater">Water (L)</label>
+                    <input class="input" type="number" value="1200" id="log-water">
+                </div>
+                <div>
+                    <label data-translate="labelLogTime">Time</label>
+                    <input class="input" type="time" id="log-time">
+                </div>
+                <div>
+                    <label data-translate="labelLogNotes">Notes</label>
+                    <input class="input" type="text" placeholder="Drip/Flood etc." id="log-notes">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="addLog()" data-translate="btnAddLog">Add Log</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="growth">
+        <h2 class="section-title" data-translate="growthTitle">Crop Growth Tracker</h2>
+        <div class="card">
+            <div style="height: 300px; position: relative;">
+                <canvas id="growth-chart"></canvas>
+            </div>
+            <div class="grid form-grid" style="margin-top: 1.5rem;">
+                <div>
+                    <label data-translate="labelDay">Day</label>
+                    <input class="input" type="number" id="gr-day" value="15">
+                </div>
+                <div>
+                    <label data-translate="labelHeight">Height (cm)</label>
+                    <input class="input" type="number" id="gr-height" value="18">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="addGrowthPoint()" data-translate="btnAddPoint">Add Point</button>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="clearGrowthChart()" data-translate="btnClearChart">Clear Chart</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="tools">
+        <h2 class="section-title" data-translate="toolsTitle">Crop Cost Calculator</h2>
+        <div class="card">
+            <div class="grid form-grid">
+                <div>
+                    <label data-translate="labelSeed">Seeds (₹)</label>
+                    <input class="input" type="number" id="cost-seed" value="800">
+                </div>
+                <div>
+                    <label data-translate="labelFertilizer">Fertilizer (₹)</label>
+                    <input class="input" type="number" id="cost-fert" value="1200">
+                </div>
+                <div>
+                    <label data-translate="labelLabor">Labor (₹)</label>
+                    <input class="input" type="number" id="cost-labor" value="1500">
+                </div>
+                <div>
+                    <label data-translate="labelOther">Other (₹)</label>
+                    <input class="input" type="number" id="cost-other" value="300">
+                </div>
+                <div>
+                    <label data-translate="labelYield">Expected Yield (kg)</label>
+                    <input class="input" type="number" id="yield-kg" value="1800">
+                </div>
+                <div>
+                    <label data-translate="labelPrice">Price (₹/kg)</label>
+                    <input class="input" type="number" id="price-kg" value="18">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="calculateCost()" data-translate="btnCalculate">Calculate</button>
+            <div id="cost-result" class="cost-result">
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="profile">
+        <h2 class="section-title" data-translate="profileTitle">My Farm Profile</h2>
+        <div class="card">
+            <div class="grid form-grid">
+                <div>
+                    <label data-translate="labelFarmerName">Farmer Name</label>
+                    <input class="input" type="text" id="pf-name" placeholder="Name">
+                </div>
+                <div>
+                    <label data-translate="labelLandSize">Land Size (acre)</label>
+                    <input class="input" type="number" id="pf-land" value="1.0" step="0.1">
+                </div>
+                <div>
+                    <label data-translate="labelSoilType">Soil Type</label>
+                    <input class="input" type="text" id="pf-soil" placeholder="Loam">
+                </div>
+                <div>
+                    <label data-translate="labelVillage">Village</label>
+                    <input class="input" type="text" id="pf-village" placeholder="Village">
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="saveProfile()" data-translate="btnSave">Save Profile</button>
+                <button class="btn btn-primary" onclick="syncData()" data-translate="btnSync">🔄 Sync Data</button>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="notification" id="notification"></div>
+
+<div class="modal" id="ai-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 data-translate="aiRecommendationsTitle">AI Recommendations</h3>
+            <span class="close-modal" onclick="closeModal('ai-modal')">&times;</span>
+        </div>
+        <div id="ai-recommendations-content">
+        </div>
+    </div>
+</div>
+
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navAbout: "About",
+        navEnergy: "Energy",
+        navAgriculture: "Agriculture",
+        navEducation: "Education",
+        navMarketplace: "Marketplace",
+        navContact: "Contact",
+        agriTitle: "🌾 Smart Agriculture Assistant",
+        agriSubtitle: "Empower farmers with AI, weather insights, and practical tools",
+        btnOverview: "📊 Overview",
+        btnFarmerForm: "👨‍🌾 Farmer Form",
+        btnWeather: "🌤️ Weather",
+        btnAITips: "🧠 AI Tips",
+        btnDisease: "🦠 Disease",
+        btnKnowledge: "📚 Knowledge",
+        btnCalendar: "📅 Calendar",
+        btnLogs: "📝 Logs",
+        btnGrowth: "📈 Growth",
+        btnTools: "🔧 Tools",
+        btnProfile: "👤 My Farm",
+        overviewTitle: "Key Farm Metrics",
+        soilMoisture: "Soil Moisture",
+        irrigationNeed: "Irrigation Need Today",
+        cropHealth: "Crop Health Index",
+        rainForecast: "Rain Forecast Today",
+        lowStatus: "↓ Low",
+        recommended: "Recommended",
+        goodStatus: "Good",
+        lightRain: "Light Rain",
+        farmerFormTitle: "Farmer Input Form",
+        labelCrop: "Crop",
+        cropPaddy: "Paddy",
+        cropWheat: "Wheat",
+        cropMaize: "Maize",
+        cropCotton: "Cotton",
+        labelSoilMoisture: "Soil Moisture (%)",
+        labelLocation: "Location",
+        labelSeason: "Season",
+        seasonKharif: "Kharif",
+        seasonRabi: "Rabi",
+        seasonZaid: "Zaid",
+        btnSaveProfile: "Save Profile",
+        btnGetAI: "Get AI Recommendations",
+        weatherTitle: "Weather Forecast",
+        today: "Today",
+        tomorrow: "Tomorrow",
+        day3: "Day 3",
+        day4: "Day 4",
+        day5: "Day 5",
+        excellentSolar: "Excellent Solar",
+        mediumSolar: "Medium Solar",
+        heavyRain: "Heavy Rain",
+        aiTipsTitle: "AI Crop & Irrigation Recommendations",
+        aiTip1Title: "💡 Irrigation Timing",
+        aiTip1Text: "Shift irrigation to 2 PM to maximize solar pump usage and reduce grid cost by 40%.",
+        aiTip2Title: "🌱 Fertilizer Plan",
+        aiTip2Text: "Apply nitrogen in split doses after rainfall to improve uptake and reduce loss by 25%.",
+        aiTip3Title: "💧 Water Saving",
+        aiTip3Text: "Use mulching to retain soil moisture and cut irrigation requirements by 20% this week.",
+        diseaseTitle: "Crop Disease Detection",
+        labelLeafPhoto: "Upload Leaf Photo",
+        labelCropType: "Crop Type",
+        btnAnalyze: "Analyze",
+        diseaseStatus: "Status:",
+        diseaseResultText: "Leaf appears healthy. No severe disease detected.",
+        knowledgeTitle: "Knowledge Hub",
+        kb1Title: "🌾 Mulching",
+        kb1Text: "Apply straw mulch around crops to save water, suppress weeds, and maintain soil temperature.",
+        kb2Title: "📏 Plant Spacing",
+        kb2Text: "Maintain recommended spacing for better sunlight penetration, airflow, and higher yield.",
+        kb3Title: "🐛 Pest Management",
+        kb3Text: "Use pheromone traps and neem oil spray to reduce chemical pesticide dependence.",
+        calendarTitle: "Crop Calendar",
+        calSowing: "🌱 Sowing",
+        calFertilizing: "💊 Fertilizing",
+        calIrrigation: "💧 Irrigation",
+        calHarvesting: "🌾 Harvesting",
+        calDueSoon: "Due Soon",
+        calPlanned: "Planned",
+        calActive: "Active",
+        calLater: "Later",
+        calEvery3Days: "Every 3 days",
+        logsTitle: "Irrigation Log",
+        btnExportCSV: "📥 Download CSV",
+        tableDate: "Date",
+        tableWater: "Water (L)",
+        tableTime: "Time",
+        tableNotes: "Notes",
+        labelLogDate: "Date",
+        labelLogWater: "Water (L)",
+        labelLogTime: "Time",
+        labelLogNotes: "Notes",
+        btnAddLog: "Add Log",
+        growthTitle: "Crop Growth Tracker",
+        labelDay: "Day",
+        labelHeight: "Height (cm)",
+        btnAddPoint: "Add Point",
+        btnClearChart: "Clear Chart",
+        toolsTitle: "Crop Cost Calculator",
+        labelSeed: "Seeds (₹)",
+        labelFertilizer: "Fertilizer (₹)",
+        labelLabor: "Labor (₹)",
+        labelOther: "Other (₹)",
+        labelYield: "Expected Yield (kg)",
+        labelPrice: "Price (₹/kg)",
+        btnCalculate: "Calculate",
+        totalCost: "Total Cost:",
+        revenue: "Revenue:",
+        profit: "Profit:",
+        profileTitle: "My Farm Profile",
+        labelFarmerName: "Farmer Name",
+        labelLandSize: "Land Size (acre)",
+        labelSoilType: "Soil Type",
+        labelVillage: "Village",
+        btnSave: "Save Profile",
+        btnSync: "🔄 Sync Data",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerQuickLinks: "Quick Links",
+        footerContact: "Contact Us",
+        footerEmail: "Email: info@smartvillage.gov.in",
+        footerPhone: "Phone: +91 1800-XXX-XXXX",
+        footerAddress: "Address: Rural Development Center, New Delhi, India",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved."
+    },
+    te: {
+        logo: "స్మార్ట్ విలేజ్",
+        navHome: "హోమ్",
+        navAbout: "గురించి",
+        navEnergy: "శక్తి",
+        navAgriculture: "వ్యవసాయం",
+        navEducation: "విద్య",
+        navMarketplace: "మార్కెట్‌ప్లేస్",
+        navContact: "సంప్రదించండి",
+        agriTitle: "🌾 స్మార్ట్ వ్యవసాయ సహాయకుడు",
+        agriSubtitle: "AI, వాతావరణ అంతర్దృష్టులు మరియు ఆచరణాత్మక సాధనాలతో రైతులకు శక్తినివ్వండి",
+        btnOverview: "📊 అవలోకనం",
+        btnFarmerForm: "👨‍🌾 రైతు ఫారమ్",
+        btnWeather: "🌤️ వాతావరణం",
+        btnAITips: "🧠 AI చిట్కాలు",
+        btnDisease: "🦠 వ్యాధి",
+        btnKnowledge: "📚 జ్ఞానం",
+        btnCalendar: "📅 క్యాలెండర్",
+        btnLogs: "📝 లాగ్‌లు",
+        btnGrowth: "📈 పెరుగుదల",
+        btnTools: "🔧 సాధనాలు",
+        btnProfile: "👤 నా వ్యవసాయం",
+        overviewTitle: "ముఖ్య వ్యవసాయ మెట్రిక్స్",
+        soilMoisture: "నేల తేమ",
+        irrigationNeed: "నేడు నీటిపారుదల అవసరం",
+        cropHealth: "పంట ఆరోగ్య సూచిక",
+        rainForecast: "నేడు వర్షం సూచన",
+        lowStatus: "↓ తక్కువ",
+        recommended: "సిఫార్సు చేయబడింది",
+        goodStatus: "మంచిది",
+        lightRain: "తేలికపాటి వర్షం",
+        farmerFormTitle: "రైతు ఇన్‌పుట్ ఫారమ్",
+        labelCrop: "పంట",
+        cropPaddy: "వరి",
+        cropWheat: "గోధుమ",
+        cropMaize: "మొక్కజొన్న",
+        cropCotton: "పత్తి",
+        labelSoilMoisture: "నేల తేమ (%)",
+        labelLocation: "స్థానం",
+        labelSeason: "సీజన్",
+        seasonKharif: "ఖరీఫ్",
+        seasonRabi: "రబీ",
+        seasonZaid: "జైద్",
+        btnSaveProfile: "ప్రొఫైల్ సేవ్ చేయండి",
+        btnGetAI: "AI సిఫార్సులు పొందండి",
+        weatherTitle: "వాతావరణ సూచన",
+        today: "నేడు",
+        tomorrow: "రేపు",
+        day3: "3వ రోజు",
+        day4: "4వ రోజు",
+        day5: "5వ రోజు",
+        excellentSolar: "అద్భుతమైన సౌర",
+        mediumSolar: "మధ్యస్థ సౌర",
+        heavyRain: "భారీ వర్షం",
+        aiTipsTitle: "AI పంట & నీటిపారుదల సిఫార్సులు",
+        aiTip1Title: "💡 నీటిపారుదల సమయం",
+        aiTip1Text: "సౌర పంప్ వినియోగాన్ని పెంచడానికి మరియు గ్రిడ్ ఖర్చును 40% తగ్గించడానికి నీటిపారుదలను మధ్యాహ్నం 2 గంటలకు మార్చండి.",
+        aiTip2Title: "🌱 ఎరువుల ప్రణాళిక",
+        aiTip2Text: "వర్షం తర్వాత నైట్రోజన్‌ను విభజిత మోతాదులలో వర్తించండి మరియు నష్టాన్ని 25% తగ్గించండి.",
+        aiTip3Title: "💧 నీటి పొదుపు",
+        aiTip3Text: "నేల తేమను నిలుపుకోవడానికి మరియు ఈ వారం నీటిపారుదల అవసరాలను 20% తగ్గించడానికి మల్చింగ్ ఉపయోగించండి.",
+        diseaseTitle: "పంట వ్యాధి గుర్తింపు",
+        labelLeafPhoto: "ఆకు ఫోటో అప్‌లోడ్ చేయండి",
+        labelCropType: "పంట రకం",
+        btnAnalyze: "విశ్లేషించండి",
+        diseaseStatus: "స్థితి:",
+        diseaseResultText: "ఆకు ఆరోగ్యంగా కనిపిస్తోంది. తీవ్రమైన వ్యాధి గుర్తించబడలేదు.",
+        knowledgeTitle: "జ్ఞాన కేంద్రం",
+        kb1Title: "🌾 మల్చింగ్",
+        kb1Text: "నీటిని ఆదా చేయడానికి, కలుపు మొక్కలను అణచివేయడానికి మరియు నేల ఉష్ణోగ్రతను నిర్వహించడానికి పంటల చుట్టూ గడ్డి మల్చ్ వర్తించండి.",
+        kb2Title: "📏 మొక్కల అంతరం",
+        kb2Text: "మెరుగైన సూర్యరశ్మి చొచ్చుకుపోవడం, గాలి ప్రసరణ మరియు అధిక దిగుబడి కోసం సిఫార్సు చేసిన అంతరం నిర్వహించండి.",
+        kb3Title: "🐛 పెస్ట్ నిర్వహణ",
+        kb3Text: "రసాయన పురుగుమందుల ఆధారపడటాన్ని తగ్గించడానికి ఫెరోమోన్ ట్రాప్స్ మరియు వేప నూనె స్ప్రే ఉపయోగించండి.",
+        calendarTitle: "పంట క్యాలెండర్",
+        calSowing: "🌱 విత్తనం",
+        calFertilizing: "💊 ఎరువులు వేయడం",
+        calIrrigation: "💧 నీటిపారుదల",
+        calHarvesting: "🌾 కోత",
+        calDueSoon: "త్వరలో రావాల్సినది",
+        calPlanned: "ప్రణాళిక చేయబడింది",
+        calActive: "చురుకుగా",
+        calLater: "తర్వాత",
+        calEvery3Days: "ప్రతి 3 రోజులకు",
+        logsTitle: "నీటిపారుదల లాగ్",
+        btnExportCSV: "📥 CSV డౌన్‌లోడ్ చేయండి",
+        tableDate: "తేదీ",
+        tableWater: "నీరు (L)",
+        tableTime: "సమయం",
+        tableNotes: "గమనికలు",
+        labelLogDate: "తేదీ",
+        labelLogWater: "నీరు (L)",
+        labelLogTime: "సమయం",
+        labelLogNotes: "గమనికలు",
+        btnAddLog: "లాగ్ జోడించండి",
+        growthTitle: "పంట పెరుగుదల ట్రాకర్",
+        labelDay: "రోజు",
+        labelHeight: "ఎత్తు (cm)",
+        btnAddPoint: "పాయింట్ జోడించండి",
+        btnClearChart: "చార్ట్ క్లియర్ చేయండి",
+        toolsTitle: "పంట ఖర్చు కాలిక్యులేటర్",
+        labelSeed: "విత్తనాలు (₹)",
+        labelFertilizer: "ఎరువులు (₹)",
+        labelLabor: "కార్మికులు (₹)",
+        labelOther: "ఇతరములు (₹)",
+        labelYield: "అంచనా దిగుబడి (kg)",
+        labelPrice: "ధర (₹/kg)",
+        btnCalculate: "లెక్కించండి",
+        totalCost: "మొత్తం ఖర్చు:",
+        revenue: "ఆదాయం:",
+        profit: "లాభం:",
+        profileTitle: "నా వ్యవసాయ ప్రొఫైల్",
+        labelFarmerName: "రైతు పేరు",
+        labelLandSize: "భూమి పరిమాణం (ఎకరం)",
+        labelSoilType: "నేల రకం",
+        labelVillage: "గ్రామం",
+        btnSave: "ప్రొఫైల్ సేవ్ చేయండి",
+        btnSync: "🔄 డేటా సింక్ చేయండి",
+        footerAbout: "స్మార్ట్ విలేజ్ గురించి",
+        footerText: "AI, IoT మరియు స్థిరమైన సాంకేతిక పరిష్కారాల ద్వారా గ్రామీణ సమాజాలకు శక్తినివ్వడం.",
+        footerQuickLinks: "త్వరిత లింక్‌లు",
+        footerContact: "మమ్మల్ని సంప్రదించండి",
+        footerEmail: "ఇమెయిల్: info@smartvillage.gov.in",
+        footerPhone: "ఫోన్: +91 1800-XXX-XXXX",
+        footerAddress: "చిరునామా: గ్రామీణాభివృద్ధి కేంద్రం, న్యూ ఢిల్లీ, భారతదేశం",
+        footerCopyright: "© 2025 స్మార్ట్ విలేజ్ పర్యావరణ వ్యవస్థ. అన్ని హక్కులు సురక్షితం."
+    },
+    ta: {
+        logo: "ஸ்மார்ட் வில்லேஜ்",
+        navHome: "முகப்பு",
+        navAbout: "பற்றி",
+        navEnergy: "ஆற்றல்",
+        navAgriculture: "வேளாண்மை",
+        navEducation: "கல்வி",
+        navMarketplace: "சந்தை",
+        navContact: "தொடர்பு",
+        agriTitle: "🌾 ஸ்மார்ட் வேளாண்மை உதவியாளர்",
+        agriSubtitle: "AI, வானிலை நுண்ணறிவுகள் மற்றும் நடைமுறை கருவிகளுடன் விவசாயிகளுக்கு அதிகாரம் அளிக்கவும்",
+        btnOverview: "📊 கண்ணோட்டம்",
+        btnFarmerForm: "👨‍🌾 விவசாயி படிவம்",
+        btnWeather: "🌤️ வானிலை",
+        btnAITips: "🧠 AI குறிப்புகள்",
+        btnDisease: "🦠 நோய்",
+        btnKnowledge: "📚 அறிவு",
+        btnCalendar: "📅 நாட்காட்டி",
+        btnLogs: "📝 பதிவுகள்",
+        btnGrowth: "📈 வளர்ச்சி",
+        btnTools: "🔧 கருவிகள்",
+        btnProfile: "👤 எனது பண்ணை",
+        overviewTitle: "முக்கிய பண்ணை அளவீடுகள்",
+        soilMoisture: "மண் ஈரப்பதம்",
+        irrigationNeed: "இன்று நீர்ப்பாசன தேவை",
+        cropHealth: "பயிர் ஆரோக்கிய குறியீடு",
+        rainForecast: "இன்று மழை முன்னறிவிப்பு",
+        lowStatus: "↓ குறைவு",
+        recommended: "பரிந்துரைக்கப்பட்டது",
+        goodStatus: "நல்லது",
+        lightRain: "லேசான மழை",
+        farmerFormTitle: "விவசாயி உள்ளீட்டு படிவம்",
+        labelCrop: "பயிர்",
+        cropPaddy: "நெல்",
+        cropWheat: "கோதுமை",
+        cropMaize: "சோளம்",
+        cropCotton: "பருத்தி",
+        labelSoilMoisture: "மண் ஈரப்பதம் (%)",
+        labelLocation: "இடம்",
+        labelSeason: "பருவம்",
+        seasonKharif: "கரீஃப்",
+        seasonRabi: "ரபி",
+        seasonZaid: "ஜைத்",
+        btnSaveProfile: "சுயவிவரத்தை சேமிக்கவும்",
+        btnGetAI: "AI பரிந்துரைகளைப் பெறவும்",
+        weatherTitle: "வானிலை முன்னறிவிப்பு",
+        today: "இன்று",
+        tomorrow: "நாளை",
+        day3: "3வது நாள்",
+        day4: "4வது நாள்",
+        day5: "5வது நாள்",
+        excellentSolar: "சிறந்த சூரிய",
+        mediumSolar: "நடுத்தர சூரிய",
+        heavyRain: "கனமழை",
+        aiTipsTitle: "AI பயிர் & நீர்ப்பாசன பரிந்துரைகள்",
+        aiTip1Title: "💡 நீர்ப்பாசன நேரம்",
+        aiTip1Text: "சூரிய பம்ப் பயன்பாட்டை அதிகரிக்க மற்றும் மின்கட்ட செலவை 40% குறைக்க நீர்ப்பாசனத்தை மதியம் 2 மணிக்கு மாற்றவும்.",
+        aiTip2Title: "🌱 உரத் திட்டம்",
+        aiTip2Text: "மழைக்குப் பிறகு நைட்ரஜனை பிரித்த அளவுகளில் பயன்படுத்தி உறிஞ்சுதலை மேம்படுத்தவும் மற்றும் இழப்பை 25% குறைக்கவும்.",
+        aiTip3Title: "💧 நீர் சேமிப்பு",
+        aiTip3Text: "மண் ஈரப்பதத்தை தக்க வைக்க மற்றும் இந்த வாரம் நீர்ப்பாசன தேவைகளை 20% குறைக்க மல்ச்சிங் பயன்படுத்தவும்.",
+        diseaseTitle: "பயிர் நோய் கண்டறிதல்",
+        labelLeafPhoto: "இலை புகைப்படத்தை பதிவேற்றவும்",
+        labelCropType: "பயிர் வகை",
+        btnAnalyze: "பகுப்பாய்வு செய்யவும்",
+        diseaseStatus: "நிலை:",
+        diseaseResultText: "இலை ஆரோக்கியமாக தெரிகிறது. கடுமையான நோய் கண்டறியப்படவில்லை.",
+        knowledgeTitle: "அறிவு மையம்",
+        kb1Title: "🌾 மல்ச்சிங்",
+        kb1Text: "நீரை சேமிக்க, களைகளை அடக்க மற்றும் மண் வெப்பநிலையை பராமரிக்க பயிர்களைச் சுற்றி வைக்கோல் மல்ச் பயன்படுத்தவும்.",
+        kb2Title: "📏 தாவர இடைவெளி",
+        kb2Text: "சிறந்த சூரிய ஒளி ஊடுருவல், காற்றோட்டம் மற்றும் அதிக மகசூல் பெற பரிந்துரைக்கப்பட்ட இடைவெளியை பராமரிக்கவும்.",
+        kb3Title: "🐛 பூச்சி நிர்வாகம்",
+        kb3Text: "ரசாயன பூச்சிக்கொல்லி சார்புநிலையை குறைக்க பெரோமோன் பொறிகள் மற்றும் வேப்ப எண்ணெய் தெளிப்பு பயன்படுத்தவும்.",
+        calendarTitle: "பயிர் நாட்காட்டி",
+        calSowing: "🌱 விதைத்தல்",
+        calFertilizing: "💊 உரமிடுதல்",
+        calIrrigation: "💧 நீர்ப்பாசனம்",
+        calHarvesting: "🌾 அறுவடை",
+        calDueSoon: "விரைவில் வரவுள்ளது",
+        calPlanned: "திட்டமிடப்பட்டது",
+        calActive: "செயலில்",
+        calLater: "பின்னர்",
+        calEvery3Days: "ஒவ்வொரு 3 நாட்களுக்கும்",
+        logsTitle: "நீர்ப்பாசன பதிவு",
+        btnExportCSV: "📥 CSV பதிவிறக்கவும்",
+        tableDate: "தேதி",
+        tableWater: "நீர் (L)",
+        tableTime: "நேரம்",
+        tableNotes: "குறிப்புகள்",
+        labelLogDate: "தேதி",
+        labelLogWater: "நீர் (L)",
+        labelLogTime: "நேரம்",
+        labelLogNotes: "குறிப்புகள்",
+        btnAddLog: "பதிவு சேர்க்கவும்",
+        growthTitle: "பயிர் வளர்ச்சி கண்காணிப்பாளர்",
+        labelDay: "நாள்",
+        labelHeight: "உயரம் (cm)",
+        btnAddPoint: "புள்ளி சேர்க்கவும்",
+        btnClearChart: "விளக்கப்படத்தை அழிக்கவும்",
+        toolsTitle: "பயிர் செலவு கணக்கீட்டாளர்",
+        labelSeed: "விதைகள் (₹)",
+        labelFertilizer: "உரம் (₹)",
+        labelLabor: "உழைப்பு (₹)",
+        labelOther: "மற்றவை (₹)",
+        labelYield: "எதிர்பார்க்கப்படும் மகசூல் (kg)",
+        labelPrice: "விலை (₹/kg)",
+        btnCalculate: "கணக்கிடு",
+        totalCost: "மொத்த செலவு:",
+        revenue: "வருவாய்:",
+        profit: "லாபம்:",
+        profileTitle: "எனது பண்ணை சுயவிவரம்",
+        labelFarmerName: "விவசாயி பெயர்",
+        labelLandSize: "நில அளவு (ஏக்கர்)",
+        labelSoilType: "மண் வகை",
+        labelVillage: "கிராமம்",
+        btnSave: "சுயவிவரத்தை சேமிக்கவும்",
+        btnSync: "🔄 தரவை ஒத்திசைக்கவும்",
+        footerAbout: "ஸ்மார்ட் வில்லேஜ் பற்றி",
+        footerText: "AI, IoT மற்றும் நிலையான தொழில்நுட்ப தீர்வுகள் மூலம் கிராமப்புற சமூகங்களுக்கு அதிகாரம் அளித்தல்.",
+        footerQuickLinks: "விரைவு இணைப்புகள்",
+        footerContact: "எங்களை தொடர்பு கொள்ளவும்",
+        footerEmail: "மின்னஞ்சல்: info@smartvillage.gov.in",
+        footerPhone: "தொலைபேசி: +91 1800-XXX-XXXX",
+        footerAddress: "முகவரி: கிராமப்புற வளர்ச்சி மையம், புது டெல்லி, இந்தியா",
+        footerCopyright: "© 2025 ஸ்மார்ட் வில்லேஜ் சூழலியல். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    },
+    hi: {
+        logo: "स्मार्ट विलेज",
+        navHome: "होम",
+        navAbout: "के बारे में",
+        navEnergy: "ऊर्जा",
+        navAgriculture: "कृषि",
+        navEducation: "शिक्षा",
+        navMarketplace: "बाज़ार",
+        navContact: "संपर्क",
+        agriTitle: "🌾 स्मार्ट कृषि सहायक",
+        agriSubtitle: "AI, मौसम अंतर्दृष्टि और व्यावहारिक उपकरणों के साथ किसानों को सशक्त बनाएं",
+        btnOverview: "📊 अवलोकन",
+        btnFarmerForm: "👨‍🌾 किसान फॉर्म",
+        btnWeather: "🌤️ मौसम",
+        btnAITips: "🧠 AI सुझाव",
+        btnDisease: "🦠 रोग",
+        btnKnowledge: "📚 ज्ञान",
+        btnCalendar: "📅 कैलेंडर",
+        btnLogs: "📝 लॉग्स",
+        btnGrowth: "📈 वृद्धि",
+        btnTools: "🔧 उपकरण",
+        btnProfile: "👤 मेरा खेत",
+        overviewTitle: "प्रमुख खेत मेट्रिक्स",
+        soilMoisture: "मिट्टी की नमी",
+        irrigationNeed: "आज सिंचाई की आवश्यकता",
+        cropHealth: "फसल स्वास्थ्य सूचकांक",
+        rainForecast: "आज बारिश का पूर्वानुमान",
+        lowStatus: "↓ कम",
+        recommended: "अनुशंसित",
+        goodStatus: "अच्छा",
+        lightRain: "हल्की बारिश",
+        farmerFormTitle: "किसान इनपुट फॉर्म",
+        labelCrop: "फसल",
+        cropPaddy: "धान",
+        cropWheat: "गेहूं",
+        cropMaize: "मक्का",
+        cropCotton: "कपास",
+        labelSoilMoisture: "मिट्टी की नमी (%)",
+        labelLocation: "स्थान",
+        labelSeason: "मौसम",
+        seasonKharif: "खरीफ",
+        seasonRabi: "रबी",
+        seasonZaid: "जायद",
+        btnSaveProfile: "प्रोफ़ाइल सहेजें",
+        btnGetAI: "AI सिफारिशें प्राप्त करें",
+        weatherTitle: "मौसम पूर्वानुमान",
+        today: "आज",
+        tomorrow: "कल",
+        day3: "दिन 3",
+        day4: "दिन 4",
+        day5: "दिन 5",
+        excellentSolar: "उत्कृष्ट सौर",
+        mediumSolar: "मध्यम सौर",
+        heavyRain: "भारी बारिश",
+        aiTipsTitle: "AI फसल & सिंचाई सिफारिशें",
+        aiTip1Title: "💡 सिंचाई समय",
+        aiTip1Text: "सौर पंप उपयोग को अधिकतम करने और ग्रिड लागत को 40% कम करने के लिए सिंचाई को दोपहर 2 बजे करें।",
+        aiTip2Title: "🌱 उर्वरक योजना",
+        aiTip2Text: "बारिश के बाद नाइट्रोजन को विभाजित खुराक में लगाएं और उत्थान में सुधार करें और नुकसान को 25% कम करें।",
+        aiTip3Title: "💧 पानी की बचत",
+        aiTip3Text: "मिट्टी की नमी बनाए रखने और इस सप्ताह सिंचाई आवश्यकताओं को 20% कम करने के लिए मल्चिंग का उपयोग करें।",
+        diseaseTitle: "फसल रोग का पता लगाना",
+        labelLeafPhoto: "पत्ती फोटो अपलोड करें",
+        labelCropType: "फसल का प्रकार",
+        btnAnalyze: "विश्लेषण करें",
+        diseaseStatus: "स्थिति:",
+        diseaseResultText: "पत्ती स्वस्थ दिखाई देती है। कोई गंभीर बीमारी का पता नहीं चला।",
+        knowledgeTitle: "ज्ञान केंद्र",
+        kb1Title: "🌾 मल्चिंग",
+        kb1Text: "पानी बचाने, खरपतवार को दबाने और मिट्टी के तापमान को बनाए रखने के लिए फसलों के चारों ओर पुआल की मल्च लगाएं।",
+        kb2Title: "📏 पौधों की दूरी",
+        kb2Text: "बेहतर सूर्य के प्रकाश की पहुंच, वायु प्रवाह और उच्च उपज के लिए अनुशंसित दूरी बनाए रखें।",
+        kb3Title: "🐛 कीट प्रबंधन",
+        kb3Text: "रासायनिक कीटनाशक निर्भरता को कम करने के लिए फेरोमोन ट्रैप और नीम तेल स्प्रे का उपयोग करें।",
+        calendarTitle: "फसल कैलेंडर",
+        calSowing: "🌱 बुवाई",
+        calFertilizing: "💊 उर्वरक",
+        calIrrigation: "💧 सिंचाई",
+        calHarvesting: "🌾 कटाई",
+        calDueSoon: "जल्द आने वाला",
+        calPlanned: "नियोजित",
+        calActive: "सक्रिय",
+        calLater: "बाद में",
+        calEvery3Days: "हर 3 दिन",
+        logsTitle: "सिंचाई लॉग",
+        btnExportCSV: "📥 CSV डाउनलोड करें",
+        tableDate: "तारीख",
+        tableWater: "पानी (L)",
+        tableTime: "समय",
+        tableNotes: "टिप्पणियाँ",
+        labelLogDate: "तारीख",
+        labelLogWater: "पानी (L)",
+        labelLogTime: "समय",
+        labelLogNotes: "टिप्पणियाँ",
+        btnAddLog: "लॉग जोड़ें",
+        growthTitle: "फसल वृद्धि ट्रैकर",
+        labelDay: "दिन",
+        labelHeight: "ऊँचाई (cm)",
+        btnAddPoint: "बिंदु जोड़ें",
+        btnClearChart: "चार्ट साफ़ करें",
+        toolsTitle: "फसल लागत कैलकुलेटर",
+        labelSeed: "बीज (₹)",
+        labelFertilizer: "उर्वरक (₹)",
+        labelLabor: "श्रम (₹)",
+        labelOther: "अन्य (₹)",
+        labelYield: "अपेक्षित उपज (kg)",
+        labelPrice: "मूल्य (₹/kg)",
+        btnCalculate: "गणना करें",
+        totalCost: "कुल लागत:",
+        revenue: "राजस्व:",
+        profit: "लाभ:",
+        profileTitle: "मेरा खेत प्रोफ़ाइल",
+        labelFarmerName: "किसान का नाम",
+        labelLandSize: "भूमि का आकार (एकड़)",
+        labelSoilType: "मिट्टी का प्रकार",
+        labelVillage: "गाँव",
+        btnSave: "प्रोफ़ाइल सहेजें",
+        btnSync: "🔄 डेटा सिंक करें",
+        footerAbout: "स्मार्ट विलेज के बारे में",
+        footerText: "AI, IoT और टिकाऊ प्रौद्योगिकी समाधानों के माध्यम से ग्रामीण समुदायों को सशक्त बनाना।",
+        footerQuickLinks: "त्वरित लिंक",
+        footerContact: "हमसे संपर्क करें",
+        footerEmail: "ईमेल: info@smartvillage.gov.in",
+        footerPhone: "फोन: +91 1800-XXX-XXXX",
+        footerAddress: "पता: ग्रामीण विकास केंद्र, नई दिल्ली, भारत",
+        footerCopyright: "© 2025 स्मार्ट विलेज इकोसिस्टम। सर्वाधिकार सुरक्षित।"
+    }
+};
+
+let currentLang = 'en';
+let growthChart;
+let weatherData = [];
+let irrigationLogs = [];
+let growthData = {
+    labels: [],
+    data: []
+};
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            if (el.tagName === 'OPTION') {
+                el.textContent = translations[lang][key];
+            } else {
+                el.textContent = translations[lang][key];
+            }
+        }
+    });
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.className = `notification ${type} show`;
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('show');
+}
+
+function openModal(modalId) {
+    document.getElementById(modalId).classList.add('show');
+}
+
+function checkAuth() {
+    const user = localStorage.getItem('smartVillageUser');
+    if (!user) {
+        return null;
+    }
+    try {
+        return JSON.parse(user);
+    } catch (e) {
+        return null;
+    }
+}
+
+function initWeatherData() {
+    const today = new Date();
+    weatherData = [];
+    
+    for (let i = 0; i < 5; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+        
+        const temp = Math.floor(Math.random() * 10) + 25;
+        const rain = Math.random() * 5;
+        const icon = rain > 3 ? '🌧️' : rain > 1 ? '🌦️' : rain > 0.5 ? '⛅' : '☀️';
+        
+        weatherData.push({
+            date: date,
+            temp: temp,
+            rain: rain.toFixed(1),
+            icon: icon,
+            day: i === 0 ? 'today' : i === 1 ? 'tomorrow' : `day${i + 1}`
+        });
+    }
+    
+    renderWeather();
+}
+
+function renderWeather() {
+    const weatherGrid = document.getElementById('weather-grid');
+    weatherGrid.innerHTML = '';
+    
+    weatherData.forEach(day => {
+        const card = document.createElement('div');
+        card.className = 'card weather-card';
+        
+        const dayLabel = translations[currentLang][day.day] || day.day;
+        const rainStatus = day.rain > 3 ? 'heavyRain' : day.rain > 1 ? 'lightRain' : 'excellentSolar';
+        const rainLabel = translations[currentLang][rainStatus] || rainStatus;
+        
+        card.innerHTML = `
+            <div class="weather-icon">${day.icon}</div>
+            <div class="metric-label">${dayLabel}</div>
+            <div class="metric-value">${day.temp}°C</div>
+            <span class="badge badge-${rainStatus === 'excellentSolar' ? 'ok' : 'warn'}">${day.rain} mm ${rainLabel}</span>
+        `;
+        
+        weatherGrid.appendChild(card);
+    });
+}
+
+function initAITips() {
+    const tipsGrid = document.getElementById('ai-tips-grid');
+    tipsGrid.innerHTML = '';
+    
+    const tips = [
+        {
+            title: translations[currentLang].aiTip1Title || '💡 Irrigation Timing',
+            text: translations[currentLang].aiTip1Text || 'Shift irrigation to 2 PM to maximize solar pump usage and reduce grid cost by 40%.'
+        },
+        {
+            title: translations[currentLang].aiTip2Title || '🌱 Fertilizer Plan',
+            text: translations[currentLang].aiTip2Text || 'Apply nitrogen in split doses after rainfall to improve uptake and reduce loss by 25%.'
+        },
+        {
+            title: translations[currentLang].aiTip3Title || '💧 Water Saving',
+            text: translations[currentLang].aiTip3Text || 'Use mulching to retain soil moisture and cut irrigation requirements by 20% this week.'
+        }
+    ];
+    
+    tips.forEach(tip => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">${tip.title}</h3>
+            <p>${tip.text}</p>
+        `;
+        tipsGrid.appendChild(card);
+    });
+}
+
+function initKnowledgeHub() {
+    const knowledgeGrid = document.getElementById('knowledge-grid');
+    knowledgeGrid.innerHTML = '';
+    
+    const knowledge = [
+        {
+            title: translations[currentLang].kb1Title || '🌾 Mulching',
+            text: translations[currentLang].kb1Text || 'Apply straw mulch around crops to save water, suppress weeds, and maintain soil temperature.'
+        },
+        {
+            title: translations[currentLang].kb2Title || '📏 Plant Spacing',
+            text: translations[currentLang].kb2Text || 'Maintain recommended spacing for better sunlight penetration, airflow, and higher yield.'
+        },
+        {
+            title: translations[currentLang].kb3Title || '🐛 Pest Management',
+            text: translations[currentLang].kb3Text || 'Use pheromone traps and neem oil spray to reduce chemical pesticide dependence.'
+        }
+    ];
+    
+    knowledge.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">${item.title}</h3>
+            <p>${item.text}</p>
+        `;
+        knowledgeGrid.appendChild(card);
+    });
+}
+
+function initCalendar() {
+    const calendarCard = document.getElementById('calendar-card');
+    
+    const events = [
+        {
+            title: translations[currentLang].calSowing || '🌱 Sowing',
+            date: '2025-10-05',
+            status: 'calDueSoon',
+            statusText: translations[currentLang].calDueSoon || 'Due Soon'
+        },
+        {
+            title: translations[currentLang].calFertilizing || '💊 Fertilizing',
+            date: '2025-10-20',
+            status: 'calPlanned',
+            statusText: translations[currentLang].calPlanned || 'Planned'
+        },
+        {
+            title: translations[currentLang].calIrrigation || '💧 Irrigation',
+            date: translations[currentLang].calEvery3Days || 'Every 3 days',
+            status: 'calActive',
+            statusText: translations[currentLang].calActive || 'Active'
+        },
+        {
+            title: translations[currentLang].calHarvesting || '🌾 Harvesting',
+            date: '2026-01-10',
+            status: 'calLater',
+            statusText: translations[currentLang].calLater || 'Later'
+        }
+    ];
+    
+    let html = '<div class="grid">';
+    events.forEach(event => {
+        html += `
+            <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 1rem;">
+                <div>
+                    <strong>${event.title}</strong>
+                    <div class="metric-label">${event.date}</div>
+                </div>
+                <span class="badge badge-${event.status === 'calActive' || event.status === 'calDueSoon' ? 'ok' : 'warn'}">${event.statusText}</span>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    calendarCard.innerHTML = html;
+}
+
+function initGrowthChart() {
+    const ctx = document.getElementById('growth-chart').getContext('2d');
+    growthChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: growthData.labels,
+            datasets: [{
+                label: 'Height (cm)',
+                data: growthData.data,
+                borderColor: '#2ecc71',
+                backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: '#fff' } }
+            },
+            scales: {
+                y: { 
+                    ticks: { color: '#94a3b8' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                },
+                x: { 
+                    ticks: { color: '#94a3b8' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                }
+            }
+        }
+    });
+}
+
+function loadIrrigationLogs() {
+    const savedLogs = localStorage.getItem('irrigationLogs');
+    if (savedLogs) {
+        irrigationLogs = JSON.parse(savedLogs);
+    } else {
+        irrigationLogs = [
+            { date: 'Oct 03, 2025', water: 1200, time: '2:00 PM', notes: 'Drip irrigation' },
+            { date: 'Oct 01, 2025', water: 1150, time: '2:15 PM', notes: 'Drip irrigation' },
+            { date: 'Sep 29, 2025', water: 1300, time: '3:00 PM', notes: 'Flood irrigation' }
+        ];
+    }
+    renderLogs();
+}
+
+function renderLogs() {
+    const tbody = document.getElementById('logs-tbody');
+    tbody.innerHTML = '';
+    
+    irrigationLogs.forEach((log, index) => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td>${log.date}</td>
+            <td>${log.water}</td>
+            <td>${log.time}</td>
+            <td>${log.notes}</td>
+            <td>
+                <button class="action-btn btn-edit" onclick="editLog(${index})">Edit</button>
+                <button class="action-btn btn-delete" onclick="deleteLog(${index})">Delete</button>
+            </td>
+        `;
+    });
+}
+
+function editLog(index) {
+    const log = irrigationLogs[index];
+    document.getElementById('log-date').value = log.date;
+    document.getElementById('log-water').value = log.water;
+    document.getElementById('log-time').value = log.time;
+    document.getElementById('log-notes').value = log.notes;
+    
+    deleteLog(index);
+}
+
+function deleteLog(index) {
+    irrigationLogs.splice(index, 1);
+    localStorage.setItem('irrigationLogs', JSON.stringify(irrigationLogs));
+    renderLogs();
+    showNotification('Log deleted successfully');
+}
+
+function addGrowthPoint() {
+    const day = document.getElementById('gr-day').value;
+    const height = document.getElementById('gr-height').value;
+    
+    if (day && height) {
+        growthData.labels.push('Day ' + day);
+        growthData.data.push(parseFloat(height));
+        growthChart.update();
+        showNotification('Point added to chart!');
+        
+        document.getElementById('gr-day').value = '';
+        document.getElementById('gr-height').value = '';
+    } else {
+        showNotification('Please enter both day and height', 'error');
+    }
+}
+
+function clearGrowthChart() {
+    growthData.labels = [];
+    growthData.data = [];
+    growthChart.update();
+    showNotification('Chart cleared!');
+}
+
+function calculateCost() {
+    const seed = parseFloat(document.getElementById('cost-seed').value) || 0;
+    const fert = parseFloat(document.getElementById('cost-fert').value) || 0;
+    const labor = parseFloat(document.getElementById('cost-labor').value) || 0;
+    const other = parseFloat(document.getElementById('cost-other').value) || 0;
+    const yieldKg = parseFloat(document.getElementById('yield-kg').value) || 0;
+    const priceKg = parseFloat(document.getElementById('price-kg').value) || 0;
+    
+    const totalCost = seed + fert + labor + other;
+    const revenue = yieldKg * priceKg;
+    const profit = revenue - totalCost;
+    
+    const costResult = document.getElementById('cost-result');
+    costResult.innerHTML = `
+        <div><strong>${translations[currentLang].totalCost || 'Total Cost:'}</strong> <span>₹${totalCost.toLocaleString()}</span></div>
+        <div><strong>${translations[currentLang].revenue || 'Revenue:'}</strong> <span>₹${revenue.toLocaleString()}</span></div>
+        <div><strong>${translations[currentLang].profit || 'Profit:'}</strong> <span class="${profit > 0 ? 'profit-positive' : 'profit-negative'}">₹${profit.toLocaleString()}</span></div>
+    `;
+    costResult.classList.add('show');
+}
+
+function saveProfile() {
+    const profile = {
+        name: document.getElementById('pf-name').value,
+        land: document.getElementById('pf-land').value,
+        soil: document.getElementById('pf-soil').value,
+        village: document.getElementById('pf-village').value
+    };
+    localStorage.setItem('farmProfile', JSON.stringify(profile));
+    showNotification('Farm profile saved locally!');
+}
+
+function loadProfile() {
+    const savedProfile = localStorage.getItem('farmProfile');
+    if (savedProfile) {
+        const profile = JSON.parse(savedProfile);
+        document.getElementById('pf-name').value = profile.name || '';
+        document.getElementById('pf-land').value = profile.land || '';
+        document.getElementById('pf-soil').value = profile.soil || '';
+        document.getElementById('pf-village').value = profile.village || '';
+    }
+}
+
+function syncData() {
+    showNotification('Syncing data with server...');
+    setTimeout(() => {
+        showNotification('Sync complete!');
+    }, 1000);
+}
+
+function saveForm() {
+    const formData = {
+        crop: document.getElementById('crop').value,
+        moisture: document.getElementById('form-moisture').value,
+        location: document.getElementById('form-location').value,
+        season: document.getElementById('season').value
+    };
+    localStorage.setItem('farmerForm', JSON.stringify(formData));
+    showNotification('Farmer form saved successfully!');
+}
+
+function loadForm() {
+    const savedForm = localStorage.getItem('farmerForm');
+    if (savedForm) {
+        const formData = JSON.parse(savedForm);
+        document.getElementById('crop').value = formData.crop || 'paddy';
+        document.getElementById('form-moisture').value = formData.moisture || '28';
+        document.getElementById('form-location').value = formData.location || '';
+        document.getElementById('season').value = formData.season || 'kharif';
+    }
+}
+
+function getAIRecommendation() {
+    const crop = document.getElementById('crop').value;
+    const moisture = document.getElementById('form-moisture').value;
+    const season = document.getElementById('season').value;
+    
+    let recommendations = [];
+    
+    if (moisture < 30) {
+        recommendations.push({
+            title: 'Irrigation Alert',
+            text: 'Soil moisture is low. Consider irrigating today or tomorrow morning.'
+        });
+    }
+    
+    if (crop === 'paddy' && season === 'kharif') {
+        recommendations.push({
+            title: 'Paddy Care',
+            text: 'Apply nitrogen fertilizer in split doses for better yield.'
+        });
+    }
+    
+    if (crop === 'cotton') {
+        recommendations.push({
+            title: 'Pest Management',
+            text: 'Monitor for bollworm and use pheromone traps if detected.'
+        });
+    }
+    
+    const modalContent = document.getElementById('ai-recommendations-content');
+    modalContent.innerHTML = '';
+    
+    recommendations.forEach(rec => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.style.marginBottom = '1rem';
+        div.innerHTML = `
+            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">${rec.title}</h3>
+            <p>${rec.text}</p>
+        `;
+        modalContent.appendChild(div);
+    });
+    
+    openModal('ai-modal');
+}
+
+function analyzeDisease() {
+    const fileInput = document.getElementById('leaf-photo');
+    const cropType = document.getElementById('disease-crop').value;
+    
+    if (!fileInput.files || fileInput.files.length === 0) {
+        showNotification('Please select a leaf image', 'error');
+        return;
+    }
+    
+    showNotification('Analyzing leaf image...');
+    
+    setTimeout(() => {
+        const diseases = {
+            paddy: ['Bacterial Leaf Blight', 'Brown Spot', 'Blast'],
+            wheat: ['Leaf Rust', 'Powdery Mildew', 'Septoria'],
+            maize: ['Northern Leaf Blight', 'Gray Leaf Spot', 'Common Rust']
+        };
+        
+        const randomDisease = Math.random() > 0.7 ? 
+            diseases[cropType][Math.floor(Math.random() * diseases[cropType].length)] : 
+            null;
+        
+        const resultDiv = document.getElementById('disease-result');
+        
+        if (randomDisease) {
+            resultDiv.className = 'disease-result error show';
+            resultDiv.innerHTML = `
+                <strong style="color: var(--accent-color);">⚠️ ${translations[currentLang].diseaseStatus || 'Status:'}</strong> 
+                <span>${randomDisease} detected. Consult with local agriculture department for treatment.</span>
+            `;
+        } else {
+            resultDiv.className = 'disease-result success show';
+            resultDiv.innerHTML = `
+                <strong style="color: var(--primary-color);">✅ ${translations[currentLang].diseaseStatus || 'Status:'}</strong> 
+                <span>${translations[currentLang].diseaseResultText || 'Leaf appears healthy. No severe disease detected.'}</span>
+            `;
+        }
+        
+        showNotification('Analysis complete!');
+    }, 2000);
+}
+
+function addLog() {
+    const date = document.getElementById('log-date').value;
+    const water = document.getElementById('log-water').value;
+    const time = document.getElementById('log-time').value;
+    const notes = document.getElementById('log-notes').value;
+    
+    if (!date || !water) {
+        showNotification('Please fill in date and water amount', 'error');
+        return;
+    }
+    
+    const newLog = {
+        date: date,
+        water: water,
+        time: time || 'Not specified',
+        notes: notes || 'No notes'
+    };
+    
+    irrigationLogs.unshift(newLog);
+    localStorage.setItem('irrigationLogs', JSON.stringify(irrigationLogs));
+    renderLogs();
+    showNotification('Irrigation log added!');
+    
+    document.getElementById('log-date').value = '';
+    document.getElementById('log-water').value = '1200';
+    document.getElementById('log-time').value = '';
+    document.getElementById('log-notes').value = '';
+}
+
+function exportLogs() {
+    let csv = 'Date,Water (L),Time,Notes\n';
+    
+    irrigationLogs.forEach(log => {
+        csv += `${log.date},${log.water},${log.time},${log.notes}\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'irrigation_logs.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+    
+    showNotification('CSV file downloaded!');
+}
+
+function updateMetrics() {
+    const moisture = Math.floor(Math.random() * 20) + 20;
+    const irrigationNeed = Math.floor(Math.random() * 500) + 1000;
+    const cropHealth = Math.floor(Math.random() * 20) + 75;
+    const rainForecast = (Math.random() * 3).toFixed(1);
+    
+    document.getElementById('soil-moisture').textContent = moisture + '%';
+    document.getElementById('irrigation-need').textContent = irrigationNeed.toLocaleString() + ' L';
+    document.getElementById('crop-health').textContent = cropHealth + '/100';
+    document.getElementById('rain-forecast').textContent = rainForecast + ' mm';
+}
+
+function initVoiceCommands() {
+    const voiceBtn = document.getElementById('voice-btn');
+    
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+        
+        voiceBtn.addEventListener('click', () => {
+            recognition.start();
+            showNotification('Listening... Say a command like "show weather" or "add log"');
+        });
+        
+        recognition.onresult = (event) => {
+            const command = event.results[0][0].transcript.toLowerCase();
+            processVoiceCommand(command);
+        };
+        
+        recognition.onerror = (event) => {
+            showNotification('Voice recognition error: ' + event.error, 'error');
+        };
+    } else {
+        voiceBtn.addEventListener('click', () => {
+            showNotification('Voice commands not supported in your browser', 'error');
+        });
+    }
+}
+
+function processVoiceCommand(command) {
+    if (command.includes('weather')) {
+        document.querySelector('[data-section="weather"]').click();
+        showNotification('Showing weather forecast');
+    } else if (command.includes('log')) {
+        document.querySelector('[data-section="logs"]').click();
+        showNotification('Showing irrigation logs');
+    } else if (command.includes('growth')) {
+        document.querySelector('[data-section="growth"]').click();
+        showNotification('Showing growth tracker');
+    } else if (command.includes('profile')) {
+        document.querySelector('[data-section="profile"]').click();
+        showNotification('Showing farm profile');
+    } else if (command.includes('add log')) {
+        addLog();
+    } else if (command.includes('calculate')) {
+        calculateCost();
+    } else {
+        showNotification('Command not recognized: ' + command, 'error');
+    }
+}
+
+window.addEventListener('load', () => {
+    const user = checkAuth();
+    if (!user) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    const header = document.querySelector('nav');
+    if (header) {
+        const backBtn = document.createElement('a');
+        backBtn.href = user.role + '-dashboard.html';
+        backBtn.textContent = '← Back to Dashboard';
+        backBtn.style.cssText = 'padding: 10px 20px; background: #11998e; color: white; border-radius: 8px; text-decoration: none; margin-right: 15px;';
+        header.insertBefore(backBtn, header.firstChild);
+    }
+    
+    translatePage(currentLang);
+    initWeatherData();
+    initAITips();
+    initKnowledgeHub();
+    initCalendar();
+    initGrowthChart();
+    loadIrrigationLogs();
+    loadProfile();
+    loadForm();
+    initVoiceCommands();
+    
+    setInterval(updateMetrics, 30000);
+});
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+const menuBtns = document.querySelectorAll('.menu-btn');
+const sections = document.querySelectorAll('.section-content');
+
+menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        sections.forEach(section => section.classList.remove('active'));
+        
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+    });
+});
+
+const langToggle = document.getElementById('lang-toggle');
+langToggle.addEventListener('change', (e) => {
+    translatePage(e.target.value);
+    initWeatherData();
+    initAITips();
+    initKnowledgeHub();
+    initCalendar();
+});
+
+const savedLang = localStorage.getItem('preferredLanguage');
+if (savedLang && translations[savedLang]) {
+    langToggle.value = savedLang;
+    translatePage(savedLang);
+}
+</script>
+</body>
+</html>

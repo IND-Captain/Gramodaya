@@ -1,0 +1,2304 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Eco Points & Leaderboard - Smart Village Ecosystem</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU21hcnQgVmlsbGFnZSBMZWFkZXJib2FyZCIsInNob3J0X25hbWUiOiJTVkwiLCJzdGFydF91cmwiOiIvbGVhZGVyYm9hcmQuaHRtbCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZjE3MmEiLCJ0aGVtZV9jb2xvciI6IiM0Y2FmNTAiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3BuZyJ9XX0=">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.leaderboard-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.rank {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 60px;
+    text-align: center;
+}
+
+.rank.gold {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.rank.silver {
+    color: #c0c0c0;
+    text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+}
+
+.rank.bronze {
+    color: #cd7f32;
+    text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+}
+
+.user-avatar {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.3rem;
+}
+
+.user-stats {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.points {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+    margin-top: 0.3rem;
+}
+
+.badge-gold {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+}
+
+.badge-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-info {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+}
+
+.badge-warning {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.achievement-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-title {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.achievement-desc {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--gray-text);
+}
+
+.badge-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.badge-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.badge-item:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.badge-icon-large {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge-name {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+}
+
+.winner-card {
+    text-align: center;
+}
+
+.winner-avatar {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 5px solid #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p, .footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: var(--dark-bg);
+    margin: 10% auto;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    width: 80%;
+    max-width: 600px;
+    color: var(--light-text);
+}
+
+.close-modal {
+    color: var(--gray-text);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--light-text);
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--hover-shadow);
+    z-index: 10001;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.login-form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.activity-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.activity-form select,
+.activity-form input {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+.activity-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.rewards-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.reward-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.reward-card.locked {
+    opacity: 0.7;
+}
+
+.reward-card.locked::after {
+    content: "🔒";
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+}
+
+.claim-btn {
+    margin-top: 1rem;
+    background: var(--primary-color);
+}
+
+.claim-btn:disabled {
+    background: var(--gray-text);
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .leaderboard-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="education.html" data-translate="navEducation">Education</a></li>
+        <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="waste.html" data-translate="navWaste">Waste</a></li>
+        <li><a href="jobs.html" data-translate="navJobs">Jobs</a></li>
+        <li><a href="governance.html" data-translate="navGovernance">Governance</a></li>
+        <li><a href="leaderboard.html" class="active" data-translate="navLeaderboard">Leaderboard</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="voice-btn" title="Voice Assistant">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="leaderTitle">🏆 Eco Points & Gamification Dashboard</h1>
+    <p data-translate="leaderSubtitle">Compete, contribute, and earn rewards for sustainable village actions!</p>
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="leaderboard" data-translate="btnLeaderboard">🏅 Leaderboard</button>
+        <button class="menu-btn" data-section="breakdown" data-translate="btnBreakdown">📊 Points Breakdown</button>
+        <button class="menu-btn" data-section="achievements" data-translate="btnAchievements">📝 Achievements</button>
+        <button class="menu-btn" data-section="badges" data-translate="btnBadges">🎖️ Badges</button>
+        <button class="menu-btn" data-section="winners" data-translate="btnWinners">👑 Winners</button>
+        <button class="menu-btn" data-section="myprofile" data-translate="btnMyProfile">👤 My Profile</button>
+        <button class="menu-btn" data-section="rewards" data-translate="btnRewards">🎁 Rewards</button>
+        <button class="menu-btn" data-section="activities" data-translate="btnActivities">📝 Log Activity</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="leaderboard">
+        <h2 class="section-title" data-translate="leaderboardTitle">Top Eco Champions</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="leaderboardDesc">Village heroes leading the way in sustainability and community development</p>
+        
+        <div id="leaderboard-list">
+        </div>
+    </div>
+
+    <div class="section-content" id="breakdown">
+        <h2 class="section-title" data-translate="breakdownTitle">Points Breakdown by Category</h2>
+        
+        <div class="grid stats-grid" style="margin-bottom: 2rem;" id="stats-grid">
+        </div>
+        
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="categoryDistribution">Category Distribution</h3>
+            <div style="height: 300px; position: relative;">
+                <canvas id="breakdown-chart"></canvas>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;" data-translate="earnPoints">How to Earn Points</h3>
+        <div class="grid" id="points-guide">
+        </div>
+    </div>
+
+    <div class="section-content" id="achievements">
+        <h2 class="section-title" data-translate="achievementsTitle">Recent Achievements Feed</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="achievementsDesc">Live updates of community achievements and milestones</p>
+        
+        <div id="achievements-list">
+        </div>
+    </div>
+
+    <div class="section-content" id="badges">
+        <h2 class="section-title" data-translate="badgesTitle">Badges & Reward Levels</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="badgesDesc">Unlock special badges by completing challenges and reaching milestones</p>
+        
+        <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="availableBadges">Available Badges</h3>
+        <div class="badge-showcase" id="badge-showcase">
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;" data-translate="rewardLevels">Reward Levels</h3>
+        <div class="grid" id="reward-levels">
+        </div>
+    </div>
+
+    <div class="section-content" id="winners">
+        <h2 class="section-title" data-translate="winnersTitle">Monthly Winners Hall of Fame</h2>
+        
+        <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="currentMonth">October 2025 Champion</h3>
+        <div class="card winner-card" style="margin-bottom: 3rem;" id="current-winner">
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="pastWinners">Past Month Winners</h3>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));" id="past-winners">
+        </div>
+    </div>
+
+    <div class="section-content" id="myprofile">
+        <h2 class="section-title" data-translate="myProfileTitle">My Eco Profile</h2>
+        
+        <div id="login-section" class="card" style="margin-bottom: 2rem;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">Login to Your Profile</h3>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+        
+        <div id="profile-section" style="display: none;">
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                    <div class="user-avatar" style="width: 100px; height: 100px; font-size: 3rem;" id="profile-avatar">👤</div>
+                    <div style="flex: 1;">
+                        <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;" id="profile-name">Your Name</h2>
+                        <p style="color: var(--gray-text); margin-bottom: 1rem;" id="profile-member-date">Member since: January 2025</p>
+                        <div id="profile-badges">
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);" id="profile-points">0</div>
+                        <p style="color: var(--gray-text);">Total Points</p>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 1rem;" id="logout-btn">Logout</button>
+            </div>
+            
+            <div class="grid stats-grid" style="margin-bottom: 2rem;" id="profile-stats">
+            </div>
+            
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Your Recent Activities</h3>
+            <div class="card" id="profile-activities">
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="rewards">
+        <h2 class="section-title" data-translate="rewardsTitle">My Rewards</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="rewardsDesc">Claim rewards based on your eco points and achievements</p>
+        
+        <div class="rewards-section" id="rewards-section">
+        </div>
+    </div>
+
+    <div class="section-content" id="activities">
+        <h2 class="section-title" data-translate="activitiesTitle">Log Eco Activity</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="activitiesDesc">Record your sustainable activities to earn points and badges</p>
+        
+        <div class="card">
+            <form id="activity-form">
+                <div class="activity-form">
+                    <div class="form-group">
+                        <label for="activity-type">Activity Type</label>
+                        <select id="activity-type" required>
+                            <option value="">Select Activity</option>
+                            <option value="organic-farming">Organic Farming</option>
+                            <option value="crop-diversity">Crop Diversity</option>
+                            <option value="smart-irrigation">Smart Irrigation</option>
+                            <option value="soil-health">Soil Health Improvement</option>
+                            <option value="recycling">Recycling</option>
+                            <option value="composting">Composting</option>
+                            <option value="biogas">Biogas Contribution</option>
+                            <option value="zero-waste">Zero Waste Initiative</option>
+                            <option value="solar-panel">Solar Panel Installation</option>
+                            <option value="energy-reduction">Energy Reduction</option>
+                            <option value="led-conversion">LED Conversion</option>
+                            <option value="off-grid">Off-grid Achievement</option>
+                            <option value="course-completion">Course Completion</option>
+                            <option value="teaching">Teaching Others</option>
+                            <option value="knowledge-sharing">Knowledge Sharing</option>
+                            <option value="skill-certification">Skill Certification</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-description">Description</label>
+                        <input type="text" id="activity-description" placeholder="Brief description of your activity">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-quantity">Quantity (if applicable)</label>
+                        <input type="number" id="activity-quantity" placeholder="e.g., kg of waste, hours taught">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-date">Date</label>
+                        <input type="date" id="activity-date" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Log Activity</button>
+            </form>
+        </div>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+        <a href="education.html" data-translate="navEducation">Education</a>
+        <a href="marketplace.html" data-translate="navMarketplace">Marketplace</a>
+        <a href="waste.html" data-translate="navWaste">Waste Management</a>
+        <a href="jobs.html" data-translate="navJobs">Jobs & Skills</a>
+        <a href="governance.html" data-translate="navGovernance">Governance</a>
+        <a href="leaderboard.html" data-translate="navLeaderboard">Leaderboard</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="notification" id="notification"></div>
+
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navAbout: "About",
+        navEnergy: "Energy",
+        navAgriculture: "Agriculture",
+        navEducation: "Education",
+        navMarketplace: "Marketplace",
+        navWaste: "Waste",
+        navJobs: "Jobs",
+        navGovernance: "Governance",
+        navLeaderboard: "Leaderboard",
+        navContact: "Contact",
+        leaderTitle: "🏆 Eco Points & Gamification Dashboard",
+        leaderSubtitle: "Compete, contribute, and earn rewards for sustainable village actions!",
+        btnLeaderboard: "🏅 Leaderboard",
+        btnBreakdown: "📊 Points Breakdown",
+        btnAchievements: "📝 Achievements",
+        btnBadges: "🎖️ Badges",
+        btnWinners: "👑 Winners",
+        btnMyProfile: "👤 My Profile",
+        btnRewards: "🎁 Rewards",
+        btnActivities: "📝 Log Activity",
+        leaderboardTitle: "Top Eco Champions",
+        leaderboardDesc: "Village heroes leading the way in sustainability and community development",
+        breakdownTitle: "Points Breakdown by Category",
+        categoryDistribution: "Category Distribution",
+        earnPoints: "How to Earn Points",
+        achievementsTitle: "Recent Achievements Feed",
+        achievementsDesc: "Live updates of community achievements and milestones",
+        badgesTitle: "Badges & Reward Levels",
+        badgesDesc: "Unlock special badges by completing challenges and reaching milestones",
+        availableBadges: "Available Badges",
+        rewardLevels: "Reward Levels",
+        winnersTitle: "Monthly Winners Hall of Fame",
+        currentMonth: "October 2025 Champion",
+        pastWinners: "Past Month Winners",
+        myProfileTitle: "My Eco Profile",
+        rewardsTitle: "My Rewards",
+        rewardsDesc: "Claim rewards based on your eco points and achievements",
+        activitiesTitle: "Log Eco Activity",
+        activitiesDesc: "Record your sustainable activities to earn points and badges",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerQuickLinks: "Quick Links",
+        footerContact: "Contact Us",
+        footerEmail: "Email: info@smartvillage.gov.in",
+        footerPhone: "Phone: +91 1800-XXX-XXXX",
+        footerAddress: "Address: Rural Development Center, New Delhi, India",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved."
+    },
+    te: {
+        logo: "స్మార్ట్ విలేజ్",
+        navHome: "హోమ్",
+        navAbout: "గురించి",
+        navEnergy: "శక్తి",
+        navAgriculture: "వ్యవసాయం",
+        navEducation: "విద్య",
+        navMarketplace: "మార్కెట్‌ప్లేస్",
+        navWaste: "వ్యర్థాలు",
+        navJobs: "ఉద్యోగాలు",
+        navGovernance: "పాలన",
+        navLeaderboard: "లీడర్‌బోర్డ్",
+        navContact: "సంప్రదించండి",
+        leaderTitle: "🏆 ఎకో పాయింట్స్ & గేమిఫికేషన్ డాష్‌బోర్డ్",
+        leaderSubtitle: "స్థిరమైన గ్రామ చర్యలకు పోటీపడండి, సహకరించండి మరియు బహుమతులు గెలుచుకోండి!",
+        btnLeaderboard: "🏅 లీడర్‌బోర్డ్",
+        btnBreakdown: "📊 పాయింట్స్ వివరణ",
+        btnAchievements: "📝 విజయాలు",
+        btnBadges: "🎖️ బ్యాడ్జ్‌లు",
+        btnWinners: "👑 విజేతలు",
+        btnMyProfile: "👤 నా ప్రొఫైల్",
+        btnRewards: "🎁 బహుమతులు",
+        btnActivities: "📝 యాంత్రికత నమోదు చేయండి",
+        leaderboardTitle: "టాప్ ఎకో ఛాంపియన్స్",
+        leaderboardDesc: "స్థిరాన్ని మరియు కమ్యూనిటీ అభివృద్ధిలో మార్గదర్శకులైన గ్రామ హీరోలు",
+        breakdownTitle: "వర్గం ద్వారా పాయింట్స్ వివరణ",
+        categoryDistribution: "వర్గం పంపిణీ",
+        earnPoints: "పాయింట్స్ ఎలా సంపాదించాలి",
+        achievementsTitle: "ఇటీవలి విజయాల ఫీడ్",
+        achievementsDesc: "కమ్యూనిటీ విజయాలు మరియు మైలురాళ్ల యొక్క లైవ్ అప్‌డేట్‌లు",
+        badgesTitle: "బ్యాడ్జ్‌లు & బహుమతి స్థాయిలు",
+        badgesDesc: "సవాళ్లను పూర్తి చేయడం ద్వారా మరియు మైలురాళ్లను చేరుకోవడం ద్వారా ప్రత్యేక బ్యాడ్జ్‌లను అన్‌లాక్ చేయండి",
+        availableBadges: "అందుబాటులోని బ్యాడ్జ్‌లు",
+        rewardLevels: "బహుమతి స్థాయిలు",
+        winnersTitle: "నెలవారి విజేతల హాల్ ఆఫ్ ఫేమ్",
+        currentMonth: "అక్టోబర్ 2025 ఛాంపియన్",
+        pastWinners: "గత నెలల విజేతలు",
+        myProfileTitle: "నా ఎకో ప్రొఫైల్",
+        rewardsTitle: "నా బహుమతులు",
+        rewardsDesc: "మీ ఎకో పాయింట్స్ మరియు విజయాల ఆధారంగా బహుమతులను క్లెయిమ్ చేయండి",
+        activitiesTitle: "ఎకో యాంత్రికత నమోదు చేయండి",
+        activitiesDesc: "పాయింట్స్ మరియు బ్యాడ్జ్‌లను సంపాదించడానికి మీ స్థిరమైన యాంత్రికతలను రికార్డ్ చేయండి",
+        footerAbout: "స్మార్ట్ విలేజ్ గురించి",
+        footerText: "AI, IoT, మరియు స్థిరమైన సాంకేతిక పరిష్కారాల ద్వారా గ్రామీణ సంఘాలను సాధించడం.",
+        footerQuickLinks: "త్వరిత లింక్‌లు",
+        footerContact: "మమ్మల్ని సంప్రదించండి",
+        footerEmail: "ఇమెయిల్: info@smartvillage.gov.in",
+        footerPhone: "ఫోన్: +91 1800-XXX-XXXX",
+        footerAddress: "చిరునామా: రూరల్ డెవలప్‌మెంట్ సెంటర్, న్యూఢిల్లీ, భారతదేశం",
+        footerCopyright: "© 2025 స్మార్ట్ విలేజ్ ఎకోసిస్టమ్. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి."
+    },
+    ta: {
+        logo: "ஸ்மார்ட் வில்லேஜ்",
+        navHome: "முகப்பு",
+        navAbout: "பற்றி",
+        navEnergy: "ஆற்றல்",
+        navAgriculture: "வேளாண்மை",
+        navEducation: "கல்வி",
+        navMarketplace: "சந்தை",
+        navWaste: "கழிவு",
+        navJobs: "வேலைகள்",
+        navGovernance: "ஆட்சி",
+        navLeaderboard: "லீடர்போர்டு",
+        navContact: "தொடர்பு",
+        leaderTitle: "🏆 எகோ பாயின்ட்ஸ் & கேமிஃபிகேஷன் டாஷ்போர்டு",
+        leaderSubtitle: "நிலையான கிராம செயல்களுக்கு போட்டியிடுங்கள், பங்களிக்கவும், பரிசுத்திகளைப் பெறுங்கள்!",
+        btnLeaderboard: "🏅 லீடர்போர்டு",
+        btnBreakdown: "📊 பாயின்ட்ஸ் பிரிப்பு",
+        btnAchievements: "📝 சாதனைகள்",
+        btnBadges: "🎖️ பதக்கங்கள்",
+        btnWinners: "👑 வெற்றியாளர்கள்",
+        btnMyProfile: "👤 எனது சுயவிவரம்",
+        btnRewards: "🎁 பரிசுத்திகள்",
+        btnActivities: "📝 செயல்பாட்டைப் பதிவுசெய்யுங்கள்",
+        leaderboardTitle: "மேல் எகோ சாம்பியன்கள்",
+        leaderboardDesc: "நிலைத்தன்மை மற்றும் சமூக மேம்பாட்டில் வழிகாட்டும் கிராம நாயகர்கள்",
+        breakdownTitle: "வகைப்படி புள்ளிகள் பிரிப்பு",
+        categoryDistribution: "வகை விநியோகம்",
+        earnPoints: "புள்ளிகளை எப்படி பெறுவது",
+        achievementsTitle: "சமீபத்திய சாதனைகள் ஊட்டி",
+        achievementsDesc: "சமூக சாதனைகள் மற்றும் மைல்கற்களின் நேரடி புதுப்பிப்புகள்",
+        badgesTitle: "பதக்கங்கள் & பரிசுத்தி நிலைகள்",
+        badgesDesc: "சவால்களை முடித்து மற்றும் மைல்கற்களை அடைந்து சிறப்புப் பதக்கங்களைத் திறக்கவும்",
+        availableBadges: "கிடைக்கும் பதக்கங்கள்",
+        rewardLevels: "பரிசுத்தி நிலைகள்",
+        winnersTitle: "மாதாந்திர வெற்றியாளர்கள் ஹால் ஆஃப் ஃபேம்",
+        currentMonth: "அக்டோபர் 2025 சாம்பியன்",
+        pastWinners: "கடந்த மாதங்களின் வெற்றியாளர்கள்",
+        myProfileTitle: "எனது எகோ சுயவிவரம்",
+        rewardsTitle: "எனது பரிசுத்திகள்",
+        rewardsDesc: "உங்கள் எகோ புள்ளிகள் மற்றும் சாதனைகளின் அடிப்படையில் பரிசுத்திகளைப் பெறுங்கள்",
+        activitiesTitle: "எகோ செயல்பாட்டைப் பதிவுசெய்யுங்கள்",
+        activitiesDesc: "புள்ளிகள் மற்றும் பதக்கங்களைப் பெறுவதற்கு உங்கள் நிலையான செயல்பாடுகளைப் பதிவுசெய்யுங்கள்",
+        footerAbout: "ஸ்மார்ட் வில்லேஜ் பற்றி",
+        footerText: "AI, IoT, மற்றும் நிலையான தொழில்நுட்ப தீர்வுகள் மூலம் கிராமப்புற சமூகங்களை ஊக்குவித்தல்.",
+        footerQuickLinks: "விரைவு இணைப்புகள்",
+        footerContact: "எங்களை தொடர்பு கொள்ள",
+        footerEmail: "மின்னஞ்சல்: info@smartvillage.gov.in",
+        footerPhone: "தொலைபேசி: +91 1800-XXX-XXXX",
+        footerAddress: "முகவரி: கிராமப்புற மேம்பாட்டு மையம், புது டெல்லி, இந்தியா",
+        footerCopyright: "© 2025 ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    },
+    hi: {
+        logo: "स्मार्ट विलेज",
+        navHome: "होम",
+        navAbout: "के बारे में",
+        navEnergy: "ऊर्जा",
+        navAgriculture: "कृषि",
+        navEducation: "शिक्षा",
+        navMarketplace: "बाज़ार",
+        navWaste: "अपशिष्ट",
+        navJobs: "नौकरियां",
+        navGovernance: "शासन",
+        navLeaderboard: "लीडरबोर्ड",
+        navContact: "संपर्क",
+        leaderTitle: "🏆 इको पॉइंट्स और गेमिफिकेशन डैशबोर्ड",
+        leaderSubtitle: "स्थायी गाँव कार्यों के लिए प्रतिस्पर्धा करें, योगदान करें और पुरस्कार अर्जित करें!",
+        btnLeaderboard: "🏅 लीडरबोर्ड",
+        btnBreakdown: "📊 पॉइंट्स विभाजन",
+        btnAchievements: "📝 उपलब्धियां",
+        btnBadges: "🎖️ बैज",
+        btnWinners: "👑 विजेता",
+        btnMyProfile: "👤 मेरी प्रोफाइल",
+        btnRewards: "🎁 पुरस्कार",
+        btnActivities: "📝 गतिविधि लॉग करें",
+        leaderboardTitle: "शीर्ष इको चैंपियन",
+        leaderboardDesc: "स्थिरता और सामुदायिक विकास में मार्गदर्शन करने वाले गाँव के नायक",
+        breakdownTitle: "श्रेणी द्वारा पॉइंट्स विभाजन",
+        categoryDistribution: "श्रेणी वितरण",
+        earnPoints: "पॉइंट्स कैसे कमाएं",
+        achievementsTitle: "हाल की उपलब्धियां फ़ीड",
+        achievementsDesc: "सामुदायिक उपलब्धियों और मील के पत्तों का लाइव अपडेट",
+        badgesTitle: "बैज और पुरस्कार स्तर",
+        badgesDesc: "चुनौतियों को पूरा करके और मील के पत्तों तक पहुंचकर विशेष बैज अनलॉक करें",
+        availableBadges: "उपलब्ध बैज",
+        rewardLevels: "पुरस्कार स्तर",
+        winnersTitle: "मासिक विजेताओं का हॉल ऑफ फ़ेम",
+        currentMonth: "अक्टूबर 2025 चैंपियन",
+        pastWinners: "बीते महीनों के विजेता",
+        myProfileTitle: "मेरा इको प्रोफ़ाइल",
+        rewardsTitle: "मेरे पुरस्कार",
+        rewardsDesc: "अपने इको पॉइंट्स और उपलब्धियों के आधार पर पुरस्कार दावा करें",
+        activitiesTitle: "इको गतिविधि लॉग करें",
+        activitiesDesc: "पॉइंट्स और बैज अर्जित करने के लिए अपनी स्थायी गतिविधियों को रिकॉर्ड करें",
+        footerAbout: "स्मार्ट विलेज के बारे में",
+        footerText: "AI, IoT, और टिकाऊ तकनीकी समाधानों के माध्यम से ग्रामीण समुदायों को सशक्त बनाना।",
+        footerQuickLinks: "त्वरित लिंक",
+        footerContact: "हमसे संपर्क करें",
+        footerEmail: "ईमेल: info@smartvillage.gov.in",
+        footerPhone: "फोन: +91 1800-XXX-XXXX",
+        footerAddress: "पता: ग्रामीण विकास केंद्र, नई दिल्ली, भारत",
+        footerCopyright: "© 2025 स्मार्ट विलेज इकोसिस्टम। सभी अधिकार सुरक्षित।"
+    }
+};
+
+let currentLang = 'en';
+let breakdownChart;
+let currentUser = null;
+let leaderboardData = [];
+let achievements = [];
+let badges = [];
+let rewards = [];
+let activityPoints = {
+    'organic-farming': 50,
+    'crop-diversity': 30,
+    'smart-irrigation': 40,
+    'soil-health': 35,
+    'recycling': 100,
+    'composting': 80,
+    'biogas': 120,
+    'zero-waste': 150,
+    'solar-panel': 200,
+    'energy-reduction': 80,
+    'led-conversion': 60,
+    'off-grid': 250,
+    'course-completion': 140,
+    'teaching': 120,
+    'knowledge-sharing': 50,
+    'skill-certification': 200
+};
+
+function initApp() {
+    loadStoredData();
+    setupEventListeners();
+    renderLeaderboard();
+    renderBreakdown();
+    renderAchievements();
+    renderBadges();
+    renderWinners();
+    renderRewards();
+    renderPointsGuide();
+    renderRewardLevels();
+    initCharts();
+    updateProfileUI();
+    startDataSimulation();
+}
+
+function loadStoredData() {
+    const storedData = localStorage.getItem('leaderboardData');
+    if (storedData) {
+        const data = JSON.parse(storedData);
+        leaderboardData = data.leaderboard || [];
+        achievements = data.achievements || [];
+        badges = data.badges || [];
+        rewards = data.rewards || [];
+        currentUser = data.currentUser || null;
+    } else {
+        generateInitialData();
+    }
+}
+
+function saveData() {
+    const data = {
+        leaderboard: leaderboardData,
+        achievements,
+        badges,
+        rewards,
+        currentUser
+    };
+    localStorage.setItem('leaderboardData', JSON.stringify(data));
+}
+
+function generateInitialData() {
+    leaderboardData = [
+        {
+            id: 1,
+            name: "Lakshmi Devi",
+            avatar: "👩",
+            points: 2450,
+            stats: { farming: 850, waste: 520, energy: 380, education: 700 },
+            badges: ["Eco Champion", "Master Farmer"],
+            rank: 1
+        },
+        {
+            id: 2,
+            name: "Ramesh Kumar",
+            avatar: "👨",
+            points: 2120,
+            stats: { farming: 720, waste: 480, energy: 420, education: 500 },
+            badges: ["Eco Hero", "Solar Expert"],
+            rank: 2
+        },
+        {
+            id: 3,
+            name: "Suresh Reddy",
+            avatar: "👨",
+            points: 1850,
+            stats: { farming: 600, waste: 420, energy: 350, education: 480 },
+            badges: ["Eco Warrior", "Recycling Pro"],
+            rank: 3
+        },
+        {
+            id: 4,
+            name: "Priya Sharma",
+            avatar: "👩",
+            points: 1620,
+            stats: { farming: 500, waste: 380, energy: 340, education: 400 },
+            badges: ["Eco Friend", "Community Teacher"],
+            rank: 4
+        },
+        {
+            id: 5,
+            name: "Venkat Naidu",
+            avatar: "👨",
+            points: 1250,
+            stats: { farming: 450, waste: 320, energy: 280, education: 200 },
+            badges: ["Eco Friend"],
+            rank: 5
+        },
+        {
+            id: 6,
+            name: "Anitha Kumari",
+            avatar: "👩",
+            points: 1110,
+            stats: { farming: 380, waste: 290, energy: 260, education: 180 },
+            badges: [],
+            rank: 6
+        }
+    ];
+    
+    achievements = [
+        {
+            id: 1,
+            icon: "🏆",
+            title: "Lakshmi Devi earned \"Master Farmer\" badge!",
+            description: "Completed 50 sustainable farming activities",
+            points: 500,
+            date: "2 hours ago"
+        },
+        {
+            id: 2,
+            icon: "♻️",
+            title: "Ramesh Kumar recycled 100kg of waste",
+            description: "Milestone achievement in waste management",
+            points: 1000,
+            date: "5 hours ago"
+        },
+        {
+            id: 3,
+            icon: "💡",
+            title: "Suresh Reddy went solar!",
+            description: "Installed 3kW rooftop solar system",
+            points: 200,
+            date: "1 day ago"
+        },
+        {
+            id: 4,
+            icon: "📚",
+            title: "Priya Sharma completed Digital Marketing course",
+            description: "Earned certification and unlocked \"Teacher\" badge",
+            points: 140,
+            date: "1 day ago"
+        },
+        {
+            id: 5,
+            icon: "🌱",
+            title: "Venkat Naidu started composting",
+            description: "First step towards zero waste lifestyle",
+            points: 80,
+            date: "2 days ago"
+        },
+        {
+            id: 6,
+            icon: "🎓",
+            title: "Anitha Kumari taught 10 students",
+            description: "Volunteer teacher milestone reached",
+            points: 120,
+            date: "3 days ago"
+        }
+    ];
+    
+    badges = [
+        {
+            id: 1,
+            icon: "🥇",
+            name: "Eco Champion",
+            description: "2,000+ points",
+            requirement: 2000,
+            type: "points"
+        },
+        {
+            id: 2,
+            icon: "🌟",
+            name: "Eco Hero",
+            description: "1,500+ points",
+            requirement: 1500,
+            type: "points"
+        },
+        {
+            id: 3,
+            icon: "⚡",
+            name: "Eco Warrior",
+            description: "1,000+ points",
+            requirement: 1000,
+            type: "points"
+        },
+        {
+            id: 4,
+            icon: "🌿",
+            name: "Master Farmer",
+            description: "50 farming activities",
+            requirement: 50,
+            type: "activity",
+            activityType: "farming"
+        },
+        {
+            id: 5,
+            icon: "♻️",
+            name: "Recycling Pro",
+            description: "100kg recycled",
+            requirement: 100,
+            type: "activity",
+            activityType: "recycling"
+        },
+        {
+            id: 6,
+            icon: "💡",
+            name: "Solar Expert",
+            description: "Solar installation",
+            requirement: 1,
+            type: "activity",
+            activityType: "solar-panel"
+        },
+        {
+            id: 7,
+            icon: "📚",
+            name: "Knowledge Master",
+            description: "5 courses completed",
+            requirement: 5,
+            type: "activity",
+            activityType: "course-completion"
+        },
+        {
+            id: 8,
+            icon: "🎓",
+            name: "Community Teacher",
+            description: "Teach 10+ students",
+            requirement: 10,
+            type: "activity",
+            activityType: "teaching"
+        }
+    ];
+    
+    rewards = [
+        {
+            id: 1,
+            name: "Welcome Kit",
+            description: "Eco-friendly starter kit with reusable bags and seeds",
+            pointsRequired: 100,
+            claimed: false
+        },
+        {
+            id: 2,
+            name: "Marketplace Voucher",
+            description: "₹500 voucher for village marketplace",
+            pointsRequired: 500,
+            claimed: false
+        },
+        {
+            id: 3,
+            name: "Solar Lamp",
+            description: "Portable solar lamp for home use",
+            pointsRequired: 800,
+            claimed: false
+        },
+        {
+            id: 4,
+            name: "Tree Saplings",
+            description: "5 fruit tree saplings for your garden",
+            pointsRequired: 300,
+            claimed: false
+        },
+        {
+            id: 5,
+            name: "Solar Panel Subsidy",
+            description: "₹2000 subsidy for solar panel installation",
+            pointsRequired: 1500,
+            claimed: false
+        },
+        {
+            id: 6,
+            name: "Leadership Training",
+            description: "Free workshop on community leadership",
+            pointsRequired: 1200,
+            claimed: false
+        }
+    ];
+    
+    saveData();
+}
+
+function setupEventListeners() {
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    });
+    
+    const menuBtns = document.querySelectorAll('.menu-btn');
+    const sections = document.querySelectorAll('.section-content');
+    
+    menuBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            menuBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            sections.forEach(section => section.classList.remove('active'));
+            const sectionId = btn.getAttribute('data-section');
+            document.getElementById(sectionId).classList.add('active');
+        });
+    });
+    
+    const langToggle = document.getElementById('lang-toggle');
+    langToggle.addEventListener('change', (e) => {
+        translatePage(e.target.value);
+    });
+    
+    const savedLang = localStorage.getItem('preferredLanguage');
+    if (savedLang && translations[savedLang]) {
+        langToggle.value = savedLang;
+        translatePage(savedLang);
+    }
+    
+    document.getElementById('login-form').addEventListener('submit', handleLogin);
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+    document.getElementById('activity-form').addEventListener('submit', handleActivitySubmit);
+    document.getElementById('voice-btn').addEventListener('click', startVoiceRecognition);
+    
+    document.getElementById('activity-date').valueAsDate = new Date();
+}
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+function renderLeaderboard() {
+    const leaderboardList = document.getElementById('leaderboard-list');
+    leaderboardList.innerHTML = '';
+    
+    leaderboardData.forEach(user => {
+        const rankClass = user.rank === 1 ? 'gold' : user.rank === 2 ? 'silver' : user.rank === 3 ? 'bronze' : '';
+        const rankIcon = user.rank === 1 ? '🥇' : user.rank === 2 ? '🥈' : user.rank === 3 ? '🥉' : user.rank;
+        
+        const badgesHtml = user.badges.map(badge => {
+            const badgeClass = badge === "Eco Champion" ? 'badge-gold' : 
+                               badge === "Eco Hero" || badge === "Eco Warrior" || badge === "Master Farmer" || badge === "Community Teacher" ? 'badge-success' : 
+                               badge === "Solar Expert" || badge === "Eco Friend" ? 'badge-info' : 'badge-warning';
+            return `<span class="badge ${badgeClass}">${badge}</span>`;
+        }).join('');
+        
+        const leaderboardItem = document.createElement('div');
+        leaderboardItem.className = 'leaderboard-item';
+        leaderboardItem.innerHTML = `
+            <div class="rank ${rankClass}">${rankIcon} ${user.rank}</div>
+            <div class="user-avatar">${user.avatar}</div>
+            <div class="user-info">
+                <h3 class="user-name">${user.name}</h3>
+                <p class="user-stats">🌾 Farming: ${user.stats.farming} | ♻️ Waste: ${user.stats.waste} | 💡 Energy: ${user.stats.energy} | 📚 Education: ${user.stats.education}</p>
+                <div>${badgesHtml}</div>
+            </div>
+            <div class="points">${user.points}</div>
+        `;
+        leaderboardList.appendChild(leaderboardItem);
+    });
+}
+
+function renderBreakdown() {
+    const statsGrid = document.getElementById('stats-grid');
+    statsGrid.innerHTML = '';
+    
+    if (currentUser) {
+        const categories = [
+            { icon: '🌾', label: 'Farming', value: currentUser.stats.farming },
+            { icon: '♻️', label: 'Waste', value: currentUser.stats.waste },
+            { icon: '💡', label: 'Energy', value: currentUser.stats.energy },
+            { icon: '📚', label: 'Education', value: currentUser.stats.education }
+        ];
+        
+        categories.forEach(category => {
+            const statCard = document.createElement('div');
+            statCard.className = 'card stat-card';
+            statCard.innerHTML = `
+                <div class="stat-icon">${category.icon}</div>
+                <div class="stat-value">${category.value}</div>
+                <div class="stat-label">${category.label}</div>
+            `;
+            statsGrid.appendChild(statCard);
+        });
+    } else {
+        const topUser = leaderboardData[0];
+        const categories = [
+            { icon: '🌾', label: 'Farming', value: topUser.stats.farming },
+            { icon: '♻️', label: 'Waste', value: topUser.stats.waste },
+            { icon: '💡', label: 'Energy', value: topUser.stats.energy },
+            { icon: '📚', label: 'Education', value: topUser.stats.education }
+        ];
+        
+        categories.forEach(category => {
+            const statCard = document.createElement('div');
+            statCard.className = 'card stat-card';
+            statCard.innerHTML = `
+                <div class="stat-icon">${category.icon}</div>
+                <div class="stat-value">${category.value}</div>
+                <div class="stat-label">${category.label}</div>
+            `;
+            statsGrid.appendChild(statCard);
+        });
+    }
+}
+
+function renderAchievements() {
+    const achievementsList = document.getElementById('achievements-list');
+    achievementsList.innerHTML = '';
+    
+    achievements.forEach(achievement => {
+        const achievementCard = document.createElement('div');
+        achievementCard.className = 'achievement-card';
+        achievementCard.innerHTML = `
+            <div class="achievement-icon">${achievement.icon}</div>
+            <div class="achievement-info">
+                <h4 class="achievement-title">${achievement.title}</h4>
+                <p class="achievement-desc">${achievement.description} | +${achievement.points} points | ${achievement.date}</p>
+            </div>
+        `;
+        achievementsList.appendChild(achievementCard);
+    });
+}
+
+function renderBadges() {
+    const badgeShowcase = document.getElementById('badge-showcase');
+    badgeShowcase.innerHTML = '';
+    
+    badges.forEach(badge => {
+        const badgeItem = document.createElement('div');
+        badgeItem.className = 'badge-item';
+        
+        let isUnlocked = false;
+        if (currentUser) {
+            if (badge.type === 'points' && currentUser.points >= badge.requirement) {
+                isUnlocked = true;
+            } else if (badge.type === 'activity' && currentUser.activities) {
+                const activityCount = currentUser.activities.filter(a => a.type === badge.activityType).length;
+                if (activityCount >= badge.requirement) {
+                    isUnlocked = true;
+                }
+            }
+        }
+        
+        badgeItem.innerHTML = `
+            <div class="badge-icon-large">${badge.icon}</div>
+            <div class="badge-name">${badge.name}</div>
+            <p style="color: var(--gray-text); font-size: 0.85rem;">${badge.description}</p>
+            ${!isUnlocked ? '<div style="color: var(--warning-color); font-size: 0.8rem; margin-top: 0.5rem;">🔒 Locked</div>' : '<div style="color: var(--primary-color); font-size: 0.8rem; margin-top: 0.5rem;">✅ Unlocked</div>'}
+        `;
+        badgeShowcase.appendChild(badgeItem);
+    });
+}
+
+function renderWinners() {
+    const currentWinner = document.getElementById('current-winner');
+    const topUser = leaderboardData[0];
+    
+    currentWinner.innerHTML = `
+        <div class="winner-avatar">${topUser.avatar}</div>
+        <h2 style="color: #ffd700; font-size: 2rem; margin-bottom: 0.5rem;">${topUser.name}</h2>
+        <p style="color: var(--gray-text); font-size: 1.2rem; margin-bottom: 1rem;">🏆 October 2025 Eco Champion</p>
+        <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color); margin-bottom: 1rem;">${topUser.points} Points</div>
+        <p style="color: var(--gray-text); max-width: 600px; margin: 0 auto;">
+            Outstanding contribution in organic farming, waste management, and community education. 
+            Leading by example and inspiring the entire village towards sustainability.
+        </p>
+    `;
+    
+    const pastWinners = document.getElementById('past-winners');
+    pastWinners.innerHTML = '';
+    
+    const pastWinnersData = [
+        { name: "Ramesh Kumar", avatar: "👨", month: "September 2025", points: 2350 },
+        { name: "Suresh Reddy", avatar: "👨", month: "August 2025", points: 2180 },
+        { name: "Priya Sharma", avatar: "👩", month: "July 2025", points: 2090 }
+    ];
+    
+    pastWinnersData.forEach(winner => {
+        const winnerCard = document.createElement('div');
+        winnerCard.className = 'card winner-card';
+        winnerCard.innerHTML = `
+            <div class="user-avatar" style="width: 80px; height: 80px; margin: 0 auto 1rem;">${winner.avatar}</div>
+            <h4 style="color: var(--primary-color); margin-bottom: 0.3rem;">${winner.name}</h4>
+            <p style="color: var(--gray-text); font-size: 0.9rem;">${winner.month}</p>
+            <p style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color); margin-top: 0.5rem;">${winner.points} pts</p>
+        `;
+        pastWinners.appendChild(winnerCard);
+    });
+}
+
+function renderRewards() {
+    const rewardsSection = document.getElementById('rewards-section');
+    rewardsSection.innerHTML = '';
+    
+    if (!currentUser) {
+        rewardsSection.innerHTML = '<p style="text-align: center; color: var(--gray-text);">Please login to view and claim rewards</p>';
+        return;
+    }
+    
+    rewards.forEach(reward => {
+        const isClaimed = currentUser.claimedRewards && currentUser.claimedRewards.includes(reward.id);
+        const canClaim = !isClaimed && currentUser.points >= reward.pointsRequired;
+        
+        const rewardCard = document.createElement('div');
+        rewardCard.className = `card reward-card ${isClaimed ? 'locked' : ''}`;
+        rewardCard.innerHTML = `
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">${reward.name}</h3>
+            <p style="color: var(--gray-text); margin-bottom: 1rem;">${reward.description}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.2rem; font-weight: bold; color: var(--primary-color);">${reward.pointsRequired} Points</span>
+                </div>
+                <button class="btn claim-btn" ${!canClaim ? 'disabled' : ''} onclick="claimReward(${reward.id})">
+                    ${isClaimed ? 'Claimed' : canClaim ? 'Claim' : 'Not Enough Points'}
+                </button>
+            </div>
+        `;
+        rewardsSection.appendChild(rewardCard);
+    });
+}
+
+function renderPointsGuide() {
+    const pointsGuide = document.getElementById('points-guide');
+    pointsGuide.innerHTML = '';
+    
+    const categories = [
+        {
+            title: "🌾 Farming Activities",
+            points: [
+                "Organic farming: +50 points/month",
+                "Crop diversity: +30 points",
+                "Smart irrigation: +40 points",
+                "Soil health improvement: +35 points"
+            ]
+        },
+        {
+            title: "♻️ Waste Management",
+            points: [
+                "Recycling 10kg: +100 points",
+                "Composting: +80 points",
+                "Biogas contribution: +120 points",
+                "Zero waste initiative: +150 points"
+            ]
+        },
+        {
+            title: "💡 Energy Conservation",
+            points: [
+                "Solar panel installation: +200 points",
+                "10% energy reduction: +80 points",
+                "LED conversion: +60 points",
+                "Off-grid achievement: +250 points"
+            ]
+        },
+        {
+            title: "📚 Education & Skills",
+            points: [
+                "Course completion: +100-180 points",
+                "Teaching others: +120 points",
+                "Knowledge sharing: +50 points",
+                "Skill certification: +200 points"
+            ]
+        }
+    ];
+    
+    categories.forEach(category => {
+        const categoryCard = document.createElement('div');
+        categoryCard.className = 'card';
+        categoryCard.innerHTML = `
+            <h4 style="color: var(--primary-color); margin-bottom: 1rem;">${category.title}</h4>
+            <p style="color: var(--gray-text);">
+                ${category.points.map(point => `• ${point}<br>`).join('')}
+            </p>
+        `;
+        pointsGuide.appendChild(categoryCard);
+    });
+}
+
+function renderRewardLevels() {
+    const rewardLevels = document.getElementById('reward-levels');
+    rewardLevels.innerHTML = '';
+    
+    const levels = [
+        {
+            title: "🌱 Level 1: Beginner (0-500 points)",
+            rewards: ["Welcome kit", "Basic eco tips", "Village recognition"]
+        },
+        {
+            title: "🌿 Level 2: Active (501-1000 points)",
+            rewards: ["Reusable shopping bag", "Free seedlings", "Monthly newsletter feature"]
+        },
+        {
+            title: "⚡ Level 3: Champion (1001-2000 points)",
+            rewards: ["₹500 marketplace voucher", "Solar lamp", "Village meeting invitation"]
+        },
+        {
+            title: "🏆 Level 4: Legend (2000+ points)",
+            rewards: ["₹2000 reward", "Solar panel subsidy", "Leadership role opportunity"]
+        }
+    ];
+    
+    levels.forEach(level => {
+        const levelCard = document.createElement('div');
+        levelCard.className = 'card';
+        levelCard.innerHTML = `
+            <h4 style="color: var(--primary-color); margin-bottom: 1rem;">${level.title}</h4>
+            <p style="color: var(--gray-text);">
+                ${level.rewards.map(reward => `• ${reward}<br>`).join('')}
+            </p>
+        `;
+        rewardLevels.appendChild(levelCard);
+    });
+}
+
+function initCharts() {
+    const ctx = document.getElementById('breakdown-chart').getContext('2d');
+    
+    let chartData;
+    if (currentUser) {
+        chartData = [
+            currentUser.stats.farming,
+            currentUser.stats.waste,
+            currentUser.stats.energy,
+            currentUser.stats.education
+        ];
+    } else {
+        const topUser = leaderboardData[0];
+        chartData = [
+            topUser.stats.farming,
+            topUser.stats.waste,
+            topUser.stats.energy,
+            topUser.stats.education
+        ];
+    }
+    
+    breakdownChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Farming', 'Waste', 'Energy', 'Education'],
+            datasets: [{
+                data: chartData,
+                backgroundColor: ['#2ecc71', '#f39c12', '#3498db', '#e74c3c']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { 
+                    labels: { color: '#fff' },
+                    onClick: (e, item, legend) => {
+                        const index = item.index;
+                        const label = legend.chart.data.labels[index];
+                        showNotification(`${label}: ${legend.chart.data.datasets[0].data[index]} points`);
+                    }
+                } 
+            }
+        }
+    });
+}
+
+function updateProfileUI() {
+    const loginSection = document.getElementById('login-section');
+    const profileSection = document.getElementById('profile-section');
+    
+    if (currentUser) {
+        loginSection.style.display = 'none';
+        profileSection.style.display = 'block';
+        
+        document.getElementById('profile-name').textContent = currentUser.name;
+        document.getElementById('profile-avatar').textContent = currentUser.avatar;
+        document.getElementById('profile-points').textContent = currentUser.points;
+        document.getElementById('profile-member-date').textContent = `Member since: ${new Date(currentUser.joinDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}`;
+        
+        const badgesHtml = currentUser.badges.map(badge => {
+            const badgeClass = badge === "Eco Champion" ? 'badge-gold' : 
+                               badge === "Eco Hero" || badge === "Eco Warrior" || badge === "Master Farmer" || badge === "Community Teacher" ? 'badge-success' : 
+                               badge === "Solar Expert" || badge === "Eco Friend" ? 'badge-info' : 'badge-warning';
+            return `<span class="badge ${badgeClass}">${badge}</span>`;
+        }).join('');
+        document.getElementById('profile-badges').innerHTML = badgesHtml;
+        
+        const profileStats = document.getElementById('profile-stats');
+        profileStats.innerHTML = '';
+        
+        const categories = [
+            { icon: '🌾', label: 'Farming', value: currentUser.stats.farming },
+            { icon: '♻️', label: 'Waste', value: currentUser.stats.waste },
+            { icon: '💡', label: 'Energy', value: currentUser.stats.energy },
+            { icon: '📚', label: 'Education', value: currentUser.stats.education }
+        ];
+        
+        categories.forEach(category => {
+            const statCard = document.createElement('div');
+            statCard.className = 'card stat-card';
+            statCard.innerHTML = `
+                <div class="stat-icon">${category.icon}</div>
+                <div class="stat-value">${category.value}</div>
+                <div class="stat-label">${category.label}</div>
+            `;
+            profileStats.appendChild(statCard);
+        });
+        
+        const profileActivities = document.getElementById('profile-activities');
+        profileActivities.innerHTML = '';
+        
+        if (currentUser.activities && currentUser.activities.length > 0) {
+            currentUser.activities.slice(0, 5).forEach(activity => {
+                const activityCard = document.createElement('div');
+                activityCard.className = 'achievement-card';
+                activityCard.innerHTML = `
+                    <div class="achievement-icon">${activity.icon}</div>
+                    <div class="achievement-info">
+                        <h4 class="achievement-title">${activity.description}</h4>
+                        <p class="achievement-desc">+${activity.points} points | ${new Date(activity.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
+                    </div>
+                `;
+                profileActivities.appendChild(activityCard);
+            });
+        } else {
+            profileActivities.innerHTML = '<p style="color: var(--gray-text); text-align: center;">No activities logged yet. Start logging your eco activities to earn points!</p>';
+        }
+    } else {
+        loginSection.style.display = 'block';
+        profileSection.style.display = 'none';
+    }
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    if (username === 'demo' && password === 'demo') {
+        currentUser = {
+            id: 999,
+            name: "Demo User",
+            avatar: "👤",
+            points: 850,
+            stats: { farming: 300, waste: 220, energy: 150, education: 180 },
+            badges: ["Eco Friend", "Active Learner"],
+            activities: [],
+            claimedRewards: [],
+            joinDate: new Date().toISOString()
+        };
+        
+        saveData();
+        updateProfileUI();
+        showNotification('Login successful! Welcome to your Eco Profile.');
+        
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+    } else {
+        showNotification('Invalid credentials. Use username: demo, password: demo');
+    }
+}
+
+function handleLogout() {
+    currentUser = null;
+    saveData();
+    updateProfileUI();
+    showNotification('You have been logged out successfully.');
+}
+
+function handleActivitySubmit(e) {
+    e.preventDefault();
+    
+    if (!currentUser) {
+        showNotification('Please login to log activities');
+        return;
+    }
+    
+    const activityType = document.getElementById('activity-type').value;
+    const description = document.getElementById('activity-description').value;
+    const quantity = document.getElementById('activity-quantity').value;
+    const date = document.getElementById('activity-date').value;
+    
+    if (!activityType || !date) {
+        showNotification('Please fill in all required fields');
+        return;
+    }
+    
+    const points = activityPoints[activityType] || 50;
+    const activityDescription = description || activityType.replace('-', ' ');
+    
+    const newActivity = {
+        type: activityType,
+        description: activityDescription,
+        quantity: quantity || 1,
+        points: points,
+        date: new Date(date).toISOString(),
+        icon: getActivityIcon(activityType)
+    };
+    
+    if (!currentUser.activities) {
+        currentUser.activities = [];
+    }
+    
+    currentUser.activities.unshift(newActivity);
+    
+    const category = getCategoryFromActivity(activityType);
+    currentUser.stats[category] += points;
+    currentUser.points += points;
+    
+    checkForNewBadges();
+    updateLeaderboardRank();
+    
+    saveData();
+    updateProfileUI();
+    renderLeaderboard();
+    renderBreakdown();
+    renderBadges();
+    renderRewards();
+    
+    showNotification(`Activity logged successfully! +${points} points earned.`);
+    
+    document.getElementById('activity-form').reset();
+    document.getElementById('activity-date').valueAsDate = new Date();
+}
+
+function getActivityIcon(activityType) {
+    const icons = {
+        'organic-farming': '🌾',
+        'crop-diversity': '🌱',
+        'smart-irrigation': '💧',
+        'soil-health': '🌿',
+        'recycling': '♻️',
+        'composting': '🗑️',
+        'biogas': '🔥',
+        'zero-waste': '🚫',
+        'solar-panel': '☀️',
+        'energy-reduction': '💡',
+        'led-conversion': '💡',
+        'off-grid': '🔌',
+        'course-completion': '📚',
+        'teaching': '🎓',
+        'knowledge-sharing': '💬',
+        'skill-certification': '🏆'
+    };
+    return icons[activityType] || '🌱';
+}
+
+function getCategoryFromActivity(activityType) {
+    const farmingTypes = ['organic-farming', 'crop-diversity', 'smart-irrigation', 'soil-health'];
+    const wasteTypes = ['recycling', 'composting', 'biogas', 'zero-waste'];
+    const energyTypes = ['solar-panel', 'energy-reduction', 'led-conversion', 'off-grid'];
+    const educationTypes = ['course-completion', 'teaching', 'knowledge-sharing', 'skill-certification'];
+    
+    if (farmingTypes.includes(activityType)) return 'farming';
+    if (wasteTypes.includes(activityType)) return 'waste';
+    if (energyTypes.includes(activityType)) return 'energy';
+    if (educationTypes.includes(activityType)) return 'education';
+    
+    return 'farming';
+}
+
+function checkForNewBadges() {
+    badges.forEach(badge => {
+        if (currentUser.badges.includes(badge.name)) return;
+        
+        let earned = false;
+        
+        if (badge.type === 'points' && currentUser.points >= badge.requirement) {
+            earned = true;
+        } else if (badge.type === 'activity' && currentUser.activities) {
+            const activityCount = currentUser.activities.filter(a => a.type === badge.activityType).length;
+            if (activityCount >= badge.requirement) {
+                earned = true;
+            }
+        }
+        
+        if (earned) {
+            currentUser.badges.push(badge.name);
+            
+            const newAchievement = {
+                id: achievements.length + 1,
+                icon: badge.icon,
+                title: `${currentUser.name} earned "${badge.name}" badge!`,
+                description: `Milestone achievement in ${badge.name.toLowerCase()}`,
+                points: 100,
+                date: "Just now"
+            };
+            
+            achievements.unshift(newAchievement);
+            showNotification(`Congratulations! You've earned the "${badge.name}" badge!`);
+        }
+    });
+}
+
+function updateLeaderboardRank() {
+    const userIndex = leaderboardData.findIndex(u => u.id === currentUser.id);
+    
+    if (userIndex === -1) {
+        leaderboardData.push({
+            id: currentUser.id,
+            name: currentUser.name,
+            avatar: currentUser.avatar,
+            points: currentUser.points,
+            stats: currentUser.stats,
+            badges: currentUser.badges,
+            rank: 0
+        });
+    } else {
+        leaderboardData[userIndex].points = currentUser.points;
+        leaderboardData[userIndex].stats = currentUser.stats;
+        leaderboardData[userIndex].badges = currentUser.badges;
+    }
+    
+    leaderboardData.sort((a, b) => b.points - a.points);
+    
+    leaderboardData.forEach((user, index) => {
+        user.rank = index + 1;
+    });
+}
+
+function claimReward(rewardId) {
+    if (!currentUser) {
+        showNotification('Please login to claim rewards');
+        return;
+    }
+    
+    const reward = rewards.find(r => r.id === rewardId);
+    if (!reward) return;
+    
+    if (currentUser.points < reward.pointsRequired) {
+        showNotification('You don\'t have enough points to claim this reward');
+        return;
+    }
+    
+    if (!currentUser.claimedRewards) {
+        currentUser.claimedRewards = [];
+    }
+    
+    if (currentUser.claimedRewards.includes(rewardId)) {
+        showNotification('You have already claimed this reward');
+        return;
+    }
+    
+    currentUser.claimedRewards.push(rewardId);
+    
+    showNotification(`Reward "${reward.name}" claimed successfully! You will receive it soon.`);
+    
+    saveData();
+    renderRewards();
+}
+
+function startVoiceRecognition() {
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.lang = currentLang === 'en' ? 'en-US' : currentLang === 'hi' ? 'hi-IN' : currentLang === 'te' ? 'te-IN' : 'ta-IN';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        
+        recognition.start();
+        showNotification('Listening...');
+        
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript.toLowerCase();
+            console.log('Voice command:', transcript);
+            
+            if (transcript.includes('leaderboard') || transcript.includes('లీడర్‌బోర్డ్') || transcript.includes('லீடர்போர்டு') || transcript.includes('लीडरबोर्ड')) {
+                document.querySelector('[data-section="leaderboard"]').click();
+            } else if (transcript.includes('breakdown') || transcript.includes('పాయింట్స్') || transcript.includes('பாயின்ட்ஸ்') || transcript.includes('पॉइंट्स')) {
+                document.querySelector('[data-section="breakdown"]').click();
+            } else if (transcript.includes('achievements') || transcript.includes('విజయాలు') || transcript.includes('சாதனைகள்') || transcript.includes('उपलब्धियां')) {
+                document.querySelector('[data-section="achievements"]').click();
+            } else if (transcript.includes('badges') || transcript.includes('బ్యాడ్జ్‌లు') || transcript.includes('பதக்கங்கள்') || transcript.includes('बैज')) {
+                document.querySelector('[data-section="badges"]').click();
+            } else if (transcript.includes('profile') || transcript.includes('ప్రొఫైల్') || transcript.includes('சுயவிவரம்') || transcript.includes('प्रोफ़ाइल')) {
+                document.querySelector('[data-section="myprofile"]').click();
+            } else if (transcript.includes('activity') || transcript.includes('యాంత్రికత') || transcript.includes('செயல்பாடு') || transcript.includes('गतिविधि')) {
+                document.querySelector('[data-section="activities"]').click();
+            } else if (transcript.includes('rewards') || transcript.includes('బహుమతులు') || transcript.includes('பரிசுத்திகள்') || transcript.includes('पुरस्कार')) {
+                document.querySelector('[data-section="rewards"]').click();
+            }
+            
+            showNotification(`Command recognized: "${transcript}"`);
+        };
+        
+        recognition.onerror = (event) => {
+            console.error('Speech recognition error:', event.error);
+            showNotification('Voice recognition error. Please try again.');
+        };
+        
+        recognition.onend = () => {
+            console.log('Voice recognition ended');
+        };
+    } else {
+        showNotification('Voice recognition not supported in this browser. Please use Chrome or Edge.');
+    }
+}
+
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function startDataSimulation() {
+    setInterval(() => {
+        if (Math.random() > 0.7) {
+            simulateNewAchievement();
+        }
+    }, 30000);
+}
+
+function simulateNewAchievement() {
+    const randomUser = leaderboardData[Math.floor(Math.random() * leaderboardData.length)];
+    const randomActivities = [
+        { type: 'recycling', description: 'Recycled waste', icon: '♻️', points: 100 },
+        { type: 'solar-panel', description: 'Installed solar panel', icon: '☀️', points: 200 },
+        { type: 'course-completion', description: 'Completed course', icon: '📚', points: 140 },
+        { type: 'teaching', description: 'Taught students', icon: '🎓', points: 120 }
+    ];
+    
+    const randomActivity = randomActivities[Math.floor(Math.random() * randomActivities.length)];
+    
+    const newAchievement = {
+        id: achievements.length + 1,
+        icon: randomActivity.icon,
+        title: `${randomUser.name} ${randomActivity.description.toLowerCase()}!`,
+        description: `Milestone achievement in ${randomActivity.type.replace('-', ' ')}`,
+        points: randomActivity.points,
+        date: "Just now"
+    };
+    
+    achievements.unshift(newAchievement);
+    
+    if (achievements.length > 10) {
+        achievements = achievements.slice(0, 10);
+    }
+    
+    saveData();
+    renderAchievements();
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+
+window.onclick = function(event) {
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+}
+</script>
+</body>
+</html>

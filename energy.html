@@ -1,0 +1,2872 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Renewable Energy Dashboard - Smart Village Ecosystem">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Energy Dashboard - Smart Village Ecosystem</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU21hcnQgVmlsbGFnZSBFbmVyZ3kiLCJzaG9ydF9uYW1lIjoiU1ZFbmVyZ3kiLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBmMTcyYSIsInRoZW1lX2NvbG9yIjoiIzRjYWY1MCIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQiLCJpY29ucyI6W3sic3JjIjoiaWNvbi5wbmciLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dfQ==">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --warning-color: #f39c12;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .lang-dropdown {
+            background: var(--card-bg);
+            color: var(--light-text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lang-dropdown:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .btn-icon {
+            background: var(--card-bg);
+            border: none;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-icon:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            transition: var(--transition);
+        }
+        
+        main {
+            margin-top: 80px;
+        }
+        
+        .page-banner {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+            border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        
+        .page-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-banner p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+        }
+        
+        .sub-nav {
+            position: sticky;
+            top: 80px;
+            background: var(--dark-bg);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 900;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sub-nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .sub-nav-links a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .sub-nav-links a:hover,
+        .sub-nav-links a.active {
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        
+        section {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .metric-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .metric-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--light-text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-trend {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .trend-up {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--primary-color);
+        }
+        
+        .trend-down {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .gauges-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gauge-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        
+        .gauge-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 2rem auto;
+        }
+        
+        .gauge-circle {
+            transform: rotate(-90deg);
+        }
+        
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 15;
+        }
+        
+        .gauge-progress {
+            fill: none;
+            stroke: var(--primary-color);
+            stroke-width: 15;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease;
+        }
+        
+        .gauge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .alerts-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        
+        .alert-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .alert-warning {
+            background: rgba(243, 156, 18, 0.2);
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .alert-info {
+            background: rgba(52, 152, 219, 0.2);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .alert-dismiss {
+            background: transparent;
+            border: none;
+            color: var(--light-text);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .chart-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .toggle-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .toggle-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .table-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .btn-export {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .weather-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .weather-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .weather-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .weather-date {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .weather-temp {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .solar-performance {
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .performance-excellent {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--primary-color);
+        }
+        
+        .performance-medium {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .performance-low {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tip-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tip-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .admin-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-btn {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            color: var(--light-text);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .admin-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+        
+        .admin-btn-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .offline-banner {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--warning-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .offline-banner.show {
+            display: block;
+        }
+        
+        footer {
+            background: var(--dark-bg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 5%;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--gray-text);
+        }
+        
+        .pwa-install-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+        
+        .pwa-install-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: var(--dark-bg);
+            margin: 10% auto;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            width: 80%;
+            max-width: 600px;
+            color: var(--light-text);
+        }
+        
+        .close-modal {
+            color: var(--gray-text);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: var(--light-text);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray-text);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--hover-shadow);
+            z-index: 10001;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .device-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .device-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .device-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .device-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .device-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .device-status.online {
+            background-color: var(--primary-color);
+        }
+        
+        .device-status.offline {
+            background-color: var(--accent-color);
+        }
+        
+        .device-info {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .device-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .device-btn {
+            flex: 1;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: var(--light-text);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .device-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .device-btn.active {
+            background: var(--primary-color);
+        }
+        
+        .cost-calculator {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calculator-result {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: var(--dark-bg);
+                width: 100%;
+                padding: 2rem;
+                transition: var(--transition);
+                gap: 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 1rem 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+            
+            .page-banner h1 {
+                font-size: 2rem;
+            }
+            
+            .sub-nav-links {
+                gap: 1rem;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>    
+    <div class="offline-banner" id="offline-banner">
+        📡 Offline Mode: Displaying last synced data.
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <header>
+        <nav aria-label="Main Navigation">
+            <div class="logo" data-translate="logo">Smart Village</div>
+            
+             <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active" data-translate="navHome">Home</a></li>
+                <li><a href="#about" data-translate="navAbout">About</a></li>
+                <li><a href="#modules" data-translate="navModules">Modules</a></li>
+                <li><a href="#dashboard" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="#news" data-translate="navNews">News</a></li>
+                <li><a href="#contact" data-translate="navContact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <select class="lang-dropdown" id="lang-toggle">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="btn-icon" id="voice-btn" title="Voice Assistant" aria-label="Voice Assistant">🎤</button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-banner">
+            <h1 data-translate="energyTitle">Renewable Energy Dashboard</h1>
+            <p data-translate="energySubtitle">Monitor, Optimize, and Predict Your Village Energy Usage</p>
+        </div>
+
+        <div class="sub-nav">
+            <div class="sub-nav-links">
+                <a href="#overview" class="active" data-translate="navOverview">Overview</a>
+                <a href="#charts" data-translate="navCharts">Charts</a>
+                <a href="#logs" data-translate="navLogs">Logs</a>
+                <a href="#weather" data-translate="navWeather">Weather</a>
+                <a href="#devices" data-translate="navDevices">Devices</a>
+                <a href="#calculator" data-translate="navCalculator">Cost Calculator</a>
+                <a href="#tips" data-translate="navTips">AI Tips</a>
+                <a href="#admin" data-translate="navAdmin">Admin Panel</a>
+            </div>
+        </div>
+
+        <section id="overview">
+            <h2 class="section-title" data-translate="overviewTitle">Key Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">🌞</div>
+                    <div class="metric-label" data-translate="solarGeneration">Current Solar Generation</div>
+                    <div class="metric-value" id="solar-gen">12.5 kWh</div>
+                    <span class="metric-trend trend-up" id="solar-trend">↑ 5% vs yesterday</span>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🔋</div>
+                    <div class="metric-label" data-translate="batteryLevel">Battery Storage Level</div>
+                    <div class="metric-value" id="battery-level">78%</div>
+                    <span class="metric-trend trend-up" id="battery-trend">↑ 3% charged</span>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-label" data-translate="todayConsumption">Today's Total Consumption</div>
+                    <div class="metric-value" id="consumption">45.2 kWh</div>
+                    <span class="metric-trend trend-down" id="consumption-trend">↓ 2% vs yesterday</span>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-label" data-translate="estimatedSavings">Estimated Savings</div>
+                    <div class="metric-value" id="savings">₹1,245</div>
+                    <span class="metric-trend trend-up" id="savings-trend">↑ ₹180 this month</span>
+                </div>
+            </div>
+
+            <div class="gauges-section">
+                <div class="gauge-card">
+                    <h3 data-translate="batteryHealth">Battery Health</h3>
+                    <div class="gauge-container">
+                        <svg class="gauge-circle" width="200" height="200">
+                            <circle class="gauge-bg" cx="100" cy="100" r="85"></circle>
+                            <circle class="gauge-progress" cx="100" cy="100" r="85" 
+                                    stroke-dasharray="534.07" 
+                                    stroke-dashoffset="133.52" 
+                                    id="battery-gauge"></circle>
+                        </svg>
+                        <div class="gauge-text" id="battery-health-text">75%</div>
+                    </div>
+                    <p style="text-align: center; color: var(--gray-text);" data-translate="batteryHealthStatus">Good Condition</p>
+                </div>
+
+                <div class="alerts-panel">
+                    <h3 data-translate="liveAlerts">Live Alerts</h3>
+                    <div id="alerts-container">
+                        <div class="alert-item alert-warning">
+                            <span data-translate="alert1">⚠️ Low battery warning - 20% remaining</span>
+                            <button class="alert-dismiss" onclick="dismissAlert(this)">×</button>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <span data-translate="alert2">🌤️ Cloudy weather — expect lower solar production</span>
+                            <button class="alert-dismiss" onclick="dismissAlert(this)">×</button>
+                        </div>
+                        <div class="alert-item alert-danger">
+                            <span data-translate="alert3">🔌 High usage detected at 7 PM - 8.5 kWh</span>
+                            <button class="alert-dismiss" onclick="dismissAlert(this)">×</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="charts">
+            <h2 class="section-title" data-translate="chartsTitle">Energy Charts & Analysis</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 data-translate="chartSolarVsConsumption">Solar Generation vs Consumption</h3>
+                        <div class="chart-toggle">
+                            <button class="toggle-btn active" data-period="today" data-chart="solar-consumption" data-translate="toggleToday">Today</button>
+                            <button class="toggle-btn" data-period="week" data-chart="solar-consumption" data-translate="toggleWeek">Week</button>
+                            <button class="toggle-btn" data-period="month" data-chart="solar-consumption" data-translate="toggleMonth">Month</button>
+                        </div>
+                    </div>
+                    <canvas id="chart-solar-consumption"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 data-translate="chartBatteryPattern">Battery Charge/Discharge</h3>
+                        <div class="chart-toggle">
+                            <button class="toggle-btn active" data-period="today" data-chart="battery" data-translate="toggleToday">Today</button>
+                            <button class="toggle-btn" data-period="week" data-chart="battery" data-translate="toggleWeek">Week</button>
+                            <button class="toggle-btn" data-period="month" data-chart="battery" data-translate="toggleMonth">Month</button>
+                        </div>
+                    </div>
+                    <canvas id="chart-battery"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 data-translate="chartPeakUsage">Peak Usage Hours</h3>
+                        <div class="chart-toggle">
+                            <button class="toggle-btn active" data-period="today" data-chart="peak-hours" data-translate="toggleToday">Today</button>
+                            <button class="toggle-btn" data-period="week" data-chart="peak-hours" data-translate="toggleWeek">Week</button>
+                        </div>
+                    </div>
+                    <canvas id="chart-peak-hours"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="logs">
+            <h2 class="section-title" data-translate="logsTitle">Energy Usage Logs</h2>
+            <div class="table-section">
+                <div class="table-controls">
+                    <input type="text" class="search-box" placeholder="Search logs..." data-translate-placeholder="searchLogs" id="search-logs">
+                    <select id="date-filter" class="search-box" style="max-width: 200px;">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                    <button class="btn-export" id="export-csv" data-translate="exportCSV">📥 Download CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="logs-table">
+                        <thead>
+                            <tr>
+                                <th data-translate="tableDate">Date</th>
+                                <th data-translate="tableSolarProduced">Solar Produced (kWh)</th>
+                                <th data-translate="tableConsumed">Consumed (kWh)</th>
+                                <th data-translate="tableBatteryUsed">Battery Used (%)</th>
+                                <th data-translate="tableNetSavings">Net Savings (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="weather">
+            <h2 class="section-title" data-translate="weatherTitle">Weather Forecast & Solar Prediction</h2>
+            <div class="weather-grid" id="weather-grid">
+            </div>
+        </section>
+
+        <section id="devices">
+            <h2 class="section-title" data-translate="devicesTitle">Connected Devices</h2>
+            <div class="device-grid" id="device-grid">
+            </div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn-primary" id="add-device-btn">+ Add New Device</button>
+            </div>
+        </section>
+
+        <section id="calculator">
+            <h2 class="section-title" data-translate="calculatorTitle">Energy Cost Calculator</h2>
+            <div class="cost-calculator">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="calc-appliance">Appliance Type</label>
+                        <select id="calc-appliance">
+                            <option value="light">LED Light (10W)</option>
+                            <option value="fan">Ceiling Fan (70W)</option>
+                            <option value="tv">Television (100W)</option>
+                            <option value="fridge">Refrigerator (150W)</option>
+                            <option value="ac">Air Conditioner (1500W)</option>
+                            <option value="pump">Water Pump (1000W)</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-power">Power (Watts)</label>
+                        <input type="number" id="calc-power" value="10" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-hours">Hours per Day</label>
+                        <input type="number" id="calc-hours" value="5" min="0.5" max="24" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-days">Days per Month</label>
+                        <input type="number" id="calc-days" value="30" min="1" max="31">
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-rate">Electricity Rate (₹/kWh)</label>
+                        <input type="number" id="calc-rate" value="6" min="0.1" step="0.1">
+                    </div>
+                </div>
+                <button class="btn-primary" id="calculate-btn">Calculate Cost</button>
+                <div class="calculator-result" id="calc-result" style="display: none;">
+                    <div class="result-value" id="monthly-cost">₹0</div>
+                    <div>Monthly Cost</div>
+                    <div style="margin-top: 0.5rem; color: var(--gray-text);">
+                        Daily: <span id="daily-cost">₹0</span> | 
+                        Yearly: <span id="yearly-cost">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips">
+            <h2 class="section-title" data-translate="tipsTitle">AI Recommendations & Energy Tips</h2>
+            <div class="tips-grid" id="tips-grid">
+            </div>
+        </section>
+
+        <section id="admin">
+            <h2 class="section-title" data-translate="adminTitle">Admin Quick Actions</h2>
+            <div class="admin-panel">
+                <button class="admin-btn" onclick="exportLogs()">
+                    <div class="admin-btn-icon">📊</div>
+                    <div data-translate="adminExport">Export Logs</div>
+                </button>
+                <button class="admin-btn" onclick="generateReport()">
+                    <div class="admin-btn-icon">📄</div>
+                    <div data-translate="adminReport">Generate Report</div>
+                </button>
+                <button class="admin-btn" onclick="showAddSensorModal()">
+                    <div class="admin-btn-icon">📡</div>
+                    <div data-translate="adminSensor">Add New Sensor</div>
+                </button>
+                <button class="admin-btn" onclick="syncData()">
+                    <div class="admin-btn-icon">🔄</div>
+                    <div data-translate="adminSync">Sync Data Now</div>
+                </button>
+                <button class="admin-btn" onclick="showSettingsModal()">
+                    <div class="admin-btn-icon">⚙️</div>
+                    <div data-translate="adminSettings">Settings</div>
+                </button>
+                <button class="admin-btn" onclick="showUserManagementModal()">
+                    <div class="admin-btn-icon">👥</div>
+                    <div data-translate="adminUsers">User Management</div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-translate="footerAbout">About Smart Village</h4>
+                <p data-translate="footerAboutText">
+                    Empowering rural communities through AI, IoT, and sustainable technology solutions. Building 
+                    self-sufficient villages for a better tomorrow.
+                </p>
+                <button class="pwa-install-btn" id="pwa-install" style="display:none;" data-translate="pwaBtnText">Install App</button>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footerQuickLinks">Quick Links</h4>
+                <a href="index.html" data-translate="footerHome">Home</a>
+                <a href="about.html" data-translate="footerAboutLink">About Us</a>
+                <a href="energy.html" data-translate="footerEnergy">Energy Dashboard</a>
+                <a href="#" data-translate="footerAgriculture">Smart Agriculture</a>
+                <a href="#" data-translate="footerEducation">E-Learning</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footerModulesSection">Our Modules</h4>
+                <a href="#" data-translate="footerMarketplace">Village Marketplace</a>
+                <a href="#" data-translate="footerWaste">Waste Management</a>
+                <a href="#" data-translate="footerJobs">Employment Hub</a>
+                <a href="#" data-translate="footerGovernance">E-Governance</a>
+                <a href="#" data-translate="footerLeaderboard">Leaderboard</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footerContact">Contact Us</h4>
+                <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+                <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+                <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-translate="footerCopyright">&copy; 2025 Smart Village Ecosystem. All rights reserved. | Empowering Rural India</p>
+        </div>
+    </footer>
+
+    <div id="add-device-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('add-device-modal')">&times;</span>
+            <h2>Add New Device</h2>
+            <form id="add-device-form">
+                <div class="form-group">
+                    <label for="device-name">Device Name</label>
+                    <input type="text" id="device-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="device-type">Device Type</label>
+                    <select id="device-type" required>
+                        <option value="light">Light</option>
+                        <option value="fan">Fan</option>
+                        <option value="appliance">Appliance</option>
+                        <option value="pump">Water Pump</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="device-power">Power Consumption (Watts)</label>
+                    <input type="number" id="device-power" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="device-location">Location</label>
+                    <input type="text" id="device-location" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Device</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-sensor-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('add-sensor-modal')">&times;</span>
+            <h2>Add New Sensor</h2>
+            <form id="add-sensor-form">
+                <div class="form-group">
+                    <label for="sensor-name">Sensor Name</label>
+                    <input type="text" id="sensor-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor-type">Sensor Type</label>
+                    <select id="sensor-type" required>
+                        <option value="energy">Energy Meter</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="humidity">Humidity</option>
+                        <option value="light">Light</option>
+                        <option value="motion">Motion</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sensor-location">Location</label>
+                    <input type="text" id="sensor-location" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor-id">Sensor ID</label>
+                    <input type="text" id="sensor-id" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Sensor</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('settings-modal')">&times;</span>
+            <h2>System Settings</h2>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label for="alert-threshold">Low Battery Alert Threshold (%)</label>
+                    <input type="number" id="alert-threshold" min="5" max="50" value="20">
+                </div>
+                <div class="form-group">
+                    <label for="peak-hours-start">Peak Hours Start</label>
+                    <input type="time" id="peak-hours-start" value="18:00">
+                </div>
+                <div class="form-group">
+                    <label for="peak-hours-end">Peak Hours End</label>
+                    <input type="time" id="peak-hours-end" value="22:00">
+                </div>
+                <div class="form-group">
+                    <label for="data-sync-interval">Data Sync Interval (minutes)</label>
+                    <input type="number" id="data-sync-interval" min="5" max="60" value="15">
+                </div>
+                <div class="form-group">
+                    <label for="email-notifications">
+                        <input type="checkbox" id="email-notifications" checked> Email Notifications
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Save Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="user-management-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('user-management-modal')">&times;</span>
+            <h2>User Management</h2>
+            <div style="margin-bottom: 1rem;">
+                <button class="btn-primary" id="add-user-btn">+ Add New User</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                logo: "Smart Village",
+                navHome: "Home",
+                navAbout: "About",
+                navModules: "Modules",
+                navDashboard: "Dashboard",
+                navNews: "News",
+                navContact: "Contact",
+                energyTitle: "Renewable Energy Dashboard",
+                energySubtitle: "Monitor, Optimize, and Predict Your Village Energy Usage",
+                navOverview: "Overview",
+                navCharts: "Charts",
+                navLogs: "Logs",
+                navWeather: "Weather",
+                navDevices: "Devices",
+                navCalculator: "Cost Calculator",
+                navTips: "AI Tips",
+                navAdmin: "Admin Panel",
+                overviewTitle: "Key Metrics",
+                solarGeneration: "Current Solar Generation",
+                batteryLevel: "Battery Storage Level",
+                todayConsumption: "Today's Total Consumption",
+                estimatedSavings: "Estimated Savings",
+                trendUp: "↑ 5% vs yesterday",
+                trendUp2: "↑ 3% charged",
+                trendDown: "↓ 2% vs yesterday",
+                trendUp3: "↑ ₹180 this month",
+                batteryHealth: "Battery Health",
+                batteryHealthStatus: "Good Condition",
+                liveAlerts: "Live Alerts",
+                alert1: "⚠️ Low battery warning - 20% remaining",
+                alert2: "🌤️ Cloudy weather — expect lower solar production",
+                alert3: "🔌 High usage detected at 7 PM - 8.5 kWh",
+                chartsTitle: "Energy Charts & Analysis",
+                chartSolarVsConsumption: "Solar Generation vs Consumption",
+                chartBatteryPattern: "Battery Charge/Discharge",
+                chartPeakUsage: "Peak Usage Hours",
+                toggleToday: "Today",
+                toggleWeek: "Week",
+                toggleMonth: "Month",
+                logsTitle: "Energy Usage Logs",
+                searchLogs: "Search logs...",
+                exportCSV: "📥 Download CSV",
+                tableDate: "Date",
+                tableSolarProduced: "Solar Produced (kWh)",
+                tableConsumed: "Consumed (kWh)",
+                tableBatteryUsed: "Battery Used (%)",
+                tableNetSavings: "Net Savings (₹)",
+                weatherTitle: "Weather Forecast & Solar Prediction",
+                weatherToday: "Today",
+                weatherTomorrow: "Tomorrow",
+                weatherDay3: "Day 3",
+                weatherDay4: "Day 4",
+                weatherDay5: "Day 5",
+                perfExcellent: "Excellent Solar",
+                perfMedium: "Medium Solar",
+                perfLow: "Low Solar",
+                devicesTitle: "Connected Devices",
+                calculatorTitle: "Energy Cost Calculator",
+                tipsTitle: "AI Recommendations & Energy Tips",
+                tip1Title: "Optimize Irrigation Timing",
+                tip1Text: "Shift irrigation to 2 PM to maximize solar usage. You can save ₹150/day by avoiding grid electricity.",
+                tip2Title: "Expand Solar Capacity",
+                tip2Text: "Install 5 kW more panels to reduce evening grid dependency. Expected ROI in 18 months.",
+                tip3Title: "Battery Maintenance",
+                tip3Text: "Schedule battery health check next week. Current health at 75% - maintenance can improve to 85%.",
+                tip4Title: "Night Usage Pattern",
+                tip4Text: "Your peak usage is 7-9 PM. Consider LED replacement to reduce consumption by 30%.",
+                adminTitle: "Admin Quick Actions",
+                adminExport: "Export Logs",
+                adminReport: "Generate Report",
+                adminSensor: "Add New Sensor",
+                adminSync: "Sync Data Now",
+                adminSettings: "Settings",
+                adminUsers: "User Management",
+                footerAbout: "About Smart Village",
+                footerAboutText: "Empowering rural communities through AI, IoT, and sustainable technology solutions. Building self-sufficient villages for a better tomorrow.",
+                pwaBtnText: "Install App",
+                footerQuickLinks: "Quick Links",
+                footerHome: "Home",
+                footerAboutLink: "About Us",
+                footerEnergy: "Energy Dashboard",
+                footerAgriculture: "Smart Agriculture",
+                footerEducation: "E-Learning",
+                footerModulesSection: "Our Modules",
+                footerMarketplace: "Village Marketplace",
+                footerWaste: "Waste Management",
+                footerJobs: "Employment Hub",
+                footerGovernance: "E-Governance",
+                footerLeaderboard: "Leaderboard",
+                footerContact: "Contact Us",
+                footerEmail: "Email: info@smartvillage.gov.in",
+                footerPhone: "Phone: +91 1800-XXX-XXXX",
+                footerAddress: "Address: Rural Development Center, New Delhi, India",
+                footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved. | Empowering Rural India"
+            },
+            te: {
+                logo: "స్మార్ట్ విలేజ్",
+                navHome: "హోమ్",
+                navAbout: "గురించి",
+                navModules: "మాడ్యూల్స్",
+                navDashboard: "డాష్‌బోర్డ్",
+                navNews: "వార్తలు",
+                navContact: "సంప్రదించండి",
+                energyTitle: "పునరుత్పాదక శక్తి డాష్‌బోర్డ్",
+                energySubtitle: "మీ గ్రామ శక్తి వినియోగాన్ని పర్యవేక్షించండి, ఆప్టిమైజ్ చేయండి మరియు అంచనా వేయండి",
+                navOverview: "అవలోకనం",
+                navCharts: "చార్ట్‌లు",
+                navLogs: "లాగ్‌లు",
+                navWeather: "వాతావరణం",
+                navDevices: "పరికరాలు",
+                navCalculator: "ఖరీదు కాలిక్యులేటర్",
+                navTips: "AI చిట్కాలు",
+                navAdmin: "నిర్వాహక ప్యానెల్",
+                overviewTitle: "ముఖ్య మెట్రిక్స్",
+                solarGeneration: "ప్రస్తుత సౌర ఉత్పత్తి",
+                batteryLevel: "బ్యాటరీ నిల్వ స్థాయి",
+                todayConsumption: "నేటి మొత్తం వినియోగం",
+                estimatedSavings: "అంచనా పొదుపులు",
+                trendUp: "↑ నిన్నటితో పోలిస్తే 5%",
+                trendUp2: "↑ 3% ఛార్జ్ చేయబడింది",
+                trendDown: "↓ నిన్నటితో పోలిస్తే 2%",
+                trendUp3: "↑ ఈ నెల ₹180",
+                batteryHealth: "బ్యాటరీ ఆరోగ్యం",
+                batteryHealthStatus: "మంచి స్థితి",
+                liveAlerts: "ప్రత్యక్ష హెచ్చరికలు",
+                alert1: "⚠️ తక్కువ బ్యాటరీ హెచ్చరిక - 20% మిగిలి ఉంది",
+                alert2: "🌤️ మేఘావృతమైన వాతావరణం — తక్కువ సౌర ఉత్పత్తిని ఆశించండి",
+                alert3: "🔌 సాయంత్రం 7 గంటలకు అధిక వినియోగం గుర్తించబడింది - 8.5 kWh",
+                chartsTitle: "శక్తి చార్ట్‌లు & విశ్లేషణ",
+                chartSolarVsConsumption: "సౌర ఉత్పత్తి vs వినియోగం",
+                chartBatteryPattern: "బ్యాటరీ ఛార్జ్/డిశ్చార్జ్",
+                chartPeakUsage: "పీక్ వినియోగ గంటలు",
+                toggleToday: "నేడు",
+                toggleWeek: "వారం",
+                toggleMonth: "నెల",
+                logsTitle: "శక్తి వినియోగ లాగ్‌లు",
+                searchLogs: "లాగ్‌లను శోధించండి...",
+                exportCSV: "📥 CSV డౌన్‌లోడ్ చేయండి",
+                tableDate: "తేదీ",
+                tableSolarProduced: "సౌర ఉత్పత్తి (kWh)",
+                tableConsumed: "వినియోగించబడింది (kWh)",
+                tableBatteryUsed: "బ్యాటరీ వినియోగం (%)",
+                tableNetSavings: "నికర పొదుపులు (₹)",
+                weatherTitle: "వాతావరణ సూచన & సౌర అంచనా",
+                weatherToday: "నేడు",
+                weatherTomorrow: "రేపు",
+                weatherDay3: "3వ రోజు",
+                weatherDay4: "4వ రోజు",
+                weatherDay5: "5వ రోజు",
+                perfExcellent: "అద్భుతమైన సౌర",
+                perfMedium: "మధ్యస్థ సౌర",
+                perfLow: "తక్కువ సౌర",
+                devicesTitle: "కనెక్టెడ్ పరికరాలు",
+                calculatorTitle: "శక్తి ఖరీదు కాలిక్యులేటర్",
+                tipsTitle: "AI సిఫార్సులు & శక్తి చిట్కాలు",
+                tip1Title: "నీటిపారుదల సమయాన్ని ఆప్టిమైజ్ చేయండి",
+                tip1Text: "సౌర వినియోగాన్ని పెంచడానికి నీటిపారుదలను మధ్యాహ్నం 2 గంటలకు మార్చండి. గ్రిడ్ విద్యుత్‌ను నివారించడం ద్వారా రోజుకు ₹150 ఆదా చేయవచ్చు.",
+                tip2Title: "సౌర సామర్థ్యాన్ని విస్తరించండి",
+                tip2Text: "సాయంత్రం గ్రిడ్ ఆధారపడటాన్ని తగ్గించడానికి మరో 5 kW ప్యానెల్‌లను ఇన్‌స్టాల్ చేయండి. 18 నెలల్లో ROI ఆశించవచ్చు.",
+                tip3Title: "బ్యాటరీ నిర్వహణ",
+                tip3Text: "వచ్చే వారం బ్యాటరీ ఆరోగ్య తనిఖీని షెడ్యూల్ చేయండి. ప్రస్తుత ఆరోగ్యం 75% - నిర్వహణ 85%కి మెరుగుపరచవచ్చు.",
+                tip4Title: "రాత్రి వినియోగ నమూనా",
+                tip4Text: "మీ పీక్ వినియోగం సాయంత్రం 7-9. LED భర్తీని పరిగణించండి, వినియోగాన్ని 30% తగ్గించవచ్చు.",
+                adminTitle: "నిర్వాహక త్వరిత చర్యలు",
+                adminExport: "లాగ్‌లను ఎగుమతి చేయండి",
+                adminReport: "నివేదిక రూపొందించండి",
+                adminSensor: "కొత్త సెన్సార్ జోడించండి",
+                adminSync: "ఇప్పుడు డేటా సింక్ చేయండి",
+                adminSettings: "సెట్టింగ్‌లు",
+                adminUsers: "వినియోగదారుల నిర్వహణ",
+                footerAbout: "స్మార్ట్ విలేజ్ గురించి",
+                footerAboutText: "AI, IoT, మరియు స్థిరమైన సాంకేతిక పరిష్కారాల ద్వారా గ్రామీణ సంఘాలను సాధించడం. మంచి భవిష్యత్తు కోసం స్వయంపర్యాప్త గ్రామాలను నిర్మించడం.",
+                pwaBtnText: "యాప్‌ని ఇన్‌స్టాల్ చేయండి",
+                footerQuickLinks: "త్వరిత లింక్‌లు",
+                footerHome: "హోమ్",
+                footerAboutLink: "మా గురించి",
+                footerEnergy: "శక్తి డాష్‌బోర్డ్",
+                footerAgriculture: "స్మార్ట్ వ్యవసాయం",
+                footerEducation: "ఇ-లెర్నింగ్",
+                footerModulesSection: "మా మాడ్యూల్స్",
+                footerMarketplace: "గ్రామ మార్కెట్‌ప్లేస్",
+                footerWaste: "వ్యర్థ నిర్వహణ",
+                footerJobs: "ఉపాధి కేంద్రం",
+                footerGovernance: "ఇ-గవర్నెన్స్",
+                footerLeaderboard: "లీడర్‌బోర్డ్",
+                footerContact: "మమ్మల్ని సంప్రదించండి",
+                footerEmail: "ఇమెయిల్: info@smartvillage.gov.in",
+                footerPhone: "ఫోన్: +91 1800-XXX-XXXX",
+                footerAddress: "చిరునామా: రూరల్ డెవలప్‌మెంట్ సెంటర్, న్యూఢిల్లీ, భారతదేశం",
+                footerCopyright: "© 2025 స్మార్ట్ విలేజ్ ఎకోసిస్టమ్. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి. | గ్రామీణ భారతాన్ని సాధించడం"
+            },
+            ta: {
+                logo: "ஸ்மார்ட் வில்லேஜ்",
+                navHome: "முகப்பு",
+                navAbout: "பற்றி",
+                navModules: "தொகுதிகள்",
+                navDashboard: "டாஷ்போர்டு",
+                navNews: "செய்திகள்",
+                navContact: "தொடர்பு",
+                energyTitle: "புதுப்பிக்கத்தக்க ஆற்றல் டாஷ்போர்டு",
+                energySubtitle: "உங்கள் கிராம ஆற்றல் பயன்பாட்டை கண்காணிக்கவும், மேம்படுத்தவும், கணிக்கவும்",
+                navOverview: "கண்ணோட்டம்",
+                navCharts: "விளக்கப்படங்கள்",
+                navLogs: "பதிவுகள்",
+                navWeather: "வானிலை",
+                navDevices: "சாதனங்கள்",
+                navCalculator: "செலவு கால்குலேட்டர்",
+                navTips: "AI குறிப்புகள்",
+                navAdmin: "நிர்வாக பலகம்",
+                overviewTitle: "முக்கிய அளவீடுகள்",
+                solarGeneration: "தற்போதைய சூரிய உற்பத்தி",
+                batteryLevel: "பேட்டரி சேமிப்பு நிலை",
+                todayConsumption: "இன்றைய மொத்த நுகர்வு",
+                estimatedSavings: "மதிப்பிடப்பட்ட சேமிப்பு",
+                trendUp: "↑ நேற்றுடன் ஒப்பிடுகையில் 5%",
+                trendUp2: "↑ 3% சார்ஜ் செய்யப்பட்டது",
+                trendDown: "↓ நேற்றுடன் ஒப்பிடுகையில் 2%",
+                trendUp3: "↑ இந்த மாதம் ₹180",
+                batteryHealth: "பேட்டரி ஆரோக்கியம்",
+                batteryHealthStatus: "நல்ல நிலை",
+                liveAlerts: "நேரடி எச்சரிக்கைகள்",
+                alert1: "⚠️ குறைந்த பேட்டரி எச்சரிக்கை - 20% மீதமுள்ளது",
+                alert2: "🌤️ மேகமூட்டமான வானிலை — குறைந்த சூரிய உற்பத்தியை எதிர்பார்க்கவும்",
+                alert3: "🔌 மாலை 7 மணிக்கு அதிக பயன்பாடு கண்டறியப்பட்டது - 8.5 kWh",
+                chartsTitle: "ஆற்றல் விளக்கப்படங்கள் & பகுப்பாய்வு",
+                chartSolarVsConsumption: "சூரிய உற்பத்தி vs நுகர்வு",
+                chartBatteryPattern: "பேட்டரி சார்ஜ்/டிஸ்சார்ஜ்",
+                chartPeakUsage: "உச்ச பயன்பாட்டு நேரங்கள்",
+                toggleToday: "இன்று",
+                toggleWeek: "வாரம்",
+                toggleMonth: "மாதம்",
+                logsTitle: "ஆற்றல் பயன்பாட்டு பதிவுகள்",
+                searchLogs: "பதிவுகளை தேடவும்...",
+                exportCSV: "📥 CSV பதிவிறக்கவும்",
+                tableDate: "தேதி",
+                tableSolarProduced: "சூரிய உற்பத்தி (kWh)",
+                tableConsumed: "நுகரப்பட்டது (kWh)",
+                tableBatteryUsed: "பேட்டரி பயன்படுத்தப்பட்டது (%)",
+                tableNetSavings: "நிகர சேமிப்பு (₹)",
+                weatherTitle: "வானிலை முன்னறிவிப்பு & சூரிய கணிப்பு",
+                weatherToday: "இன்று",
+                weatherTomorrow: "நாளை",
+                weatherDay3: "3வது நாள்",
+                weatherDay4: "4வது நாள்",
+                weatherDay5: "5வது நாள்",
+                perfExcellent: "சிறந்த சூரிய",
+                perfMedium: "நடுத்தர சூரிய",
+                perfLow: "குறைந்த சூரிய",
+                devicesTitle: "இணைக்கப்பட்ட சாதனங்கள்",
+                calculatorTitle: "ஆற்றல் செலவு கால்குலேட்டர்",
+                tipsTitle: "AI பரிந்துரைகள் & ஆற்றல் குறிப்புகள்",
+                tip1Title: "நீர்ப்பாசன நேரத்தை மேம்படுத்தவும்",
+                tip1Text: "சூரிய பயன்பாட்டை அதிகரிக்க நீர்ப்பாசனத்தை மதியம் 2 மணிக்கு மாற்றவும். மின்கட்டத்தை தவிர்ப்பதன் மூலம் நாளொன்றுக்கு ₹150 சேமிக்கலாம்.",
+                tip2Title: "சூரிய திறனை விரிவுபடுத்தவும்",
+                tip2Text: "மாலை மின்கட்ட சார்பை குறைக்க மேலும் 5 kW பேனல்களை நிறுவவும். 18 மாதங்களில் ROI எதிர்பார்க்கலாம்.",
+                tip3Title: "பேட்டரி பராமரிப்பு",
+                tip3Text: "அடுத்த வாரம் பேட்டரி ஆரோக்கிய சோதனையை திட்டமிடவும். தற்போதைய ஆரோக்கியம் 75% - பராமரிப்பு 85% ஆக மேம்படுத்தலாம்.",
+                tip4Title: "இரவு பயன்பாட்டு முறை",
+                tip4Text: "உங்கள் உச்ச பயன்பாடு மாலை 7-9. LED மாற்றத்தை பரிசீலிக்கவும், நுகர்வு 30% குறையும்.",
+                adminTitle: "நிர்வாக விரைவு நடவடிக்கைகள்",
+                adminExport: "பதிவுகளை ஏற்றுமதி செய்யவும்",
+                adminReport: "அறிக்கையை உருவாக்கவும்",
+                adminSensor: "புதிய சென்சார் சேர்க்கவும்",
+                adminSync: "இப்போது டேட்டாவை ஒத்திசைக்கவும்",
+                adminSettings: "அமைப்புகள்",
+                adminUsers: "பயனர் மேலாண்மை",
+                footerAbout: "ஸ்மார்ட் வில்லேஜ் பற்றி",
+                footerAboutText: "AI, IoT, மற்றும் நிலையான தொழில்நுட்ப தீர்வுகள் மூலம் கிராமப்புற சமூகங்களை ஊக்குவித்தல். சிறந்த எதிர்காலத்திற்கான சுயாதீன கிராமங்களை உருவாக்குதல்.",
+                pwaBtnText: "பயன்பாட்டை நிறுவவும்",
+                footerQuickLinks: "விரைவு இணைப்புகள்",
+                footerHome: "முகப்பு",
+                footerAboutLink: "எங்களை பற்றி",
+                footerEnergy: "ஆற்றல் டாஷ்போர்டு",
+                footerAgriculture: "ஸ்மார்ட் வேளாண்மை",
+                footerEducation: "இ-கல்வி",
+                footerModulesSection: "எங்கள் தொகுதிகள்",
+                footerMarketplace: "கிராம சந்தை",
+                footerWaste: "கழிவு மேலாண்மை",
+                footerJobs: "வேலைவாய்ப்பு மையம்",
+                footerGovernance: "இ-ஆட்சி",
+                footerLeaderboard: "தலைவர் பலகை",
+                footerContact: "எங்களை தொடர்பு கொள்ளவும்",
+                footerEmail: "மின்னஞ்சல்: info@smartvillage.gov.in",
+                footerPhone: "தொலைபேசி: +91 1800-XXX-XXXX",
+                footerAddress: "முகவரி: கிராமப்புற மேம்பாட்டு மையம், புது தில்லி, இந்தியா",
+                footerCopyright: "© 2025 ஸ்மார்ட் வில்லேஜ் சுற்றுச்சூழல். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. | கிராமப்புற இந்தியாவை ஊக்குவித்தல்"
+            },
+            hi: {
+                logo: "स्मार्ट विलेज",
+                navHome: "होम",
+                navAbout: "के बारे में",
+                navModules: "मॉड्यूल",
+                navDashboard: "डैशबोर्ड",
+                navNews: "समाचार",
+                navContact: "संपर्क",
+                energyTitle: "नवीकरणीय ऊर्जा डैशबोर्ड",
+                energySubtitle: "अपने गांव की ऊर्जा खपत की निगरानी, अनुकूलन और पूर्वानुमान करें",
+                navOverview: "अवलोकन",
+                navCharts: "चार्ट",
+                navLogs: "लॉग्स",
+                navWeather: "मौसम",
+                navDevices: "उपकरण",
+                navCalculator: "लागत कैलकुलेटर",
+                navTips: "AI सुझाव",
+                navAdmin: "व्यवस्थापक पैनल",
+                overviewTitle: "प्रमुख मेट्रिक्स",
+                solarGeneration: "वर्तमान सौर उत्पादन",
+                batteryLevel: "बैटरी भंडारण स्तर",
+                todayConsumption: "आज की कुल खपत",
+                estimatedSavings: "अनुमानित बचत",
+                trendUp: "↑ कल की तुलना में 5%",
+                trendUp2: "↑ 3% चार्ज",
+                trendDown: "↓ कल की तुलना में 2%",
+                trendUp3: "↑ इस महीने ₹180",
+                batteryHealth: "बैटरी स्वास्थ्य",
+                batteryHealthStatus: "अच्छी स्थिति",
+                liveAlerts: "लाइव अलर्ट",
+                alert1: "⚠️ कम बैटरी चेतावनी - 20% शेष",
+                alert2: "🌤️ बादल छाए हुए मौसम — कम सौर उत्पादन की उम्मीद",
+                alert3: "🔌 शाम 7 बजे उच्च उपयोग का पता चला - 8.5 kWh",
+                chartsTitle: "ऊर्जा चार्ट & विश्लेषण",
+                chartSolarVsConsumption: "सौर उत्पादन vs खपत",
+                chartBatteryPattern: "बैटरी चार्ज/डिस्चार्ज",
+                chartPeakUsage: "चरम उपयोग घंटे",
+                toggleToday: "आज",
+                toggleWeek: "सप्ताह",
+                toggleMonth: "महीना",
+                logsTitle: "ऊर्जा उपयोग लॉग",
+                searchLogs: "लॉग खोजें...",
+                exportCSV: "📥 CSV डाउनलोड करें",
+                tableDate: "तारीख",
+                tableSolarProduced: "सौर उत्पादन (kWh)",
+                tableConsumed: "खपत (kWh)",
+                tableBatteryUsed: "बैटरी उपयोग (%)",
+                tableNetSavings: "शुद्ध बचत (₹)",
+                weatherTitle: "मौसम पूर्वानुमान & सौर भविष्यवाणी",
+                weatherToday: "आज",
+                weatherTomorrow: "कल",
+                weatherDay3: "दिन 3",
+                weatherDay4: "दिन 4",
+                weatherDay5: "दिन 5",
+                perfExcellent: "उत्कृष्ट सौर",
+                perfMedium: "मध्यम सौर",
+                perfLow: "कम सौर",
+                devicesTitle: "कनेक्टेड उपकरण",
+                calculatorTitle: "ऊर्जा लागत कैलकुलेटर",
+                tipsTitle: "AI सिफारिशें & ऊर्जा सुझाव",
+                tip1Title: "सिंचाई समय का अनुकूलन करें",
+                tip1Text: "सौर उपयोग को अधिकतम करने के लिए सिंचाई को दोपहर 2 बजे करें। ग्रिड बिजली से बचकर प्रतिदिन ₹150 बचा सकते हैं।",
+                tip2Title: "सौर क्षमता बढ़ाएं",
+                tip2Text: "शाम की ग्रिड निर्भरता को कम करने के लिए 5 kW और पैनल स्थापित करें। 18 महीने में ROI की उम्मीद।",
+                tip3Title: "बैटरी रखरखाव",
+                tip3Text: "अगले सप्ताह बैटरी स्वास्थ्य जांच निर्धारित करें। वर्तमान स्वास्थ्य 75% - रखरखाव से 85% तक सुधार हो सकता है।",
+                tip4Title: "रात का उपयोग पैटर्न",
+                tip4Text: "आपकी चरम खपत शाम 7-9 बजे है। LED प्रतिस्थापन पर विचार करें, खपत 30% कम होगी।",
+                adminTitle: "व्यवस्थापक त्वरित कार्रवाई",
+                adminExport: "लॉग निर्यात करें",
+                adminReport: "रिपोर्ट जेनरेट करें",
+                adminSensor: "नया सेंसर जोड़ें",
+                adminSync: "अभी डेटा सिंक करें",
+                adminSettings: "सेटिंग्स",
+                adminUsers: "उपयोगकर्ता प्रबंधन",
+                footerAbout: "स्मार्ट विलेज के बारे में",
+                footerAboutText: "AI, IoT, और टिकाऊ तकनीकी समाधानों के माध्यम से ग्रामीण समुदायों को सशक्त बनाना। बेहतर कल के लिए आत्मनिर्भर गांव बनाना।",
+                pwaBtnText: "ऐप इंस्टॉल करें",
+                footerQuickLinks: "त्वरित लिंक",
+                footerHome: "होम",
+                footerAboutLink: "हमारे बारे में",
+                footerEnergy: "ऊर्जा डैशबोर्ड",
+                footerAgriculture: "स्मार्ट कृषि",
+                footerEducation: "ई-लर्निंग",
+                footerModulesSection: "हमारे मॉड्यूल",
+                footerMarketplace: "गांव बाज़ार",
+                footerWaste: "अपशिष्ट प्रबंधन",
+                footerJobs: "रोजगार केंद्र",
+                footerGovernance: "ई-गवर्नेंस",
+                footerLeaderboard: "लीडरबोर्ड",
+                footerContact: "हमसे संपर्क करें",
+                footerEmail: "ईमेल: info@smartvillage.gov.in",
+                footerPhone: "फोन: +91 1800-XXX-XXXX",
+                footerAddress: "पता: ग्रामीण विकास केंद्र, नई दिल्ली, भारत",
+                footerCopyright: "© 2025 स्मार्ट विलेज इकोसिस्टम। सभी अधिकार सुरक्षित। | ग्रामीण भारत को सशक्त बनाना"
+            }
+        };
+
+        let currentLang = 'en';
+        let energyData = {
+            solar: [],
+            consumption: [],
+            battery: [],
+            logs: [],
+            devices: [],
+            weather: [],
+            tips: []
+        };
+        let charts = {};
+        let dataUpdateInterval;
+        let weatherUpdateInterval;
+        let isOnline = navigator.onLine;
+
+        function initApp() {
+            loadStoredData();
+            setupEventListeners();
+            updateMetrics();
+            initCharts();
+            loadWeatherData();
+            loadDeviceData();
+            loadTipsData();
+            startDataSimulation();
+            checkOnlineStatus();
+            setupPWA();
+        }
+
+        function loadStoredData() {
+            const storedData = localStorage.getItem('energyData');
+            if (storedData) {
+                energyData = JSON.parse(storedData);
+            } else {
+                generateInitialData();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('energyData', JSON.stringify(energyData));
+        }
+
+        function generateInitialData() {
+            const now = new Date();
+            
+            for (let i = 30; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                
+                const solar = Math.random() * 30 + 20;
+                const consumption = Math.random() * 20 + 30;
+                const battery = Math.random() * 30 + 50;
+                const savings = Math.floor((solar - consumption) * 6);
+                
+                energyData.logs.push({
+                    date: date.toISOString().split('T')[0],
+                    solar: solar.toFixed(1),
+                    consumption: consumption.toFixed(1),
+                    battery: battery.toFixed(0),
+                    savings: savings > 0 ? `₹${savings}` : `-₹${Math.abs(savings)}`
+                });
+            }
+            
+            for (let i = 0; i < 24; i++) {
+                energyData.solar.push({
+                    hour: i,
+                    value: Math.max(0, Math.sin((i - 6) * Math.PI / 12) * 20 + Math.random() * 5)
+                });
+                
+                energyData.consumption.push({
+                    hour: i,
+                    value: Math.random() * 10 + 5
+                });
+                
+                energyData.battery.push({
+                    hour: i,
+                    value: Math.random() * 30 + 50
+                });
+            }
+            
+            saveData();
+        }
+
+        function setupEventListeners() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.setAttribute('aria-expanded', !expanded);
+            });
+            
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+            
+            const langToggle = document.getElementById('lang-toggle');
+            langToggle.addEventListener('change', (e) => {
+                translatePage(e.target.value);
+            });
+            
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang && translations[savedLang]) {
+                langToggle.value = savedLang;
+                translatePage(savedLang);
+            }
+            
+            const subNavLinks = document.querySelectorAll('.sub-nav-links a');
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '-100px 0px -66% 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        subNavLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('section[id]').forEach(section => {
+                observer.observe(section);
+            });
+            
+            document.getElementById('voice-btn').addEventListener('click', startVoiceRecognition);
+            document.getElementById('export-csv').addEventListener('click', exportToCSV);
+            document.getElementById('search-logs').addEventListener('input', filterLogs);
+            document.getElementById('date-filter').addEventListener('change', filterLogs);
+            document.getElementById('add-device-btn').addEventListener('click', () => showModal('add-device-modal'));
+            document.getElementById('add-device-form').addEventListener('submit', addDevice);
+            document.getElementById('add-sensor-form').addEventListener('submit', addSensor);
+            document.getElementById('settings-form').addEventListener('submit', saveSettings);
+            document.getElementById('calculate-btn').addEventListener('click', calculateEnergyCost);
+            document.getElementById('calc-appliance').addEventListener('change', updateCalculatorForm);
+            
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const parent = btn.parentElement;
+                    parent.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const chartName = btn.getAttribute('data-chart');
+                    const period = btn.getAttribute('data-period');
+                    updateChart(chartName, period);
+                });
+            });
+            
+            window.addEventListener('online', () => {
+                isOnline = true;
+                document.getElementById('offline-banner').classList.remove('show');
+                syncData();
+            });
+            
+            window.addEventListener('offline', () => {
+                isOnline = false;
+                document.getElementById('offline-banner').classList.add('show');
+            });
+        }
+
+        function translatePage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            const placeholders = document.querySelectorAll('[data-translate-placeholder]');
+            placeholders.forEach(el => {
+                const key = el.getAttribute('data-translate-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        function updateMetrics() {
+            const solarGen = (Math.random() * 5 + 10).toFixed(1);
+            const batteryLevel = Math.floor(Math.random() * 20 + 70);
+            const consumption = (Math.random() * 10 + 40).toFixed(1);
+            const savings = Math.floor(Math.random() * 500 + 1000);
+            
+            document.getElementById('solar-gen').textContent = `${solarGen} kWh`;
+            document.getElementById('battery-level').textContent = `${batteryLevel}%`;
+            document.getElementById('consumption').textContent = `${consumption} kWh`;
+            document.getElementById('savings').textContent = `₹${savings}`;
+            
+            const solarTrend = Math.random() > 0.5 ? '↑' : '↓';
+            const solarTrendValue = Math.floor(Math.random() * 10 + 1);
+            document.getElementById('solar-trend').textContent = `${solarTrend} ${solarTrendValue}% vs yesterday`;
+            document.getElementById('solar-trend').className = `metric-trend ${solarTrend === '↑' ? 'trend-up' : 'trend-down'}`;
+            
+            const batteryTrend = Math.random() > 0.5 ? '↑' : '↓';
+            const batteryTrendValue = Math.floor(Math.random() * 5 + 1);
+            document.getElementById('battery-trend').textContent = `${batteryTrend} ${batteryTrendValue}% charged`;
+            document.getElementById('battery-trend').className = `metric-trend ${batteryTrend === '↑' ? 'trend-up' : 'trend-down'}`;
+            
+            const consumptionTrend = Math.random() > 0.5 ? '↑' : '↓';
+            const consumptionTrendValue = Math.floor(Math.random() * 5 + 1);
+            document.getElementById('consumption-trend').textContent = `${consumptionTrend} ${consumptionTrendValue}% vs yesterday`;
+            document.getElementById('consumption-trend').className = `metric-trend ${consumptionTrend === '↑' ? 'trend-up' : 'trend-down'}`;
+            
+            const savingsTrend = Math.random() > 0.5 ? '↑' : '↓';
+            const savingsTrendValue = Math.floor(Math.random() * 200 + 50);
+            document.getElementById('savings-trend').textContent = `${savingsTrend} ₹${savingsTrendValue} this month`;
+            document.getElementById('savings-trend').className = `metric-trend ${savingsTrend === '↑' ? 'trend-up' : 'trend-down'}`;
+            
+            updateBatteryGauge(batteryLevel);
+            generateAlerts();
+        }
+
+        function updateBatteryGauge(percentage) {
+            const gauge = document.getElementById('battery-gauge');
+            const gaugeText = document.getElementById('battery-health-text');
+            
+            const circumference = 2 * Math.PI * 85;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            gauge.style.strokeDashoffset = offset;
+            gaugeText.textContent = `${percentage}%`;
+            
+            if (percentage > 70) {
+                gauge.style.stroke = '#2ecc71';
+            } else if (percentage > 40) {
+                gauge.style.stroke = '#f39c12';
+            } else {
+                gauge.style.stroke = '#e74c3c';
+            }
+        }
+
+        function generateAlerts() {
+            const alertsContainer = document.getElementById('alerts-container');
+            const alerts = [];
+            
+            const batteryLevel = parseInt(document.getElementById('battery-level').textContent);
+            if (batteryLevel < 30) {
+                alerts.push({
+                    type: 'alert-danger',
+                    text: `⚠️ Low battery warning - ${batteryLevel}% remaining`
+                });
+            }
+            
+            const consumption = parseFloat(document.getElementById('consumption').textContent);
+            if (consumption > 50) {
+                alerts.push({
+                    type: 'alert-warning',
+                    text: `🔌 High usage detected - ${consumption} kWh today`
+                });
+            }
+            
+            if (Math.random() > 0.7) {
+                alerts.push({
+                    type: 'alert-info',
+                    text: '🌤️ Weather update: Cloudy conditions expected tomorrow'
+                });
+            }
+            
+            if (Math.random() > 0.8) {
+                alerts.push({
+                    type: 'alert-info',
+                    text: '📊 Weekly report is ready for download'
+                });
+            }
+            
+            alertsContainer.innerHTML = '';
+            alerts.forEach(alert => {
+                const alertElement = document.createElement('div');
+                alertElement.className = `alert-item ${alert.type}`;
+                alertElement.innerHTML = `
+                    <span>${alert.text}</span>
+                    <button class="alert-dismiss" onclick="dismissAlert(this)">×</button>
+                `;
+                alertsContainer.appendChild(alertElement);
+            });
+        }
+
+        function dismissAlert(button) {
+            button.parentElement.remove();
+        }
+
+        function initCharts() {
+            const solarCtx = document.getElementById('chart-solar-consumption').getContext('2d');
+            charts.solarConsumption = new Chart(solarCtx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 24}, (_, i) => `${i}:00`),
+                    datasets: [{
+                        label: 'Solar Generation',
+                        data: energyData.solar.map(d => d.value),
+                        borderColor: '#2ecc71',
+                        backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Consumption',
+                        data: energyData.consumption.map(d => d.value),
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        y: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        }
+                    }
+                }
+            });
+            
+            const batteryCtx = document.getElementById('chart-battery').getContext('2d');
+            charts.battery = new Chart(batteryCtx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 24}, (_, i) => `${i}:00`),
+                    datasets: [{
+                        label: 'Battery Level %',
+                        data: energyData.battery.map(d => d.value),
+                        borderColor: '#f39c12',
+                        backgroundColor: 'rgba(243, 156, 18, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        y: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        }
+                    }
+                }
+            });
+            
+            const peakCtx = document.getElementById('chart-peak-hours').getContext('2d');
+            charts.peakHours = new Chart(peakCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['6-9 AM', '9-12 PM', '12-3 PM', '3-6 PM', '6-9 PM', '9-12 AM'],
+                    datasets: [{
+                        label: 'Usage (kWh)',
+                        data: [5, 8, 10, 12, 15, 8],
+                        backgroundColor: ['#2ecc71', '#2ecc71', '#3498db', '#3498db', '#e74c3c', '#3498db']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        y: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart(chartName, period) {
+            let labels, data1, data2;
+            
+            if (period === 'today') {
+                labels = Array.from({length: 24}, (_, i) => `${i}:00`);
+                data1 = energyData.solar.map(d => d.value);
+                data2 = energyData.consumption.map(d => d.value);
+            } else if (period === 'week') {
+                labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                data1 = Array.from({length: 7}, () => Math.random() * 100 + 50);
+                data2 = Array.from({length: 7}, () => Math.random() * 80 + 40);
+            } else if (period === 'month') {
+                labels = Array.from({length: 30}, (_, i) => `Day ${i+1}`);
+                data1 = Array.from({length: 30}, () => Math.random() * 100 + 50);
+                data2 = Array.from({length: 30}, () => Math.random() * 80 + 40);
+            }
+            
+            if (chartName === 'solar-consumption') {
+                charts.solarConsumption.data.labels = labels;
+                charts.solarConsumption.data.datasets[0].data = data1;
+                charts.solarConsumption.data.datasets[1].data = data2;
+                charts.solarConsumption.update();
+            } else if (chartName === 'battery') {
+                charts.battery.data.labels = labels;
+                charts.battery.data.datasets[0].data = data2;
+                charts.battery.update();
+            } else if (chartName === 'peak-hours') {
+                charts.peakHours.data.labels = labels.slice(0, 6);
+                charts.peakHours.data.datasets[0].data = data2.slice(0, 6);
+                charts.peakHours.update();
+            }
+        }
+
+        function loadWeatherData() {
+            const weatherIcons = ['☀️', '⛅', '🌤️', '🌧️', '⛈️'];
+            const weatherConditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Rainy', 'Stormy'];
+            const performanceLevels = ['performance-excellent', 'performance-medium', 'performance-low'];
+            const performanceTexts = ['Excellent Solar', 'Medium Solar', 'Low Solar'];
+            
+            const weatherGrid = document.getElementById('weather-grid');
+            weatherGrid.innerHTML = '';
+            
+            const today = new Date();
+            for (let i = 0; i < 5; i++) {
+                const date = new Date(today);
+                date.setDate(date.getDate() + i);
+                
+                const temp = Math.floor(Math.random() * 10 + 25);
+                const conditionIndex = Math.floor(Math.random() * weatherIcons.length);
+                const performanceIndex = conditionIndex < 2 ? 0 : conditionIndex < 4 ? 1 : 2;
+                
+                const weatherCard = document.createElement('div');
+                weatherCard.className = 'weather-card';
+                weatherCard.innerHTML = `
+                    <div class="weather-icon">${weatherIcons[conditionIndex]}</div>
+                    <div class="weather-date">${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : `Day ${i+1}`}</div>
+                    <div class="weather-temp">${temp}°C</div>
+                    <div class="solar-performance ${performanceLevels[performanceIndex]}">${performanceTexts[performanceIndex]}</div>
+                `;
+                weatherGrid.appendChild(weatherCard);
+            }
+        }
+
+        function loadDeviceData() {
+            const deviceTypes = [
+                { type: 'light', name: 'LED Light', power: 10, icon: '💡' },
+                { type: 'fan', name: 'Ceiling Fan', power: 70, icon: '🌀' },
+                { type: 'tv', name: 'Television', power: 100, icon: '📺' },
+                { type: 'fridge', name: 'Refrigerator', power: 150, icon: '❄️' },
+                { type: 'ac', name: 'Air Conditioner', power: 1500, icon: '❄️' },
+                { type: 'pump', name: 'Water Pump', power: 1000, icon: '💧' }
+            ];
+            
+            const locations = ['Living Room', 'Bedroom', 'Kitchen', 'Garden', 'Roof', 'Store Room'];
+            
+            const deviceGrid = document.getElementById('device-grid');
+            deviceGrid.innerHTML = '';
+            
+            if (energyData.devices.length === 0) {
+                for (let i = 0; i < 6; i++) {
+                    const deviceType = deviceTypes[Math.floor(Math.random() * deviceTypes.length)];
+                    const location = locations[Math.floor(Math.random() * locations.length)];
+                    const isOnline = Math.random() > 0.2;
+                    
+                    energyData.devices.push({
+                        id: `device-${i}`,
+                        name: `${deviceType.name} ${i+1}`,
+                        type: deviceType.type,
+                        power: deviceType.power,
+                        location: location,
+                        isOnline: isOnline,
+                        isOn: isOnline && Math.random() > 0.5,
+                        icon: deviceType.icon
+                    });
+                }
+                saveData();
+            }
+            
+            energyData.devices.forEach(device => {
+                const deviceCard = document.createElement('div');
+                deviceCard.className = 'device-card';
+                deviceCard.innerHTML = `
+                    <div class="device-header">
+                        <div class="device-name">${device.icon} ${device.name}</div>
+                        <div class="device-status ${device.isOnline ? 'online' : 'offline'}"></div>
+                    </div>
+                    <div class="device-info">Type: ${device.type}</div>
+                    <div class="device-info">Power: ${device.power}W</div>
+                    <div class="device-info">Location: ${device.location}</div>
+                    <div class="device-controls">
+                        <button class="device-btn ${device.isOn ? 'active' : ''}" onclick="toggleDevice('${device.id}')">
+                            ${device.isOn ? 'ON' : 'OFF'}
+                        </button>
+                        <button class="device-btn" onclick="editDevice('${device.id}')">Edit</button>
+                    </div>
+                `;
+                deviceGrid.appendChild(deviceCard);
+            });
+        }
+
+        function toggleDevice(deviceId) {
+            const device = energyData.devices.find(d => d.id === deviceId);
+            if (device && device.isOnline) {
+                device.isOn = !device.isOn;
+                saveData();
+                loadDeviceData();
+                showNotification(`${device.name} turned ${device.isOn ? 'on' : 'off'}`);
+            }
+        }
+
+        function editDevice(deviceId) {
+            const device = energyData.devices.find(d => d.id === deviceId);
+            if (device) {
+                document.getElementById('device-name').value = device.name;
+                document.getElementById('device-type').value = device.type;
+                document.getElementById('device-power').value = device.power;
+                document.getElementById('device-location').value = device.location;
+                
+                showModal('add-device-modal');
+                
+                const form = document.getElementById('add-device-form');
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    device.name = document.getElementById('device-name').value;
+                    device.type = document.getElementById('device-type').value;
+                    device.power = parseInt(document.getElementById('device-power').value);
+                    device.location = document.getElementById('device-location').value;
+                    
+                    saveData();
+                    loadDeviceData();
+                    closeModal('add-device-modal');
+                    showNotification('Device updated successfully');
+                    
+                    form.onsubmit = addDevice;
+                };
+            }
+        }
+
+        function addDevice(e) {
+            e.preventDefault();
+            
+            const deviceTypes = {
+                'light': { icon: '💡' },
+                'fan': { icon: '🌀' },
+                'appliance': { icon: '🔌' },
+                'pump': { icon: '💧' },
+                'other': { icon: '📱' }
+            };
+            
+            const newDevice = {
+                id: `device-${Date.now()}`,
+                name: document.getElementById('device-name').value,
+                type: document.getElementById('device-type').value,
+                power: parseInt(document.getElementById('device-power').value),
+                location: document.getElementById('device-location').value,
+                isOnline: true,
+                isOn: false,
+                icon: deviceTypes[document.getElementById('device-type').value].icon
+            };
+            
+            energyData.devices.push(newDevice);
+            saveData();
+            loadDeviceData();
+            closeModal('add-device-modal');
+            showNotification('Device added successfully');
+            
+            e.target.reset();
+        }
+
+        function loadTipsData() {
+            const tips = [
+                {
+                    icon: '💡',
+                    title: 'Optimize Irrigation Timing',
+                    text: 'Shift irrigation to 2 PM to maximize solar usage. You can save ₹150/day by avoiding grid electricity.'
+                },
+                {
+                    icon: '⚡',
+                    title: 'Expand Solar Capacity',
+                    text: 'Install 5 kW more panels to reduce evening grid dependency. Expected ROI in 18 months.'
+                },
+                {
+                    icon: '🔋',
+                    title: 'Battery Maintenance',
+                    text: 'Schedule battery health check next week. Current health at 75% - maintenance can improve to 85%.'
+                },
+                {
+                    icon: '🌙',
+                    title: 'Night Usage Pattern',
+                    text: 'Your peak usage is 7-9 PM. Consider LED replacement to reduce consumption by 30%.'
+                }
+            ];
+            
+            if (energyData.tips.length === 0) {
+                energyData.tips = tips;
+                saveData();
+            }
+            
+            const tipsGrid = document.getElementById('tips-grid');
+            tipsGrid.innerHTML = '';
+            
+            energyData.tips.forEach(tip => {
+                const tipCard = document.createElement('div');
+                tipCard.className = 'tip-card';
+                tipCard.innerHTML = `
+                    <div class="tip-icon">${tip.icon}</div>
+                    <h3 class="tip-title">${tip.title}</h3>
+                    <p>${tip.text}</p>
+                `;
+                tipsGrid.appendChild(tipCard);
+            });
+        }
+
+        function loadLogsTable() {
+            const tbody = document.getElementById('logs-tbody');
+            tbody.innerHTML = '';
+            
+            energyData.logs.forEach(log => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${log.date}</td>
+                    <td>${log.solar}</td>
+                    <td>${log.consumption}</td>
+                    <td>${log.battery}%</td>
+                    <td>${log.savings}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterLogs() {
+            const searchTerm = document.getElementById('search-logs').value.toLowerCase();
+            const filterValue = document.getElementById('date-filter').value;
+            const rows = document.querySelectorAll('#logs-tbody tr');
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const weekAgo = new Date(today);
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            
+            const monthAgo = new Date(today);
+            monthAgo.setDate(monthAgo.getDate() - 30);
+            
+            rows.forEach(row => {
+                const dateText = row.cells[0].textContent;
+                const date = new Date(dateText);
+                
+                let dateMatch = true;
+                if (filterValue === 'today') {
+                    dateMatch = date >= today;
+                } else if (filterValue === 'week') {
+                    dateMatch = date >= weekAgo;
+                } else if (filterValue === 'month') {
+                    dateMatch = date >= monthAgo;
+                }
+                
+                const textMatch = row.textContent.toLowerCase().includes(searchTerm);
+                row.style.display = textMatch && dateMatch ? '' : 'none';
+            });
+        }
+
+        function exportToCSV() {
+            let csv = 'Date,Solar Produced (kWh),Consumed (kWh),Battery Used (%),Net Savings (₹)\n';
+            
+            energyData.logs.forEach(log => {
+                csv += `${log.date},${log.solar},${log.consumption},${log.battery},${log.savings}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `energy-logs-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('CSV file downloaded successfully');
+        }
+
+        function calculateEnergyCost() {
+            const appliance = document.getElementById('calc-appliance').value;
+            const power = parseFloat(document.getElementById('calc-power').value);
+            const hours = parseFloat(document.getElementById('calc-hours').value);
+            const days = parseInt(document.getElementById('calc-days').value);
+            const rate = parseFloat(document.getElementById('calc-rate').value);
+            
+            const dailyKwh = (power * hours) / 1000;
+            const monthlyKwh = dailyKwh * days;
+            const yearlyKwh = dailyKwh * 365;
+            
+            const dailyCost = dailyKwh * rate;
+            const monthlyCost = monthlyKwh * rate;
+            const yearlyCost = yearlyKwh * rate;
+            
+            document.getElementById('monthly-cost').textContent = `₹${monthlyCost.toFixed(2)}`;
+            document.getElementById('daily-cost').textContent = `₹${dailyCost.toFixed(2)}`;
+            document.getElementById('yearly-cost').textContent = `₹${yearlyCost.toFixed(2)}`;
+            
+            document.getElementById('calc-result').style.display = 'block';
+        }
+
+        function updateCalculatorForm() {
+            const appliance = document.getElementById('calc-appliance').value;
+            const powerInput = document.getElementById('calc-power');
+            
+            const appliancePower = {
+                'light': 10,
+                'fan': 70,
+                'tv': 100,
+                'fridge': 150,
+                'ac': 1500,
+                'pump': 1000,
+                'custom': 10
+            };
+            
+            if (appliance !== 'custom') {
+                powerInput.value = appliancePower[appliance];
+                powerInput.disabled = true;
+            } else {
+                powerInput.disabled = false;
+                powerInput.focus();
+            }
+        }
+
+        function startDataSimulation() {
+            dataUpdateInterval = setInterval(() => {
+                updateMetrics();
+                updateChartData();
+            }, 5000);
+            
+            weatherUpdateInterval = setInterval(() => {
+                if (Math.random() > 0.7) {
+                    loadWeatherData();
+                }
+            }, 60000);
+            
+            loadLogsTable();
+        }
+
+        function updateChartData() {
+            const currentHour = new Date().getHours();
+            
+            energyData.solar[currentHour].value = Math.max(0, Math.sin((currentHour - 6) * Math.PI / 12) * 20 + Math.random() * 5);
+            energyData.consumption[currentHour].value = Math.random() * 10 + 5;
+            energyData.battery[currentHour].value = Math.random() * 30 + 50;
+            
+            charts.solarConsumption.data.datasets[0].data[currentHour] = energyData.solar[currentHour].value;
+            charts.solarConsumption.data.datasets[1].data[currentHour] = energyData.consumption[currentHour].value;
+            charts.solarConsumption.update('none');
+            
+            charts.battery.data.datasets[0].data[currentHour] = energyData.battery[currentHour].value;
+            charts.battery.update('none');
+        }
+
+        function startVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.lang = currentLang === 'en' ? 'en-US' : currentLang === 'hi' ? 'hi-IN' : currentLang === 'te' ? 'te-IN' : 'ta-IN';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                
+                recognition.start();
+                showNotification('Listening...');
+                
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    console.log('Voice command:', transcript);
+                    
+                    if (transcript.includes('logs') || transcript.includes('లాగ్') || transcript.includes('பதிவு') || transcript.includes('लॉग')) {
+                        document.getElementById('logs').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('weather') || transcript.includes('వాతావరణం') || transcript.includes('வானிலை') || transcript.includes('मौसम')) {
+                        document.getElementById('weather').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('charts') || transcript.includes('చార్ట్') || transcript.includes('விளக்கப்படம்') || transcript.includes('चार्ट')) {
+                        document.getElementById('charts').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('devices') || transcript.includes('పరికరాలు') || transcript.includes('சாதனங்கள்') || transcript.includes('उपकरण')) {
+                        document.getElementById('devices').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('calculator') || transcript.includes('కాలిక్యులేటర్') || transcript.includes('கால்குலேட்டர்') || transcript.includes('कैलकुलेटर')) {
+                        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('tips') || transcript.includes('చిట్కాలు') || transcript.includes('குறிப்புகள்') || transcript.includes('सुझाव')) {
+                        document.getElementById('tips').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('admin') || transcript.includes('నిర్వాహక') || transcript.includes('நிர்வாக') || transcript.includes('व्यवस्थापक')) {
+                        document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+                    } else if (transcript.includes('export') || transcript.includes('ఎగుమతి') || transcript.includes('ஏற்றுமதி') || transcript.includes('निर्यात')) {
+                        exportToCSV();
+                    } else if (transcript.includes('sync') || transcript.includes('సింక్') || transcript.includes('ஒத்திசை') || transcript.includes('सिंक')) {
+                        syncData();
+                    }
+                    
+                    showNotification(`Command recognized: "${transcript}"`);
+                };
+                
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    showNotification('Voice recognition error. Please try again.');
+                };
+                
+                recognition.onend = () => {
+                    console.log('Voice recognition ended');
+                };
+            } else {
+                showNotification('Voice recognition not supported in this browser. Please use Chrome or Edge.');
+            }
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showAddSensorModal() {
+            showModal('add-sensor-modal');
+        }
+
+        function showSettingsModal() {
+            showModal('settings-modal');
+        }
+
+        function showUserManagementModal() {
+            showModal('user-management-modal');
+            loadUsers();
+        }
+
+        function addSensor(e) {
+            e.preventDefault();
+            
+            const newSensor = {
+                id: document.getElementById('sensor-id').value,
+                name: document.getElementById('sensor-name').value,
+                type: document.getElementById('sensor-type').value,
+                location: document.getElementById('sensor-location').value,
+                status: 'active',
+                lastReading: new Date().toISOString()
+            };
+            
+            if (!energyData.sensors) {
+                energyData.sensors = [];
+            }
+            
+            energyData.sensors.push(newSensor);
+            saveData();
+            closeModal('add-sensor-modal');
+            showNotification('Sensor added successfully');
+            
+            e.target.reset();
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            
+            const settings = {
+                alertThreshold: document.getElementById('alert-threshold').value,
+                peakHoursStart: document.getElementById('peak-hours-start').value,
+                peakHoursEnd: document.getElementById('peak-hours-end').value,
+                dataSyncInterval: document.getElementById('data-sync-interval').value,
+                emailNotifications: document.getElementById('email-notifications').checked
+            };
+            
+            localStorage.setItem('energySettings', JSON.stringify(settings));
+            closeModal('settings-modal');
+            showNotification('Settings saved successfully');
+        }
+
+        function loadUsers() {
+            const users = [
+                { id: 1, name: 'Ramesh Kumar', email: 'ramesh@village.in', role: 'Admin', status: 'Active' },
+                { id: 2, name: 'Sita Devi', email: 'sita@village.in', role: 'User', status: 'Active' },
+                { id: 3, name: 'Vijay Singh', email: 'vijay@village.in', role: 'User', status: 'Inactive' },
+                { id: 4, name: 'Priya Sharma', email: 'priya@village.in', role: 'Manager', status: 'Active' }
+            ];
+            
+            const tbody = document.getElementById('users-tbody');
+            tbody.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td>${user.status}</td>
+                    <td>
+                        <button class="device-btn" onclick="editUser(${user.id})">Edit</button>
+                        <button class="device-btn" onclick="deleteUser(${user.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function editUser(userId) {
+            showNotification(`Edit user with ID: ${userId}`);
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                showNotification(`User with ID: ${userId} deleted`);
+                loadUsers();
+            }
+        }
+
+        function exportLogs() {
+            exportToCSV();
+        }
+
+        function generateReport() {
+            showNotification('Generating monthly report... This may take a moment.');
+            
+            setTimeout(() => {
+                const reportData = {
+                    period: 'October 2025',
+                    totalSolar: energyData.logs.reduce((sum, log) => sum + parseFloat(log.solar), 0).toFixed(1),
+                    totalConsumption: energyData.logs.reduce((sum, log) => sum + parseFloat(log.consumption), 0).toFixed(1),
+                    totalSavings: energyData.logs.reduce((sum, log) => {
+                        const value = log.savings.replace('₹', '');
+                        return sum + (value.startsWith('-') ? -parseFloat(value.substring(1)) : parseFloat(value));
+                    }, 0),
+                    batteryHealth: document.getElementById('battery-health-text').textContent,
+                    devicesCount: energyData.devices.length,
+                    activeDevices: energyData.devices.filter(d => d.isOnline).length
+                };
+                
+                const reportContent = `
+                    <h2>Smart Village Energy Report - ${reportData.period}</h2>
+                    <h3>Summary</h3>
+                    <p>Total Solar Generation: ${reportData.totalSolar} kWh</p>
+                    <p>Total Consumption: ${reportData.totalConsumption} kWh</p>
+                    <p>Total Savings: ₹${reportData.totalSavings}</p>
+                    <p>Battery Health: ${reportData.batteryHealth}</p>
+                    <p>Connected Devices: ${reportData.activeDevices}/${reportData.devicesCount}</p>
+                    
+                    <h3>Recommendations</h3>
+                    <ul>
+                        <li>Consider expanding solar capacity by 5kW to reduce evening grid dependency</li>
+                        <li>Schedule battery maintenance check to improve health from 75% to 85%</li>
+                        <li>Shift irrigation to 2 PM to maximize solar usage and save ₹150/day</li>
+                    </ul>
+                `;
+                
+                const blob = new Blob([reportContent], { type: 'text/html' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `energy-report-${new Date().toISOString().split('T')[0]}.html`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+                
+                showNotification('Report generated and downloaded successfully');
+            }, 2000);
+        }
+
+        function syncData() {
+            if (!isOnline) {
+                showNotification('Cannot sync data while offline');
+                return;
+            }
+            
+            showNotification('Syncing data with server...');
+            
+            setTimeout(() => {
+                saveData();
+                showNotification('Data synced successfully');
+            }, 1500);
+        }
+
+        function checkOnlineStatus() {
+            if (!isOnline) {
+                document.getElementById('offline-banner').classList.add('show');
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function setupPWA() {
+            let deferredPrompt;
+            const pwaInstallBtn = document.getElementById('pwa-install');
+            
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                pwaInstallBtn.style.display = 'block';
+            });
+            
+            pwaInstallBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log(`User response to install prompt: ${outcome}`);
+                    deferredPrompt = null;
+                    pwaInstallBtn.style.display = 'none';
+                }
+            });
+            
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('data:text/javascript,function%20event%28e%29%7Bconsole.log%28%27Service%20Worker%20message%20received%27%2C%20e.data%29%7D')
+                .then(registration => {
+                    console.log('Service Worker registered with scope:', registration.scope);
+                })
+                .catch(error => {
+                    console.error('Service Worker registration failed:', error);
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

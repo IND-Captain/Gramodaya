@@ -1,0 +1,1754 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panchayat Dashboard - Comprehensive village management with real-time monitoring, citizen services, and development tracking">
+    <title>Panchayat Dashboard - Smart Village Ecosystem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --warning-color: #f39c12;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --light-text: #ffffff;
+            --gray-text: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo::before {
+            content: '🏛️';
+            -webkit-text-fill-color: initial;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-text);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .btn-icon:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        main {
+            margin-top: 20px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 3rem 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .metric-card:hover::before {
+            left: 100%;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .metric-label {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .metric-status {
+            font-size: 0.85rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .status-low {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .status-good {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .status-recommended {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+
+        .status-warning {
+            background: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .service-title {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-desc {
+            color: var(--gray-text);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .service-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .service-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        .data-table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--primary-color);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-text);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: rgba(46, 204, 113, 0.05);
+        }
+
+        .floating-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(46, 204, 113, 0.6);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 998;
+        }
+        
+        .scroll-top.active {
+            display: flex;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 0 1.5rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            padding: 0 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-text);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-text);
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light-text);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .auth-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary-color), #27ae60);
+            color: white;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: white;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--gray-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .form-submit:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            color: var(--light-text);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 3000;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .notification.info {
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .voice-indicator {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            border: 2px solid var(--primary-color);
+        }
+
+        .voice-indicator.active {
+            display: flex;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(46, 204, 113, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+            }
+        }
+
+        .voice-indicator i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .voice-indicator span {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .small-chart {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+                .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                display: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .auth-buttons {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-controls {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .control-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .scroll-top {
+                bottom: 1rem;
+                left: 1rem;
+            }
+
+            .small-chart {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>    
+    <header>
+        <nav>
+            <div class="logo">Panchayat Dashboard</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="energy.html">Energy</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="government.html" class="active">Panchayat</a></li>
+                <li><a href="waste.html">Waste</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="auth-buttons">
+                    <a href="login.html" class="auth-btn login-btn" id="loginBtn" style="display: none;">Login</a>
+                    <button class="auth-btn logout-btn" id="logoutBtn" style="display: none;">Logout</button>
+                </div>
+            </ul>
+            
+            <div class="nav-controls">
+                <button class="btn-icon" id="voice-btn" title="Voice Assistant" aria-label="Voice Assistant">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>🏛️ Panchayat Dashboard</h1>
+            <p>Comprehensive village management with real-time monitoring, citizen services, and development tracking</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Village Overview</h2>
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Total Population</div>
+                            <div class="metric-value">5,247</div>
+                        </div>
+                        <span class="metric-status status-good">+2.1%</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Households</div>
+                            <div class="metric-value">1,283</div>
+                        </div>
+                        <span class="metric-status status-good">+1.8%</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Employment Rate</div>
+                            <div class="metric-value">78%</div>
+                        </div>
+                        <span class="metric-status status-warning">-1.2%</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Literacy Rate</div>
+                            <div class="metric-value">89%</div>
+                        </div>
+                        <span class="metric-status status-good">+3.5%</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 89%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Pending Applications</div>
+                            <div class="metric-value">47</div>
+                        </div>
+                        <span class="metric-status status-low">Urgent</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Development Projects</div>
+                            <div class="metric-value">12</div>
+                        </div>
+                        <span class="metric-status status-recommended">Active</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-chart-pie"></i> Population Distribution</h2>
+            <div class="chart-container small-chart">
+                <canvas id="populationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Citizen Services</h2>
+            <div class="services-grid">
+                <div class="service-card" data-service="certificate">
+                    <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="service-title">Certificate Issuance</div>
+                    <p class="service-desc">Apply for birth, death, income, caste, residence and other certificates online.</p>
+                    <a href="#" class="service-btn">Apply Now</a>
+                </div>
+
+                <div class="service-card" data-service="property">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <div class="service-title">Property Registration</div>
+                    <p class="service-desc">Register property transactions and access land records with ease.</p>
+                    <a href="#" class="service-btn">Register</a>
+                </div>
+
+                <div class="service-card" data-service="welfare">
+                    <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="service-title">Social Welfare Schemes</div>
+                    <p class="service-desc">Apply for pensions, scholarships, and other government welfare programs.</p>
+                    <a href="#" class="service-btn">Apply</a>
+                </div>
+
+                <div class="service-card" data-service="utility">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <div class="service-title">Utility Services</div>
+                    <p class="service-desc">Apply for water, electricity, sanitation and other utility connections.</p>
+                    <a href="#" class="service-btn">Request</a>
+                </div>
+
+                <div class="service-card" data-service="grievance">
+                    <div class="service-icon"><i class="fas fa-comments"></i></div>
+                    <div class="service-title">Grievance Redressal</div>
+                    <p class="service-desc">Submit complaints and track resolution status for various issues.</p>
+                    <a href="#" class="service-btn">Submit</a>
+                </div>
+
+                <div class="service-card" data-service="event">
+                    <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="service-title">Event Permissions</div>
+                    <p class="service-desc">Apply for permissions for events, rallies, and public gatherings.</p>
+                    <a href="#" class="service-btn">Apply</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Development Projects Progress</h2>
+            <div class="chart-container">
+                <canvas id="projectsChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-list-alt"></i> Recent Applications</h2>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Service Type</th>
+                            <th>Applicant</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PAN2025001</td>
+                            <td>Birth Certificate</td>
+                            <td>Rajesh Kumar</td>
+                            <td>Oct 05, 2025</td>
+                            <td><span class="metric-status status-good">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td>#PAN2025002</td>
+                            <td>Property Registration</td>
+                            <td>Sunita Devi</td>
+                            <td>Oct 04, 2025</td>
+                            <td><span class="metric-status status-recommended">Under Review</span></td>
+                        </tr>
+                        <tr>
+                            <td>#PAN2025003</td>
+                            <td>Old Age Pension</td>
+                            <td>Mohan Singh</td>
+                            <td>Oct 03, 2025</td>
+                            <td><span class="metric-status status-warning">Pending Documents</span></td>
+                        </tr>
+                        <tr>
+                            <td>#PAN2025004</td>
+                            <td>Water Connection</td>
+                            <td>Anita Sharma</td>
+                            <td>Oct 02, 2025</td>
+                            <td><span class="metric-status status-good">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td>#PAN2025005</td>
+                            <td>Event Permission</td>
+                            <td>Village Youth Club</td>
+                            <td>Oct 01, 2025</td>
+                            <td><span class="metric-status status-recommended">Under Review</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Panchayat Dashboard</h3>
+                <p>Empowering rural governance through technology, transparency, and citizen engagement.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="agriculture.html">Agriculture</a>
+                <a href="energy.html">Energy</a>
+                <a href="education.html">Education</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="jobs.html">Employment</a>
+                <a href="government.html">E-Governance</a>
+                <a href="waste.html">Waste Management</a>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> panchayat@smartvillage.in</p>
+                <p><i class="fas fa-phone"></i> +91-89194-44628</p>
+                <p><i class="fas fa-map-marker-alt"></i> Gram Panchayat Office, VAMPADU, India</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Smart Village Ecosystem. All Rights Reserved. | P VAMSI KRISHNA | Developed with ❤️ for Rural India</p>
+        </div>
+    </footer>
+    
+    <div class="floating-controls">
+        <button class="control-btn" id="voice-control-btn" title="Voice Commands" aria-label="Voice Commands">
+            <i class="fas fa-microphone"></i>
+        </button>
+    </div>
+    
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <div class="voice-indicator" id="voice-indicator">
+        <i class="fas fa-microphone"></i>
+        <span>Listening...</span>
+    </div>
+
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Service Application</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <form id="service-form">
+                <div class="form-group">
+                    <label class="form-label" for="full-name">Full Name</label>
+                    <input type="text" id="full-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="aadhaar">Aadhaar Number</label>
+                    <input type="text" id="aadhaar" class="form-input" pattern="[0-9]{12}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" class="form-input" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input">
+                </div>
+                <div class="form-group" id="certificate-type-group" style="display: none;">
+                    <label class="form-label" for="certificate-type">Certificate Type</label>
+                    <select id="certificate-type" class="form-select">
+                        <option value="birth">Birth Certificate</option>
+                        <option value="death">Death Certificate</option>
+                        <option value="income">Income Certificate</option>
+                        <option value="caste">Caste Certificate</option>
+                        <option value="residence">Residence Certificate</option>
+                    </select>
+                </div>
+                <div class="form-group" id="property-type-group" style="display: none;">
+                    <label class="form-label" for="property-type">Property Type</label>
+                    <select id="property-type" class="form-select">
+                        <option value="land">Land Registration</option>
+                        <option value="house">House Registration</option>
+                        <option value="commercial">Commercial Property</option>
+                    </select>
+                </div>
+                <div class="form-group" id="scheme-type-group" style="display: none;">
+                    <label class="form-label" for="scheme-type">Scheme Type</label>
+                    <select id="scheme-type" class="form-select">
+                        <option value="pension">Old Age Pension</option>
+                        <option value="scholarship">Scholarship</option>
+                        <option value="widow-pension">Widow Pension</option>
+                        <option value="disability-pension">Disability Pension</option>
+                    </select>
+                </div>
+                <div class="form-group" id="utility-type-group" style="display: none;">
+                    <label class="form-label" for="utility-type">Utility Type</label>
+                    <select id="utility-type" class="form-select">
+                        <option value="water">Water Connection</option>
+                        <option value="electricity">Electricity Connection</option>
+                        <option value="sanitation">Sanitation Connection</option>
+                    </select>
+                </div>
+                <div class="form-group" id="complaint-type-group" style="display: none;">
+                    <label class="form-label" for="complaint-type">Complaint Type</label>
+                    <select id="complaint-type" class="form-select">
+                        <option value="road">Road Maintenance</option>
+                        <option value="water">Water Supply</option>
+                        <option value="electricity">Electricity Issue</option>
+                        <option value="sanitation">Sanitation Issue</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group" id="event-type-group" style="display: none;">
+                    <label class="form-label" for="event-type">Event Type</label>
+                    <select id="event-type" class="form-select">
+                        <option value="cultural">Cultural Event</option>
+                        <option value="religious">Religious Event</option>
+                        <option value="political">Political Rally</option>
+                        <option value="social">Social Gathering</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="message">Additional Details</label>
+                    <textarea id="message" class="form-textarea"></textarea>
+                </div>
+                <button type="submit" class="form-submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const scrollTopBtn = document.getElementById('scroll-top');
+        const voiceBtn = document.getElementById('voice-btn');
+        const voiceControlBtn = document.getElementById('voice-control-btn');
+        const voiceIndicator = document.getElementById('voice-indicator');
+        const serviceModal = document.getElementById('service-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const serviceForm = document.getElementById('service-form');
+        const notification = document.getElementById('notification');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function checkAuthStatus() {
+            const userStr = localStorage.getItem('smartVillageUser');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    loginBtn.style.display = 'none';
+                    logoutBtn.style.display = 'inline-block';
+                } catch (e) {
+                    loginBtn.style.display = 'inline-block';
+                    logoutBtn.style.display = 'none';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+            }
+        }
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('smartVillageUser');
+            window.location.href = 'login.html';
+        });
+
+        function showNotification(message, type = 'info') {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        let recognition;
+        function initVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-IN';
+                
+                recognition.onstart = () => {
+                    voiceIndicator.classList.add('active');
+                };
+                
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    processVoiceCommand(transcript);
+                };
+                
+                recognition.onerror = (event) => {
+                    voiceIndicator.classList.remove('active');
+                    showNotification('Voice recognition error. Please try again.', 'error');
+                };
+                
+                recognition.onend = () => {
+                    voiceIndicator.classList.remove('active');
+                };
+            } else {
+                showNotification('Voice recognition is not supported in your browser.', 'error');
+            }
+        }
+
+        function processVoiceCommand(command) {
+            if (command.includes('certificate')) {
+                openServiceModal('certificate');
+            } else if (command.includes('property')) {
+                openServiceModal('property');
+            } else if (command.includes('welfare') || command.includes('pension')) {
+                openServiceModal('welfare');
+            } else if (command.includes('utility') || command.includes('water') || command.includes('electricity')) {
+                openServiceModal('utility');
+            } else if (command.includes('complaint') || command.includes('grievance')) {
+                openServiceModal('grievance');
+            } else if (command.includes('event')) {
+                openServiceModal('event');
+            } else if (command.includes('home')) {
+                window.location.href = 'index.html';
+            } else if (command.includes('scroll') && command.includes('top')) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (command.includes('scroll') && command.includes('bottom')) {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            } else {
+                showNotification('Command not recognized. Please try again.', 'error');
+            }
+        }
+
+        voiceBtn.addEventListener('click', () => {
+            if (!recognition) {
+                initVoiceRecognition();
+            }
+            recognition.start();
+        });
+
+        voiceControlBtn.addEventListener('click', () => {
+            if (!recognition) {
+                initVoiceRecognition();
+            }
+            recognition.start();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const populationCtx = document.getElementById('populationChart').getContext('2d');
+            const populationChart = new Chart(populationCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Children (0-14)', 'Youth (15-24)', 'Adults (25-59)', 'Seniors (60+)'],
+                    datasets: [{
+                        data: [25, 30, 35, 10],
+                        backgroundColor: [
+                            'rgba(52, 152, 219, 0.8)',
+                            'rgba(46, 204, 113, 0.8)',
+                            'rgba(155, 89, 182, 0.8)',
+                            'rgba(241, 196, 15, 0.8)'
+                        ],
+                        borderColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#9b59b6',
+                            '#f1c40f'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#fff',
+                                padding: 10,
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const projectsCtx = document.getElementById('projectsChart').getContext('2d');
+            const projectsChart = new Chart(projectsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Road Construction', 'School Renovation', 'Water Supply', 'Health Center', 'Solar Installation', 'Waste Management'],
+                    datasets: [{
+                        label: 'Completion %',
+                        data: [85, 60, 95, 45, 75, 30],
+                        backgroundColor: 'rgba(46, 204, 113, 0.7)',
+                        borderColor: '#2ecc71',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#94a3b8'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#94a3b8'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#fff'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthStatus();
+            
+            document.querySelectorAll('.metric-card, .service-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        function animateProgressBars() {
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(animateProgressBars, 500);
+        });
+
+        function openServiceModal(serviceType) {
+            modalTitle.textContent = getServiceTitle(serviceType);
+            
+            document.querySelectorAll('[id$="-group"]').forEach(group => {
+                group.style.display = 'none';
+            });
+            
+            const groupToShow = document.getElementById(`${serviceType}-type-group`);
+            if (groupToShow) {
+                groupToShow.style.display = 'block';
+            }
+            
+            serviceModal.classList.add('active');
+            serviceModal.dataset.serviceType = serviceType;
+        }
+
+        function getServiceTitle(serviceType) {
+            const titles = {
+                'certificate': 'Certificate Application',
+                'property': 'Property Registration',
+                'welfare': 'Social Welfare Scheme Application',
+                'utility': 'Utility Service Request',
+                'grievance': 'Grievance Submission',
+                'event': 'Event Permission Request'
+            };
+            return titles[serviceType] || 'Service Application';
+        }
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('service-btn')) {
+                    const serviceType = card.dataset.service;
+                    openServiceModal(serviceType);
+                }
+            });
+        });
+
+        document.querySelectorAll('.service-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const serviceType = btn.closest('.service-card').dataset.service;
+                openServiceModal(serviceType);
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            serviceModal.classList.remove('active');
+            serviceForm.reset();
+        });
+
+        serviceModal.addEventListener('click', (e) => {
+            if (e.target === serviceModal) {
+                serviceModal.classList.remove('active');
+                serviceForm.reset();
+            }
+        });
+
+        serviceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                serviceType: serviceModal.dataset.serviceType,
+                fullName: document.getElementById('full-name').value,
+                aadhaar: document.getElementById('aadhaar').value,
+                mobile: document.getElementById('mobile').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            
+            const typeSelect = document.getElementById(`${serviceModal.dataset.serviceType}-type`);
+            if (typeSelect) {
+                formData.type = typeSelect.value;
+            }
+            
+            const applications = JSON.parse(localStorage.getItem('panchayatApplications') || '[]');
+            const newApplication = {
+                id: `#PAN${Date.now()}`,
+                ...formData,
+                date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                status: 'Under Review'
+            };
+            
+            applications.unshift(newApplication);
+            localStorage.setItem('panchayatApplications', JSON.stringify(applications));
+            
+            serviceModal.classList.remove('active');
+            serviceForm.reset();
+            
+            showNotification('Your application has been submitted successfully!', 'success');
+            
+            updateApplicationsTable();
+        });
+
+        function updateApplicationsTable() {
+            const applications = JSON.parse(localStorage.getItem('panchayatApplications') || '[]');
+            const tableBody = document.querySelector('.data-table tbody');
+            
+            if (applications.length > 0) {
+                const rows = applications.slice(0, 5).map(app => {
+                    const statusClass = app.status === 'Approved' ? 'status-good' : 
+                                       app.status === 'Under Review' ? 'status-recommended' : 
+                                       'status-warning';
+                    
+                    return `
+                        <tr>
+                            <td>${app.id}</td>
+                            <td>${getServiceDisplayName(app.serviceType, app.type)}</td>
+                            <td>${app.fullName}</td>
+                            <td>${app.date}</td>
+                            <td><span class="metric-status ${statusClass}">${app.status}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+                
+                tableBody.innerHTML = rows;
+            }
+        }
+
+        function getServiceDisplayName(serviceType, subType) {
+            const serviceNames = {
+                'certificate': `${subType.charAt(0).toUpperCase() + subType.slice(1)} Certificate`,
+                'property': `${subType.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')} Registration`,
+                'welfare': `${subType.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}`,
+                'utility': `${subType.charAt(0).toUpperCase() + subType.slice(1)} Connection`,
+                'grievance': `${subType.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')} Issue`,
+                'event': `${subType.charAt(0).toUpperCase() + subType.slice(1)} Event`
+            };
+            return serviceNames[serviceType] || serviceType;
+        }
+
+        updateApplicationsTable();
+    </script>
+</body>
+</html>

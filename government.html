@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4CAF50">
+<title>Village Governance & Community Portal - Smart Village Ecosystem</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-bg: rgba(15, 23, 42, 0.95);
+    --light-text: #ffffff;
+    --gray-text: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --hover-shadow: 0 8px 32px rgba(46, 204, 113, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+        .animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #1e3a8a, #064e3b, #7c2d12, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-dropdown {
+    background: var(--card-bg);
+    color: var(--light-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    background: var(--card-bg);
+    border: none;
+    color: var(--light-text);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--light-text);
+    transition: var(--transition);
+}
+
+main {
+    margin-top: 80px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(52, 152, 219, 0.2));
+    border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-banner p {
+    font-size: 1.2rem;
+    color: var(--gray-text);
+}
+
+.announcements-ticker {
+    background: linear-gradient(135deg, var(--warning-color), var(--accent-color));
+    padding: 1rem 5%;
+    overflow: hidden;
+    position: relative;
+}
+
+.ticker-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll 30s linear infinite;
+    font-weight: bold;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.section-menu {
+    position: sticky;
+    top: 80px;
+    background: var(--dark-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    z-index: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    padding: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.menu-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.menu-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.content-area {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 60vh;
+}
+
+.section-content {
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-color);
+}
+
+.notice-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+.notice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.notice-title {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.notice-date {
+    color: var(--gray-text);
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-text);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.badge-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.badge-danger {
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--accent-color);
+}
+
+.badge-info {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+}
+
+.issue-tracker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.issue-id {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 80px;
+}
+
+.issue-info {
+    flex: 1;
+}
+
+.poll-card {
+    margin-bottom: 1.5rem;
+}
+
+.poll-option {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.poll-option:hover {
+    border-color: var(--primary-color);
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.poll-option.selected {
+    border-color: var(--primary-color);
+    background: rgba(46, 204, 113, 0.2);
+}
+
+.calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.calendar-day:hover {
+    background: rgba(46, 204, 113, 0.2);
+}
+
+.calendar-day.event {
+    background: rgba(46, 204, 113, 0.3);
+    border: 2px solid var(--primary-color);
+}
+
+footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-section p, .footer-section a {
+    color: var(--gray-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--gray-text);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: var(--dark-bg);
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .issue-tracker {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+        <source src="231479_large.mp4" type="video/mp4">
+        <img src="fallback-bg.jpg" alt="Village landscape">
+    </video>
+</div>
+<header>
+<nav>
+    <div class="logo" data-translate="logo">Smart Village</div>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-translate="navHome">Home</a></li>
+        <li><a href="about.html" data-translate="navAbout">About</a></li>
+        <li><a href="energy.html" data-translate="navEnergy">Energy</a></li>
+        <li><a href="agriculture.html" data-translate="navAgriculture">Agriculture</a></li>
+        <li><a href="education.html" data-translate="navEducation">Education</a></li>
+        <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+        <li><a href="waste.html" data-translate="navWaste">Waste</a></li>
+        <li><a href="jobs.html" data-translate="navJobs">Jobs</a></li>
+        <li><a href="governance.html" class="active" data-translate="navGovernance">Governance</a></li>
+        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+        <select class="lang-dropdown" id="lang-toggle">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button class="btn-icon" id="voice-btn" title="Voice Assistant">🎤</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="page-banner">
+    <h1 data-translate="govTitle">🏛️ Village Governance & Community Portal</h1>
+    <p data-translate="govSubtitle">Transparent governance, community participation, and digital democracy</p>
+</div>
+
+<div class="announcements-ticker">
+    <div class="ticker-content" data-translate="ticker">
+        📢 Village Meeting on Oct 10 at 5 PM | 🌱 New Organic Farming Subsidy Available | 🏥 Free Health Checkup Camp on Oct 15 | 💧 Water Conservation Workshop Oct 20
+    </div>
+</div>
+
+<div class="section-menu">
+    <div class="menu-grid">
+        <button class="menu-btn active" data-section="notices" data-translate="btnNotices">📝 Notices</button>
+        <button class="menu-btn" data-section="schemes" data-translate="btnSchemes">🎯 Schemes</button>
+        <button class="menu-btn" data-section="grievance" data-translate="btnGrievance">📌 Report Issue</button>
+        <button class="menu-btn" data-section="tracker" data-translate="btnTracker">🧭 Track Status</button>
+        <button class="menu-btn" data-section="budget" data-translate="btnBudget">📊 Budget</button>
+        <button class="menu-btn" data-section="polls" data-translate="btnPolls">🗳️ Polls</button>
+        <button class="menu-btn" data-section="calendar" data-translate="btnCalendar">📅 Events</button>
+        <button class="menu-btn" data-section="admin" data-translate="btnAdmin">⚙️ Admin</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="section-content active" id="notices">
+        <h2 class="section-title" data-translate="noticesTitle">Public Notices & Announcements</h2>
+        <div class="grid">
+            <div class="card notice-card">
+                <div class="notice-header">
+                    <div>
+                        <h3 class="notice-title" data-translate="notice1">Village General Meeting</h3>
+                        <p class="notice-date">Posted: Oct 01, 2025</p>
+                    </div>
+                    <span class="badge badge-warning" data-translate="badgeImportant">Important</span>
+                </div>
+                <p style="color: var(--gray-text); line-height: 1.8;">
+                    All villagers are invited to attend the monthly general meeting on October 10, 2025, at 5:00 PM at the Panchayat Office. 
+                    Agenda: Village development projects, budget allocation, and community feedback.
+                </p>
+                <button class="btn btn-outline" onclick="downloadNotice('Village Meeting')" data-translate="btnDownload">📥 Download PDF</button>
+            </div>
+            
+            <div class="card notice-card">
+                <div class="notice-header">
+                    <div>
+                        <h3 class="notice-title" data-translate="notice2">New Road Construction Project</h3>
+                        <p class="notice-date">Posted: Sep 28, 2025</p>
+                    </div>
+                    <span class="badge badge-info" data-translate="badgeNew">New</span>
+                </div>
+                <p style="color: var(--gray-text); line-height: 1.8;">
+                    Construction of the new 5 km village road will begin on October 15, 2025. 
+                    The project is funded under the Pradhan Mantri Gram Sadak Yojana. Expected completion: March 2026.
+                </p>
+                <button class="btn btn-outline" onclick="downloadNotice('Road Project')" data-translate="btnDownload">📥 Download PDF</button>
+            </div>
+            
+            <div class="card notice-card">
+                <div class="notice-header">
+                    <div>
+                        <h3 class="notice-title" data-translate="notice3">Water Supply Maintenance</h3>
+                        <p class="notice-date">Posted: Sep 25, 2025</p>
+                    </div>
+                    <span class="badge badge-warning" data-translate="badgeUrgent">Urgent</span>
+                </div>
+                <p style="color: var(--gray-text); line-height: 1.8;">
+                    Water supply will be suspended on October 8, 2025, from 9 AM to 3 PM for pipeline maintenance. 
+                    Villagers are advised to store water in advance.
+                </p>
+                <button class="btn btn-outline" onclick="downloadNotice('Water Maintenance')" data-translate="btnDownload">📥 Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="schemes">
+        <h2 class="section-title" data-translate="schemesTitle">Government Schemes & Programs</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🌾 <span data-translate="scheme1">PM-KISAN Scheme</span></h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">
+                    Income support of ₹6,000 per year to all farmer families. Paid in three equal installments of ₹2,000 each.
+                </p>
+                <p><strong data-translate="eligibility">Eligibility:</strong> All landholding farmers</p>
+                <p><strong data-translate="documents">Documents:</strong> Aadhaar, Land records, Bank account</p>
+                <button class="btn btn-primary" onclick="applyScheme('PM-KISAN')" data-translate="btnApply">Apply Now</button>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">💡 <span data-translate="scheme2">Solar Subsidy Scheme</span></h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">
+                    40% subsidy on rooftop solar panel installation. Up to ₹40,000 subsidy for 3 kW system.
+                </p>
+                <p><strong data-translate="eligibility">Eligibility:</strong> All households</p>
+                <p><strong data-translate="documents">Documents:</strong> Electricity bill, Aadhaar, Property proof</p>
+                <button class="btn btn-primary" onclick="applyScheme('Solar Subsidy')" data-translate="btnApply">Apply Now</button>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🏠 <span data-translate="scheme3">Pradhan Mantri Awas Yojana</span></h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">
+                    Financial assistance of ₹1.20 lakh for construction of pucca house in rural areas.
+                </p>
+                <p><strong data-translate="eligibility">Eligibility:</strong> BPL families without pucca house</p>
+                <p><strong data-translate="documents">Documents:</strong> Aadhaar, Income certificate, BPL card</p>
+                <button class="btn btn-primary" onclick="applyScheme('PMAY')" data-translate="btnApply">Apply Now</button>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📚 <span data-translate="scheme4">Scholarship for Students</span></h3>
+                <p style="color: var(--gray-text); margin-bottom: 1rem;">
+                    Merit-based scholarship of ₹10,000-25,000 per year for students from rural areas.
+                </p>
+                <p><strong data-translate="eligibility">Eligibility:</strong> Students with 60%+ marks</p>
+                <p><strong data-translate="documents">Documents:</strong> Marksheet, Income certificate, Bank details</p>
+                <button class="btn btn-primary" onclick="applyScheme('Scholarship')" data-translate="btnApply">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="grievance">
+        <h2 class="section-title" data-translate="grievanceTitle">Report Issue / Grievance</h2>
+        <div class="card">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <label data-translate="labelName">Your Name</label>
+                    <input class="input" type="text" id="grievance-name" placeholder="Full Name">
+                </div>
+                <div>
+                    <label data-translate="labelPhone">Phone Number</label>
+                    <input class="input" type="tel" id="grievance-phone" placeholder="+91 1234567890">
+                </div>
+                <div>
+                    <label data-translate="labelCategory">Issue Category</label>
+                    <select class="input" id="grievance-category">
+                        <option value="water" data-translate="catWater">Water Supply</option>
+                        <option value="electricity" data-translate="catElectricity">Electricity</option>
+                        <option value="roads" data-translate="catRoads">Roads</option>
+                        <option value="sanitation" data-translate="catSanitation">Sanitation</option>
+                        <option value="street-lights" data-translate="catLights">Street Lights</option>
+                        <option value="other" data-translate="catOther">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-translate="labelLocation">Location/Area</label>
+                    <input class="input" type="text" id="grievance-location" placeholder="Ward/Area Name">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelDescription">Issue Description</label>
+                    <textarea class="input" id="grievance-description" placeholder="Describe the issue in detail..."></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label data-translate="labelPhoto">Upload Photo (Optional)</label>
+                    <input class="input" type="file" id="grievance-photo" accept="image/*" multiple>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="submitGrievance()" data-translate="btnSubmit">Submit Grievance</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="tracker">
+        <h2 class="section-title" data-translate="trackerTitle">Track Your Issue Status</h2>
+        <div class="card" style="margin-bottom: 2rem;">
+            <label data-translate="labelTrackId">Enter Your Grievance ID</label>
+            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                <input class="input" type="text" id="track-id" placeholder="e.g., GRV12345">
+                <button class="btn btn-primary" onclick="trackIssue()" data-translate="btnTrack">Track</button>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="recentIssues">Recent Issues</h3>
+        <div id="issues-list">
+            <div class="issue-tracker">
+                <div class="issue-id">#GRV001</div>
+                <div class="issue-info">
+                    <h4 style="color: var(--primary-color);">Water Supply Problem - Ward 3</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">Reported on: Oct 01, 2025</p>
+                </div>
+                <span class="badge badge-success" data-translate="statusResolved">Resolved</span>
+            </div>
+            
+            <div class="issue-tracker">
+                <div class="issue-id">#GRV002</div>
+                <div class="issue-info">
+                    <h4 style="color: var(--primary-color);">Street Light Not Working - Main Road</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">Reported on: Oct 02, 2025</p>
+                </div>
+                <span class="badge badge-warning" data-translate="statusInProgress">In Progress</span>
+            </div>
+            
+            <div class="issue-tracker">
+                <div class="issue-id">#GRV003</div>
+                <div class="issue-info">
+                    <h4 style="color: var(--primary-color);">Road Repair Needed - School Road</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">Reported on: Oct 03, 2025</p>
+                </div>
+                <span class="badge badge-info" data-translate="statusPending">Pending</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="budget">
+        <h2 class="section-title" data-translate="budgetTitle">Village Budget & Development</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 2rem;">
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="totalBudget">Total Budget 2025-26</h3>
+                <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);">₹2.5 Cr</div>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="fundsUtilized">Funds Utilized</h3>
+                <div style="font-size: 3rem; font-weight: bold; color: var(--secondary-color);">₹1.8 Cr</div>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="projectsCompleted">Projects Completed</h3>
+                <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);">12</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="budgetAllocation">Budget Allocation by Category</h3>
+            <div style="height: 300px; position: relative;">
+                <canvas id="budget-chart"></canvas>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;" data-translate="ongoingProjects">Ongoing Development Projects</h3>
+        <div class="grid">
+            <div class="card">
+                <h4 style="color: var(--primary-color);">Road Construction - Phase 2</h4>
+                <p style="color: var(--gray-text); margin: 0.5rem 0;">Budget: ₹45 Lakhs | Progress: 65%</p>
+                <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
+                    <div style="width: 65%; height: 100%; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary-color);">Community Health Center</h4>
+                <p style="color: var(--gray-text); margin: 0.5rem 0;">Budget: ₹80 Lakhs | Progress: 40%</p>
+                <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
+                    <div style="width: 40%; height: 100%; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="polls">
+        <h2 class="section-title" data-translate="pollsTitle">Community Polls & Feedback</h2>
+        <div class="card poll-card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="poll1">Should we install solar street lights on Main Road?</h3>
+            <div class="poll-option" onclick="selectPoll(this, 1, 'yes')">
+                <span>✅ Yes, install solar street lights</span>
+                <span style="color: var(--primary-color); font-weight: bold;">68%</span>
+            </div>
+            <div class="poll-option" onclick="selectPoll(this, 1, 'no')">
+                <span>❌ No, not needed</span>
+                <span style="color: var(--accent-color); font-weight: bold;">32%</span>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="submitPoll(1)" data-translate="btnVote">Cast Your Vote</button>
+        </div>
+        
+        <div class="card poll-card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="poll2">Priority for next development project?</h3>
+            <div class="poll-option" onclick="selectPoll(this, 2, 'park')">
+                <span>🌳 Community Park</span>
+                <span style="color: var(--primary-color); font-weight: bold;">45%</span>
+            </div>
+            <div class="poll-option" onclick="selectPoll(this, 2, 'library')">
+                <span>📚 Village Library</span>
+                <span style="color: var(--warning-color); font-weight: bold;">30%</span>
+            </div>
+            <div class="poll-option" onclick="selectPoll(this, 2, 'sports')">
+                <span>⚽ Sports Complex</span>
+                <span style="color: var(--secondary-color); font-weight: bold;">25%</span>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="submitPoll(2)" data-translate="btnVote">Cast Your Vote</button>
+        </div>
+    </div>
+
+    <div class="section-content" id="calendar">
+        <h2 class="section-title" data-translate="calendarTitle">Village Events Calendar</h2>
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="upcomingEvents">Upcoming Events</h3>
+            <div class="grid">
+                <div class="card">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
+                    <h4 style="color: var(--primary-color);">Village General Meeting</h4>
+                    <p style="color: var(--gray-text);">Oct 10, 2025 | 5:00 PM</p>
+                    <p style="margin-top: 0.5rem;">Panchayat Office</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏥</div>
+                    <h4 style="color: var(--primary-color);">Free Health Checkup Camp</h4>
+                    <p style="color: var(--gray-text);">Oct 15, 2025 | 9:00 AM</p>
+                    <p style="margin-top: 0.5rem;">Community Center</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💧</div>
+                    <h4 style="color: var(--primary-color);">Water Conservation Workshop</h4>
+                    <p style="color: var(--gray-text);">Oct 20, 2025 | 3:00 PM</p>
+                    <p style="margin-top: 0.5rem;">Village Hall</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content" id="admin">
+        <h2 class="section-title" data-translate="adminTitle">Admin Dashboard</h2>
+        <p style="color: var(--gray-text); margin-bottom: 2rem;" data-translate="adminDesc">For Panchayat Members Only</p>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;" data-translate="adminLogin">Admin Login</h3>
+            <div style="max-width: 400px;">
+                <div style="margin-bottom: 1rem;">
+                    <label data-translate="labelUsername">Username</label>
+                    <input class="input" type="text" id="admin-username" placeholder="Enter username">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label data-translate="labelPassword">Password</label>
+                    <input class="input" type="password" id="admin-password" placeholder="Enter password">
+                </div>
+                <button class="btn btn-primary" onclick="adminLogin()" data-translate="btnLogin">Login</button>
+            </div>
+        </div>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div class="card">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="adminPost">Post Announcement</h4>
+                <button class="btn btn-outline" data-translate="btnManage">Manage</button>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="adminGrievances">View Grievances</h4>
+                <button class="btn btn-outline" data-translate="btnManage">Manage</button>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="adminBudget">Update Budget</h4>
+                <button class="btn btn-outline" data-translate="btnManage">Manage</button>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;" data-translate="adminEvents">Add Events</h4>
+                <button class="btn btn-outline" data-translate="btnManage">Manage</button>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+<div class="footer-content">
+    <div class="footer-section">
+        <h4 data-translate="footerAbout">About Smart Village</h4>
+        <p data-translate="footerText">Empowering rural communities through AI, IoT, and sustainable technology solutions.</p>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerQuickLinks">Quick Links</h4>
+        <a href="index.html" data-translate="navHome">Home</a>
+        <a href="about.html" data-translate="navAbout">About Us</a>
+        <a href="energy.html" data-translate="navEnergy">Energy Dashboard</a>
+        <a href="agriculture.html" data-translate="navAgriculture">Smart Agriculture</a>
+        <a href="education.html" data-translate="navEducation">Education</a>
+        <a href="marketplace.html" data-translate="navMarketplace">Marketplace</a>
+        <a href="waste.html" data-translate="navWaste">Waste Management</a>
+        <a href="jobs.html" data-translate="navJobs">Jobs & Skills</a>
+        <a href="governance.html" data-translate="navGovernance">Governance</a>
+    </div>
+    <div class="footer-section">
+        <h4 data-translate="footerContact">Contact Us</h4>
+        <p data-translate="footerEmail">Email: info@smartvillage.gov.in</p>
+        <p data-translate="footerPhone">Phone: +91 1800-XXX-XXXX</p>
+        <p data-translate="footerAddress">Address: Rural Development Center, New Delhi, India</p>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p data-translate="footerCopyright">© 2025 Smart Village Ecosystem. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+const translations = {
+    en: {
+        logo: "Smart Village",
+        navHome: "Home",
+        navGovernance: "Governance",
+        navContact: "Contact",
+        govTitle: "🏛️ Village Governance & Community Portal",
+        govSubtitle: "Transparent governance, community participation, and digital democracy",
+        btnNotices: "📝 Notices",
+        btnSchemes: "🎯 Schemes",
+        btnGrievance: "📌 Report Issue",
+        btnTracker: "🧭 Track Status",
+        btnBudget: "📊 Budget",
+        btnPolls: "🗳️ Polls",
+        btnCalendar: "📅 Events",
+        btnAdmin: "⚙️ Admin",
+        noticesTitle: "Public Notices & Announcements",
+        btnDownload: "📥 Download PDF",
+        schemesTitle: "Government Schemes & Programs",
+        btnApply: "Apply Now",
+        grievanceTitle: "Report Issue / Grievance",
+        btnSubmit: "Submit Grievance",
+        trackerTitle: "Track Your Issue Status",
+        btnTrack: "Track",
+        budgetTitle: "Village Budget & Development",
+        pollsTitle: "Community Polls & Feedback",
+        btnVote: "Cast Your Vote",
+        calendarTitle: "Village Events Calendar",
+        adminTitle: "Admin Dashboard",
+        btnLogin: "Login",
+        footerAbout: "About Smart Village",
+        footerText: "Empowering rural communities through AI, IoT, and sustainable technology solutions.",
+        footerCopyright: "© 2025 Smart Village Ecosystem. All rights reserved."
+    }
+};
+
+let currentLang = 'en';
+let budgetChart;
+
+function translatePage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    localStorage.setItem('preferredLanguage', lang);
+}
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+const menuBtns = document.querySelectorAll('.menu-btn');
+const sections = document.querySelectorAll('.section-content');
+
+menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach(section => section.classList.remove('active'));
+        const sectionId = btn.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+    });
+});
+
+window.addEventListener('load', () => {
+    const ctx = document.getElementById('budget-chart').getContext('2d');
+    budgetChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Infrastructure', 'Education', 'Healthcare', 'Agriculture', 'Sanitation', 'Other'],
+            datasets: [{
+                data: [35, 20, 18, 12, 10, 5],
+                backgroundColor: ['#2ecc71', '#3498db', '#e74c3c', '#f39c12', '#9b59b6', '#34495e']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#fff' } } }
+        }
+    });
+});
+
+function downloadNotice(notice) {
+    alert(`📥 Downloading: ${notice}\n\nPDF will be saved to your device for offline viewing.`);
+}
+
+function applyScheme(scheme) {
+    alert(`Applying for: ${scheme}\n\nYou will be redirected to the application form.\nRequired documents will be listed.`);
+}
+
+function submitGrievance() {
+    const name = document.getElementById('grievance-name').value;
+    const category = document.getElementById('grievance-category').value;
+    
+    if (name && category) {
+        const id = 'GRV' + Math.floor(Math.random() * 10000);
+        alert(`Grievance submitted successfully!\n\nYour Grievance ID: ${id}\n\nUse this ID to track your issue status.\nYou will receive SMS updates.`);
+        
+        document.getElementById('grievance-name').value = '';
+        document.getElementById('grievance-description').value = '';
+    } else {
+        alert('Please fill in all required fields');
+    }
+}
+
+function trackIssue() {
+    const id = document.getElementById('track-id').value;
+    if (id) {
+        alert(`Tracking Issue: ${id}\n\nStatus: In Progress\nAssigned to: Maintenance Department\nExpected Resolution: Oct 10, 2025`);
+    } else {
+        alert('Please enter a Grievance ID');
+    }
+}
+
+function selectPoll(element, pollId, option) {
+    element.parentElement.querySelectorAll('.poll-option').forEach(opt => opt.classList.remove('selected'));
+    element.classList.add('selected');
+}
+
+function submitPoll(pollId) {
+    alert(`Thank you for voting!\n\nYour vote has been recorded.\nResults will be published after the poll closes.`);
+}
+
+function adminLogin() {
+    const username = document.getElementById('admin-username').value;
+    const password = document.getElementById('admin-password').value;
+    
+    if (username && password) {
+        alert('Admin login successful!\n\nAccess granted to dashboard.\n\n(Demo mode - Full authentication will be implemented)');
+    } else {
+        alert('Please enter username and password');
+    }
+}
+
+const langToggle = document.getElementById('lang-toggle');
+langToggle.addEventListener('change', (e) => {
+    translatePage(e.target.value);
+});
+
+const savedLang = localStorage.getItem('preferredLanguage');
+if (savedLang && translations[savedLang]) {
+    langToggle.value = savedLang;
+    translatePage(savedLang);
+}
+
+const voiceBtn = document.getElementById('voice-btn');
+voiceBtn.addEventListener('click', () => {
+    alert('Voice Assistant: Say "Show notices" or "Report issue" or "Track grievance"');
+});
+</script>
+</body>
+</html>
