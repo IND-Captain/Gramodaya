@@ -61,9 +61,9 @@
 ---
 
 ## 🌐 Deployment
-This application is set up to run on a local Flask development server.
+This application is deployed and can be accessed live. It is also set up to run on a local Flask development server.
+- **Live URL:** [https://ind-captain.github.io/Gramodaya/](https://ind-captain.github.io/Gramodaya/)
 - **Local URL:** [http://127.0.0.1:5000](http://127.0.0.1:5000)
-> **Note:** A live demo link has not been provided yet.
 
 ---
 
